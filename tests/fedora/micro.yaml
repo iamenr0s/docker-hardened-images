@@ -11,6 +11,10 @@ fileExistenceTests:
   - name: no dnf
     path: /usr/bin/dnf
     shouldExist: false
+  # dnf is only a symlink to dnf5 on Fedora 41+; the real binary must go too
+  - name: no dnf5
+    path: /usr/bin/dnf5
+    shouldExist: false
   - name: no rpm binary
     path: /usr/bin/rpm
     shouldExist: false
