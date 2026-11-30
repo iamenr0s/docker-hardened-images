@@ -63,7 +63,10 @@ if [ "${MODE}" = "micro" ]; then
       # the rpmdb — the RPM equivalent of keeping /var/lib/dpkg/status.
       # Unlike the dpkg case, there's no per-file metadata directory to
       # cherry-pick: the rpmdb directory is scanned as a whole.
-      for b in dnf dnf-3 microdnf yum rpm; do
+      # Fedora 41+ ships dnf5 as the real binary (dnf is only a symlink to
+      # it); dnf4 is EL9/10's symlink to dnf-3. Removing just the symlink
+      # names left a working dnf5 in Fedora micro.
+      for b in dnf dnf-3 dnf4 dnf5 microdnf yum rpm; do
         rmr "/usr/bin/${b}"
       done
       rmr /etc/dnf;         rmr /etc/yum.repos.d
