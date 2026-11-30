@@ -8,8 +8,17 @@ SBOM="${2:?spdx sbom file required}"
 
 export COSIGN_YES=true
 
-cosign sign "${IMAGE}"
-cosign attest --predicate "${SBOM}" --type spdxjson "${IMAGE}"
+# Sigstore TUF/Fulcio/Rekor fetches occasionally drop the connection; retry transient failures.
+retry() {
+  for attempt in 1 2 3 4; do
+    "$@" && return 0
+    [ "${attempt}" -eq 4 ] && return 1
+    sleep $((attempt * 10))
+  done
+}
+
+retry cosign sign "${IMAGE}"
+retry cosign attest --predicate "${SBOM}" --type spdxjson "${IMAGE}"
 
 echo "==> verifying signature"
 # Registries (notably Docker Hub) can lag before a just-pushed signature is listable
