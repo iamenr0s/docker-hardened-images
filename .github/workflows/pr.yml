@@ -15,6 +15,9 @@ env:
   TRIVY_VERSION: v0.72.0
   TRIVY_INSTALL_SHA: 8a32853686209a428179bb3a1688802b25691564
   CST_VERSION: v1.22.1
+  # from the release's dockle_0.4.15_checksums.txt
+  DOCKLE_VERSION: 0.4.15
+  DOCKLE_SHA256: 8bfc9183d1d3d67800edb45bea4bb63ddf1d28bec5f89944075a07007d79caad
 
 jobs:
   lint:
@@ -169,12 +172,29 @@ jobs:
 
       - name: Install security tools (SHA-pinned installers, pinned versions)
         run: |
-          curl -sSfL "https://raw.githubusercontent.com/anchore/syft/${SYFT_INSTALL_SHA}/install.sh" | sudo sh -s -- -b /usr/local/bin "${SYFT_VERSION}"
-          curl -sSfL "https://raw.githubusercontent.com/anchore/grype/${GRYPE_INSTALL_SHA}/install.sh" | sudo sh -s -- -b /usr/local/bin "${GRYPE_VERSION}"
-          curl -sSfL "https://raw.githubusercontent.com/aquasecurity/trivy/${TRIVY_INSTALL_SHA}/contrib/install.sh" | sudo sh -s -- -b /usr/local/bin "${TRIVY_VERSION}"
-          sudo curl -sSfL -o /usr/local/bin/container-structure-test \
-            "https://github.com/GoogleContainerTools/container-structure-test/releases/download/${CST_VERSION}/container-structure-test-linux-amd64" \
-            && sudo chmod +x /usr/local/bin/container-structure-test
+          # GitHub release downloads fail transiently (e.g. HTTP 5xx/618) and the installers' own curls do not retry,
+          # so retry each whole install; pipefail makes a failed script download count as a failure
+          set -o pipefail
+          retry() {
+            for attempt in 1 2 3 4; do
+              "$@" && return 0
+              echo "::warning::install attempt ${attempt} failed: $*"
+              sleep $((attempt * 15))
+            done
+            return 1
+          }
+          installer() { curl -sSfL "$1" | sudo sh -s -- -b /usr/local/bin "$2"; }
+          retry installer "https://raw.githubusercontent.com/anchore/syft/${SYFT_INSTALL_SHA}/install.sh" "${SYFT_VERSION}"
+          retry installer "https://raw.githubusercontent.com/anchore/grype/${GRYPE_INSTALL_SHA}/install.sh" "${GRYPE_VERSION}"
+          retry installer "https://raw.githubusercontent.com/aquasecurity/trivy/${TRIVY_INSTALL_SHA}/contrib/install.sh" "${TRIVY_VERSION}"
+          retry sudo curl -sSfL -o /usr/local/bin/container-structure-test \
+            "https://github.com/GoogleContainerTools/container-structure-test/releases/download/${CST_VERSION}/container-structure-test-linux-amd64"
+          sudo chmod +x /usr/local/bin/container-structure-test
+          dockle_tgz="${RUNNER_TEMP}/dockle.tar.gz"
+          retry curl -sSfL -o "${dockle_tgz}" \
+            "https://github.com/goodwithtech/dockle/releases/download/v${DOCKLE_VERSION}/dockle_${DOCKLE_VERSION}_Linux-64bit.tar.gz"
+          echo "${DOCKLE_SHA256}  ${dockle_tgz}" | sha256sum -c -
+          sudo tar -xzf "${dockle_tgz}" -C /usr/local/bin dockle
 
       - name: Structure tests
         run: |
@@ -192,8 +212,7 @@ jobs:
         # micro only: 'full' runs as root by design (build-stage flavor),
         # which permanently trips CIS-DI-0001 at WARN threshold
         if: matrix.flavor == 'micro'
-        uses: erzz/dockle-action@e8a7c41f36f1236ca3282b298d425ffbfdb2e922 # v1
-        with:
-          image: local/${{ matrix.distro }}-hardened:${{ matrix.version }}-${{ matrix.flavor }}
-          exit-code: 1
-          failure-threshold: WARN
+        # run directly (pinned, checksum-verified above): the former action downloaded Dockle with no -f and no retry
+        run: |
+          dockle --exit-code 1 --exit-level WARN --timeout 10m \
+            local/${{ matrix.distro }}-hardened:${{ matrix.version }}-${{ matrix.flavor }}
