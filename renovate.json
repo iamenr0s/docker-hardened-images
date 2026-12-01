@@ -2,5 +2,12 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "packageRules": [
+    {
+      "description": "One PR for the benchmark lock file: its packages depend on each other and share one hashed file",
+      "matchFileNames": ["benchmarks/requirements.txt"],
+      "groupName": "benchmark python dependencies"
+    }
   ]
 }
