@@ -363,7 +363,7 @@ function renderVulns(run) {
 function renderSize(run) {
   const imgs = filtered(run.images);
   const out = [legend(VARIANTS.filter((v) => state.f.variants.includes(v)).map((v) => [`v-${v}`, v]))];
-  for (const a of [...new Set(imgs.map((r) => r.arch))]) {
+  for (const a of new Set(imgs.map((r) => r.arch))) {
     const ar = imgs.filter((r) => r.arch === a);
     const t1 = `Compressed image size, linux/${a}, run ${run.run_id} (${run.started_at.slice(0, 10)}), MB (10^6 bytes)`;
     const t2 = `Installed packages, linux/${a}, run ${run.run_id}, count (syft)`;
@@ -415,12 +415,40 @@ function runChanges(prev, cur) {
   return out;
 }
 
+// x-axis labels: the date, plus the time when two runs share a date
+function runLabels(runs) {
+  const days = runs.map((r) => r.started_at.slice(0, 10));
+  return runs.map((r, i) => (days.indexOf(days[i]) !== days.lastIndexOf(days[i]) ? r.started_at.slice(5, 16).replace("T", " ") : days[i]));
+}
+
+const digestMoved = (a, b) => Boolean(a && b && str(a.platform_digest) && str(b.platform_digest) && a.platform_digest !== b.platform_digest);
+const findImage = (run, k) => run.images.find((x) => imgKey(x) === k);
+
+function trendChangeRows(runs, keys, xl) {
+  const rows = [];
+  for (let i = 1; i < runs.length; i++) {
+    const moved = [...keys.keys()].filter((k) => digestMoved(findImage(runs[i - 1], k), findImage(runs[i], k)))
+      .map((k) => { const b = findImage(runs[i], k); return label(b) + ` · ${b.arch}`; });
+    rows.push([`${xl[i]} · ${runs[i].run_id}`, runChanges(runs[i - 1], runs[i]).join(", ") || "none", moved.join("; ") || "none"]);
+  }
+  return rows;
+}
+
+// one series per selected variant of a target, dropped when it has no measured value
+function trendSeries(runs, t, get) {
+  return VARIANTS.filter((vv) => state.f.variants.includes(vv)).map((vv) => {
+    const k = `${t}|${vv}`;
+    const values = runs.map((run) => { const r = findImage(run, k); return r ? get(r) : null; });
+    const digestChanges = new Set();
+    for (let i = 1; i < runs.length; i++) if (digestMoved(findImage(runs[i - 1], k), findImage(runs[i], k))) digestChanges.add(i);
+    return { name: vv, cls: `v-${vv}`, values, digestChanges };
+  }).filter((s) => s.values.some(num));
+}
+
 function renderTrends() {
   const f = state.f;
   const runs = state.runs;
-  // date, plus the time when two runs share a date
-  const days = runs.map((r) => r.started_at.slice(0, 10));
-  const xl = runs.map((r, i) => (days.indexOf(days[i]) !== days.lastIndexOf(days[i]) ? r.started_at.slice(5, 16).replace("T", " ") : days[i]));
+  const xl = runLabels(runs);
   const markers = [];
   for (let i = 1; i < runs.length; i++) {
     const c = runChanges(runs[i - 1], runs[i]);
@@ -429,37 +457,18 @@ function renderTrends() {
   const keys = new Map();
   for (const run of runs) for (const r of filtered(run.images)) keys.set(imgKey(r), r);
   const targets = [...new Set([...keys.values()].map((r) => `${r.distro}|${r.version}|${r.arch}`))].sort();
-  const find = (run, k) => run.images.find((x) => imgKey(x) === k);
   const metrics = [
     [`Findings, ${SCANNERS[f.scanner]} (${sevNote()}), count`, (r) => findings(r, f.scanner, f.severities), (v) => String(Math.round(v))],
     ["Compressed image size, MB", (r) => (num(r.compressed_size_bytes) ? r.compressed_size_bytes : null), (v) => mb(v)],
     ["Installed packages, count", (r) => (num(r.packages_total) ? r.packages_total : null), (v) => String(Math.round(v))],
   ];
   const out = [legend(VARIANTS.filter((v) => f.variants.includes(v)).map((v) => [`v-${v}`, v]))];
-  const changeRows = [];
-  for (let i = 1; i < runs.length; i++) {
-    const c = runChanges(runs[i - 1], runs[i]);
-    const moved = [];
-    for (const k of keys.keys()) {
-      const a = find(runs[i - 1], k), b = find(runs[i], k);
-      if (a && b && str(a.platform_digest) && str(b.platform_digest) && a.platform_digest !== b.platform_digest) moved.push(label(b) + ` · ${b.arch}`);
-    }
-    changeRows.push([`${xl[i]} · ${runs[i].run_id}`, c.join(", ") || "none", moved.join("; ") || "none"]);
-  }
+  const changeRows = trendChangeRows(runs, keys, xl);
   for (const t of targets) {
     const [d, v, a] = t.split("|");
     const cards = [];
     for (const [title, get, fmt] of metrics) {
-      const series = VARIANTS.filter((vv) => f.variants.includes(vv)).map((vv) => {
-        const k = `${t}|${vv}`;
-        const values = runs.map((run) => { const r = find(run, k); return r ? get(r) : null; });
-        const digestChanges = new Set();
-        for (let i = 1; i < runs.length; i++) {
-          const pa = find(runs[i - 1], k), pb = find(runs[i], k);
-          if (pa && pb && str(pa.platform_digest) && str(pb.platform_digest) && pa.platform_digest !== pb.platform_digest) digestChanges.add(i);
-        }
-        return { name: vv, cls: `v-${vv}`, values, digestChanges };
-      }).filter((s) => s.values.some(num));
+      const series = trendSeries(runs, t, get);
       if (!series.length) continue;
       const full = `${title}, ${d} ${v} linux/${a}, ${runs.length} run(s) ${xl[0]} to ${xl[xl.length - 1]}`;
       cards.push(el("div", { class: "card" }, el("h3", {}, title),

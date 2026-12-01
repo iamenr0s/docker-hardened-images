@@ -34,110 +34,124 @@ def opt(args, name):
     return args[args.index(name) + 1] if name in args else None
 
 
+def crane(args, ref, versions):
+    if args[0] == "version":
+        out(versions["crane"] + "\n")
+    if args[0] == "digest":
+        missing, unsupported = os.environ.get("FAKE_MISSING"), os.environ.get("FAKE_UNSUPPORTED")
+        if missing and missing in ref:
+            out(
+                "",
+                1,
+                f"Error: GET https://registry.example.test/v2/x/manifests/y: MANIFEST_UNKNOWN: manifest unknown; unknown tag={ref}\n",
+            )
+        if "--platform" in args:
+            if unsupported and unsupported in ref:
+                out("", 1, f"Error: no child with platform {opt(args, '--platform')} in index {ref}\n")
+            out((PLAT_ARM64 if opt(args, "--platform") == "linux/arm64" else PLAT) + "\n")
+        out(INDEX + "\n")
+    if args[0] == "manifest":
+        name = "index-manifest.json" if ref.endswith(INDEX) else "attestation-manifest.json"
+        out((FIX / name).read_text())
+
+
+def syft(args, ref, versions):
+    if args[0] == "version":
+        out(json.dumps({"version": versions["syft"].lstrip("v")}))
+    dest = next(a for a in args if a.startswith("syft-json=")).split("=", 1)[1]
+    doc = json.loads((FIX / "syft.json").read_text())
+    src = next(a for a in args if a.startswith("registry:"))
+    if src.endswith(PLAT_ARM64):  # serve the same image as its arm64 variant
+        meta = doc["source"]["metadata"]
+        config = json.loads(base64.b64decode(meta["config"]))
+        config["architecture"] = meta["architecture"] = "arm64"
+        meta["config"] = base64.b64encode(json.dumps(config).encode()).decode()
+        meta["manifestDigest"] = PLAT_ARM64
+    Path(dest).write_text(json.dumps(doc))
+    out("")
+
+
+def grype_db_status():
+    built = "2026-11-30T06:29:54Z"
+    counter = os.environ.get("FAKE_DB_DRIFT")
+    if counter:
+        n = int(Path(counter).read_text() or 0) if Path(counter).exists() else 0
+        Path(counter).write_text(str(n + 1))
+        built = built if n == 0 else "2026-12-01T06:29:54Z"
+    out(
+        json.dumps(
+            {
+                "schemaVersion": "v6.1.10",
+                "built": built,
+                "valid": True,
+                "from": "https://grype.example.test/db.tar.zst?checksum=sha256%3A" + "9" * 64,
+            }
+        )
+    )
+
+
+def grype(args, ref, versions):
+    if args[0] == "version":
+        out(json.dumps({"version": versions["grype"].lstrip("v")}))
+    if args[:2] == ["db", "update"]:
+        db = Path(os.environ["GRYPE_DB_CACHE_DIR"]) / "6"
+        db.mkdir(parents=True, exist_ok=True)
+        (db / "vulnerability.db").write_bytes(b"synthetic grype db")
+        out("")
+    if args[:2] == ["db", "status"]:
+        grype_db_status()
+    src = "malformed.json" if os.environ.get("FAKE_GRYPE") == "malformed" else "grype.json"
+    shutil.copy(FIX / src, opt(args, "--file"))
+    out("")
+
+
+def trivy_download(args, cache):
+    if "--download-db-only" in args:
+        (cache / "db").mkdir(parents=True, exist_ok=True)
+        (cache / "db" / "metadata.json").write_text(json.dumps({"Version": 2, "UpdatedAt": "2026-11-30T13:07:49Z", "DownloadedAt": "x"}))
+        (cache / "db" / "trivy.db").write_bytes(b"synthetic trivy db")
+        out("")
+    if "--download-java-db-only" in args:
+        (cache / "java-db").mkdir(parents=True, exist_ok=True)
+        (cache / "java-db" / "metadata.json").write_text(json.dumps({"Version": 1, "UpdatedAt": "2026-11-30T01:00:00Z"}))
+        out("")
+
+
+def trivy(args, ref, versions):
+    if args[0] == "version":
+        out(json.dumps({"Version": versions["trivy"].lstrip("v")}))
+    trivy_download(args, Path(opt(args, "--cache-dir") or "."))
+    mode = os.environ.get("FAKE_TRIVY")
+    if mode == "fail":
+        out("", 1, "FATAL\tFatal error\trun error: image scan error: synthetic failure\n")
+    doc = json.loads((FIX / "trivy.json").read_text())
+    if mode == "unsupported":
+        doc["Metadata"]["OS"] = {"Family": "fedora", "Name": "44"}
+        doc["Results"] = []
+    else:
+        doc["ArtifactName"] = ref
+    Path(opt(args, "-o")).write_text(json.dumps(doc))
+    out("")
+
+
+def cosign(args, ref, versions):
+    if args[0] == "version":
+        out(json.dumps({"gitVersion": versions["cosign"]}))
+    if "hardened" in ref:
+        out('{"critical": {}}\n')
+    if args[0] == "verify":
+        out("", 10, "Error: no signatures found\nerror during command execution: no signatures found\n")
+    out("", 1, "Error: no matching attestations: \nerror during command execution: no matching attestations: \n")
+
+
+TOOLS = {"crane": crane, "syft": syft, "grype": grype, "trivy": trivy, "cosign": cosign}
+
+
 def main():
     tool, args = sys.argv[1], sys.argv[2:]
     versions = json.loads(os.environ.get("FAKE_VERSIONS", "{}"))
-    ref = args[-1] if args else ""
-    missing, unsupported = os.environ.get("FAKE_MISSING"), os.environ.get("FAKE_UNSUPPORTED")
-
-    if tool == "crane":
-        if args[0] == "version":
-            out(versions["crane"] + "\n")
-        if args[0] == "digest":
-            if missing and missing in ref:
-                out(
-                    "",
-                    1,
-                    f"Error: GET https://registry.example.test/v2/x/manifests/y: MANIFEST_UNKNOWN: manifest unknown; unknown tag={ref}\n",
-                )
-            if "--platform" in args:
-                if unsupported and unsupported in ref:
-                    out("", 1, f"Error: no child with platform {opt(args, '--platform')} in index {ref}\n")
-                out((PLAT_ARM64 if opt(args, "--platform") == "linux/arm64" else PLAT) + "\n")
-            out(INDEX + "\n")
-        if args[0] == "manifest":
-            name = "index-manifest.json" if ref.endswith(INDEX) else "attestation-manifest.json"
-            out((FIX / name).read_text())
-    if tool == "syft":
-        if args[0] == "version":
-            out(json.dumps({"version": versions["syft"].lstrip("v")}))
-        dest = next(a for a in args if a.startswith("syft-json=")).split("=", 1)[1]
-        doc = json.loads((FIX / "syft.json").read_text())
-        src = next(a for a in args if a.startswith("registry:"))
-        if src.endswith(PLAT_ARM64):  # serve the same image as its arm64 variant
-            meta = doc["source"]["metadata"]
-            config = json.loads(base64.b64decode(meta["config"]))
-            config["architecture"] = meta["architecture"] = "arm64"
-            meta["config"] = base64.b64encode(json.dumps(config).encode()).decode()
-            meta["manifestDigest"] = PLAT_ARM64
-        Path(dest).write_text(json.dumps(doc))
-        out("")
-    if tool == "grype":
-        if args[0] == "version":
-            out(json.dumps({"version": versions["grype"].lstrip("v")}))
-        if args[:2] == ["db", "update"]:
-            db = Path(os.environ["GRYPE_DB_CACHE_DIR"]) / "6"
-            db.mkdir(parents=True, exist_ok=True)
-            (db / "vulnerability.db").write_bytes(b"synthetic grype db")
-            out("")
-        if args[:2] == ["db", "status"]:
-            built = "2026-11-30T06:29:54Z"
-            counter = os.environ.get("FAKE_DB_DRIFT")
-            if counter:
-                n = int(Path(counter).read_text() or 0) if Path(counter).exists() else 0
-                Path(counter).write_text(str(n + 1))
-                built = built if n == 0 else "2026-12-01T06:29:54Z"
-            out(
-                json.dumps(
-                    {
-                        "schemaVersion": "v6.1.10",
-                        "built": built,
-                        "valid": True,
-                        "from": "https://grype.example.test/db.tar.zst?checksum=sha256%3A" + "9" * 64,
-                    }
-                )
-            )
-        dest = opt(args, "--file")
-        if os.environ.get("FAKE_GRYPE") == "malformed":
-            shutil.copy(FIX / "malformed.json", dest)
-        else:
-            shutil.copy(FIX / "grype.json", dest)
-        out("")
-    if tool == "trivy":
-        if args[0] == "version":
-            out(json.dumps({"Version": versions["trivy"].lstrip("v")}))
-        cache = Path(opt(args, "--cache-dir") or ".")
-        if "--download-db-only" in args:
-            (cache / "db").mkdir(parents=True, exist_ok=True)
-            (cache / "db" / "metadata.json").write_text(
-                json.dumps({"Version": 2, "UpdatedAt": "2026-11-30T13:07:49Z", "DownloadedAt": "x"})
-            )
-            (cache / "db" / "trivy.db").write_bytes(b"synthetic trivy db")
-            out("")
-        if "--download-java-db-only" in args:
-            (cache / "java-db").mkdir(parents=True, exist_ok=True)
-            (cache / "java-db" / "metadata.json").write_text(json.dumps({"Version": 1, "UpdatedAt": "2026-11-30T01:00:00Z"}))
-            out("")
-        if os.environ.get("FAKE_TRIVY") == "fail":
-            out("", 1, "FATAL\tFatal error\trun error: image scan error: synthetic failure\n")
-        if os.environ.get("FAKE_TRIVY") == "unsupported":
-            doc = json.loads((FIX / "trivy.json").read_text())
-            doc["Metadata"]["OS"] = {"Family": "fedora", "Name": "44"}
-            doc["Results"] = []
-            Path(opt(args, "-o")).write_text(json.dumps(doc))
-            out("")
-        doc = json.loads((FIX / "trivy.json").read_text())
-        doc["ArtifactName"] = ref
-        Path(opt(args, "-o")).write_text(json.dumps(doc))
-        out("")
-    if tool == "cosign":
-        if args[0] == "version":
-            out(json.dumps({"gitVersion": versions["cosign"]}))
-        if "hardened" in ref:
-            out('{"critical": {}}\n')
-        if args[0] == "verify":
-            out("", 10, "Error: no signatures found\nerror during command execution: no signatures found\n")
-        out("", 1, "Error: no matching attestations: \nerror during command execution: no matching attestations: \n")
+    if tool in TOOLS:
+        TOOLS[tool](args, args[-1] if args else "", versions)
     out("", 2, f"fake_tool: unhandled {tool} {args}\n")
 
 

@@ -9,17 +9,40 @@ import shutil
 import sys
 import tempfile
 import unittest
-import xml.etree.ElementTree as ET
 from pathlib import Path
+from xml.parsers import expat
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parents[1] / "site" / "tests"))
-import bench  # noqa: E402
-import charts  # noqa: E402
 import make_fixture_sites as fx  # noqa: E402
 
-SVG = "{http://www.w3.org/2000/svg}"
+import bench  # noqa: E402
+import charts  # noqa: E402
+
+
+def svg_root(path):
+    """Parse with expat (raises on malformed XML): the root's attributes and the text of its direct <title> child."""
+    st = {"depth": 0, "in_title": False, "root": {}, "title": ""}
+
+    def start(name, attrs):
+        if st["depth"] == 0:
+            st["root"] = attrs
+        st["depth"] += 1
+        st["in_title"] = st["depth"] == 2 and name == "title"
+
+    def end(_name):
+        st["depth"] -= 1
+        st["in_title"] = False
+
+    def chars(data):
+        if st["in_title"]:
+            st["title"] += data
+
+    p = expat.ParserCreate()
+    p.StartElementHandler, p.EndElementHandler, p.CharacterDataHandler = start, end, chars
+    p.Parse(Path(path).read_bytes(), True)
+    return st["root"], st["title"]
 
 
 class Charts(unittest.TestCase):
@@ -40,9 +63,9 @@ class Charts(unittest.TestCase):
         self.assertIn("report.md", files)
         for f in files:
             if f.endswith(".svg"):
-                root = ET.parse(self.tmp / "out" / f).getroot()  # noqa: S314 - our own output, must be well-formed XML
-                self.assertEqual(root.get("role"), "img")
-                self.assertTrue(root.find(f"{SVG}title").text)
+                attrs, title = svg_root(self.tmp / "out" / f)  # must be well-formed XML
+                self.assertEqual(attrs.get("role"), "img")
+                self.assertTrue(title)
 
     def test_deterministic(self):
         self.build("a")

@@ -39,10 +39,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))  # sibling modules, also under `python -I`
 
+import yaml  # noqa: E402
+
 import charts  # noqa: E402
 import metrics as m  # noqa: E402
 import report  # noqa: E402
-import yaml  # noqa: E402
 
 ROOT = HERE.parent
 SCHEMA_VERSION = "1.0.0"
@@ -142,6 +143,27 @@ def load_matrix(path: Path) -> dict:
         return yaml.safe_load(f)
 
 
+def validate_target(t, d: str, v: str, root: Path) -> list[str]:
+    where = f"target {d}/{v}"
+    errs = []
+    if not (root / "images" / d / v / "env").is_file():
+        errs.append(f"{where}: no images/{d}/{v}/env (not a maintained version)")
+    if not isinstance(t.get("enabled"), bool):
+        errs.append(f"{where}: enabled must be true/false")
+    arches = t.get("arches")
+    if not arches or any(a not in ARCHES for a in arches):
+        errs.append(f"{where}: arches must be a non-empty subset of {ARCHES}")
+    for key in ("standard", "minimal"):
+        ref = t.get(key)
+        if ref is None and key == "minimal":
+            if not t.get("minimal_note"):
+                errs.append(f"{where}: minimal is null but minimal_note is missing")
+            continue
+        if not isinstance(ref, str) or not REF_RE.match(ref) or ".." in ref:
+            errs.append(f"{where}: invalid {key} ref {ref!r}")
+    return errs
+
+
 def validate_matrix(matrix, root: Path) -> list[str]:
     errs = []
     if not isinstance(matrix, dict) or matrix.get("schema_version") != 1:
@@ -150,37 +172,24 @@ def validate_matrix(matrix, root: Path) -> list[str]:
     if not re.match(r"^[a-z0-9.-]+/[a-z0-9._-]+$", str(hard.get("registry", ""))):
         errs.append("hardened.registry must be '<host>/<namespace>'")
     signer = hard.get("signer") or {}
-    for k in ("identity", "issuer"):
-        if not str(signer.get(k, "")).startswith("https://"):
-            errs.append(f"hardened.signer.{k} must be an https URL")
-    for c in matrix.get("comparisons") or []:
-        if c.get("baseline") not in VARIANTS or c.get("candidate") not in VARIANTS:
-            errs.append(f"comparison has unknown variant: {c}")
+    errs += [
+        f"hardened.signer.{k} must be an https URL" for k in ("identity", "issuer") if not str(signer.get(k, "")).startswith("https://")
+    ]
+    errs += [
+        f"comparison has unknown variant: {c}"
+        for c in matrix.get("comparisons") or []
+        if c.get("baseline") not in VARIANTS or c.get("candidate") not in VARIANTS
+    ]
     seen = set()
     for t in matrix.get("targets") or []:
         d, v = str(t.get("distro", "")), str(t.get("version", ""))
-        where = f"target {d}/{v}"
         if not NAME_RE.match(d) or not VERSION_RE.match(v):
-            errs.append(f"{where}: invalid distro/version")
+            errs.append(f"target {d}/{v}: invalid distro/version")
             continue
         if (d, v) in seen:
-            errs.append(f"{where}: duplicate")
+            errs.append(f"target {d}/{v}: duplicate")
         seen.add((d, v))
-        if not (root / "images" / d / v / "env").is_file():
-            errs.append(f"{where}: no images/{d}/{v}/env (not a maintained version)")
-        if not isinstance(t.get("enabled"), bool):
-            errs.append(f"{where}: enabled must be true/false")
-        arches = t.get("arches")
-        if not arches or any(a not in ARCHES for a in arches):
-            errs.append(f"{where}: arches must be a non-empty subset of {ARCHES}")
-        for key in ("standard", "minimal"):
-            ref = t.get(key)
-            if ref is None and key == "minimal":
-                if not t.get("minimal_note"):
-                    errs.append(f"{where}: minimal is null but minimal_note is missing")
-                continue
-            if not isinstance(ref, str) or not REF_RE.match(ref) or ".." in ref:
-                errs.append(f"{where}: invalid {key} ref {ref!r}")
+        errs += validate_target(t, d, v, root)
     for env in sorted(root.glob("images/*/*/env")):
         d, v = env.parent.parent.name, env.parent.name
         if (d, v) not in seen:
@@ -392,94 +401,73 @@ def age_days(created, now: dt.datetime):
     return round((now - t).total_seconds() / 86400, 1)
 
 
-def benchmark_image(ctx, t, variant, arch) -> dict:
-    ref, reason = variant_ref(ctx["matrix"], t, variant)
-    res = image_result(ctx["run_id"], t, variant, arch, ref)
-    out = ctx["run_dir"] / "images" / f"{t['distro']}-{t['version']}" / arch / variant
-    raw = out / "raw"
-    raw.mkdir(parents=True, exist_ok=True)
-    env, cwd = ctx["env"], ctx["run_dir"]
-
-    def err(step, msg):
-        res["errors"].append({"step": step, "message": tail(msg, 600)})
-
-    def finish():
-        res["status"] = res["status"] if res["status"] in ("unavailable", "unsupported") else overall_status(res)
-        res["evidence"] = {
-            "dir": str(out.relative_to(ctx["run_dir"])),
-            "files": {p.name: sha256_file(p) for p in sorted(raw.iterdir()) if p.is_file()},
-        }
-        write_json(out / "result.json", res)
-        return res
-
-    if ref is None:
-        set_all(res, "unavailable", reason)
-        return finish()
-    if arch not in t["arches"]:
-        set_all(res, "unsupported", f"{arch} is not built for {t['distro']} {t['version']}")
-        return finish()
-    check_ref(ref)
+def resolve_digests(ctx, ref, arch, raw, res, err):
+    """The index digest and this arch's manifest digest, or None with res marked (registry errors keep their class)."""
     repo, _ = split_ref(ref)
 
-    # -- immutable digests (index + this arch's manifest)
-    rc, so, se = run_tool(["crane", "digest", ref], env, cwd)
-    if rc != 0 or not DIGEST_RE.match(so.strip()):
-        status = classify_registry_error(rc, se) if rc != 0 else "failed"
+    def digest(argv, what):
+        rc, so, se = run_tool(argv, ctx["env"], ctx["run_dir"])
+        if rc == 0 and DIGEST_RE.match(so.strip()):
+            return so.strip()
         err("resolve", se or f"unexpected digest output: {so[:100]!r}")
-        set_all(res, status, f"cannot resolve {ref}")
-        return finish()
-    index_digest = so.strip()
-    rc, so, se = run_tool(["crane", "digest", "--platform", f"linux/{arch}", f"{repo}@{index_digest}"], env, cwd)
-    if rc != 0 or not DIGEST_RE.match(so.strip()):
-        status = classify_registry_error(rc, se) if rc != 0 else "failed"
-        err("resolve", se or "unexpected platform digest output")
-        set_all(res, status, f"no linux/{arch} image for {ref}")
-        return finish()
-    plat = so.strip()
-    write_json(raw / "resolve.json", {"ref": ref, "index_digest": index_digest, "platform_digest": plat, "platform": f"linux/{arch}"})
-    plat_ref = f"{repo}@{plat}"
-    index_ref = f"{repo}@{index_digest}"
+        set_all(res, classify_registry_error(rc, se) if rc != 0 else "failed", what)
+        return None
 
-    # -- syft: SBOM + file metadata + image config (one registry read)
-    syft_doc = None
+    index_digest = digest(["crane", "digest", ref], f"cannot resolve {ref}")
+    if index_digest is None:
+        return None
+    plat = digest(["crane", "digest", "--platform", f"linux/{arch}", f"{repo}@{index_digest}"], f"no linux/{arch} image for {ref}")
+    if plat is None:
+        return None
+    write_json(raw / "resolve.json", {"ref": ref, "index_digest": index_digest, "platform_digest": plat, "platform": f"linux/{arch}"})
+    return index_digest, plat
+
+
+def scan_syft(ctx, plat_ref, index_digest, plat, arch, raw, res, err):
+    """SBOM + file metadata + image config in one registry read; returns the SBOM document or None."""
     tmp_sbom = raw / "syft.json"
     rc, _, se = run_tool(
-        ["syft", "-q", "-c", str(ctx["cfg"] / "syft.yaml"), f"registry:{plat_ref}", "-o", f"syft-json={tmp_sbom}"], env, cwd
+        ["syft", "-q", "-c", str(ctx["cfg"] / "syft.yaml"), f"registry:{plat_ref}", "-o", f"syft-json={tmp_sbom}"],
+        ctx["env"],
+        ctx["run_dir"],
     )
     if rc != 0:
         err("syft", se)
         for k in ("image", "packages", "hardening"):
             res[k] = blank("failed", "syft failed")
-    else:
+        return None
+    syft_doc = None
+    try:
+        syft_doc = load_json(tmp_sbom)
+        img = m.image_metadata(syft_doc)
+        if img["platform_digest"] != plat:
+            raise m.EvidenceError(f"syft read {img['platform_digest']} but {plat} was resolved")
+        if img["architecture"] != arch:
+            raise m.EvidenceError(f"image config architecture {img['architecture']!r} != {arch}")
+        img.update(status="ok", index_digest=index_digest, age_days=age_days(img["created"], ctx["started"]))
+        res["image"] = img
+    except m.EvidenceError as e:
+        err("image", str(e))
+        res["image"] = blank("failed", str(e))
+    for key, fn in (
+        ("packages", lambda: m.packages(syft_doc)),
+        ("hardening", lambda: m.hardening(syft_doc, res["image"].get("default_user"))),
+    ):
+        if res["image"]["status"] != "ok":
+            res[key] = blank("skipped", "image metadata unavailable")
+            continue
         try:
-            syft_doc = load_json(tmp_sbom)
-            img = m.image_metadata(syft_doc)
-            if img["platform_digest"] != plat:
-                raise m.EvidenceError(f"syft read {img['platform_digest']} but {plat} was resolved")
-            if img["architecture"] != arch:
-                raise m.EvidenceError(f"image config architecture {img['architecture']!r} != {arch}")
-            img.update(status="ok", index_digest=index_digest, age_days=age_days(img["created"], ctx["started"]))
-            res["image"] = img
+            res[key] = fn()
         except m.EvidenceError as e:
-            err("image", str(e))
-            res["image"] = blank("failed", str(e))
-        for key, fn in (
-            ("packages", lambda: m.packages(syft_doc)),
-            ("hardening", lambda: m.hardening(syft_doc, res["image"].get("default_user"))),
-        ):
-            if res["image"]["status"] != "ok":
-                res[key] = blank("skipped", "image metadata unavailable")
-                continue
-            try:
-                res[key] = fn()
-            except m.EvidenceError as e:
-                err(key, str(e))
-                res[key] = blank("failed", str(e))
-        # evidence is archived without the captured /etc/shadow and /etc/passwd contents
-        write_json(tmp_sbom, m.redact_contents(syft_doc))
+            err(key, str(e))
+            res[key] = blank("failed", str(e))
+    # evidence is archived without the captured /etc/shadow and /etc/passwd contents
+    write_json(tmp_sbom, m.redact_contents(syft_doc))
+    return syft_doc
 
-    # -- grype: raw view and release-policy view, same SBOM, same DB
-    sbom_ok = syft_doc is not None and res["image"]["status"] == "ok"
+
+def scan_grype(ctx, sbom_ok, raw, res, err):
+    """Raw view and release-policy view: same SBOM, same DB."""
     for key, extra, fname in (
         ("grype", ["-c", str(ctx["cfg"] / "grype-raw.yaml")], "grype.json"),
         ("grype_policy", ["--config", str(ROOT / "policies/grype.yaml"), "--only-fixed"], "grype-policy.json"),
@@ -487,7 +475,8 @@ def benchmark_image(ctx, t, variant, arch) -> dict:
         if not sbom_ok:
             res["vulnerabilities"][key] = blank("skipped", "no valid SBOM")
             continue
-        rc, _, se = run_tool(["grype", f"sbom:{tmp_sbom}", *extra, "--fail-on", "", "-o", "json", "--file", str(raw / fname)], env, cwd)
+        argv = ["grype", f"sbom:{raw / 'syft.json'}", *extra, "--fail-on", "", "-o", "json", "--file", str(raw / fname)]
+        rc, _, se = run_tool(argv, ctx["env"], ctx["run_dir"])
         try:
             if rc != 0:
                 raise m.EvidenceError(f"grype exited {rc}: {tail(se, 400)}")
@@ -503,7 +492,9 @@ def benchmark_image(ctx, t, variant, arch) -> dict:
             err(key, str(e))
             res["vulnerabilities"][key] = blank("failed", str(e)[:300])
 
-    # -- trivy: independent scanner, reads the image itself
+
+def scan_trivy(ctx, plat_ref, plat, arch, raw, res, err):
+    """Independent scanner that reads the image itself."""
     rc, _, se = run_tool(
         [
             "trivy",
@@ -530,8 +521,8 @@ def benchmark_image(ctx, t, variant, arch) -> dict:
             str(raw / "trivy.json"),
             plat_ref,
         ],
-        env,
-        cwd,
+        ctx["env"],
+        ctx["run_dir"],
     )
     try:
         if rc != 0:
@@ -546,10 +537,12 @@ def benchmark_image(ctx, t, variant, arch) -> dict:
         err("trivy", str(e))
         res["vulnerabilities"]["trivy"] = blank("failed", str(e)[:300])
 
-    # -- supply chain: cosign on the index digest (what release.yml signs) + in-index attestations
+
+def verify_signatures(ctx, role, index_ref, raw, err) -> dict:
+    """cosign on the index digest (what release.yml signs)."""
     sc = {"status": "ok"}
     signer = ctx["matrix"]["hardened"]["signer"]
-    if res["role"] == "hardened":
+    if role == "hardened":
         ident = ["--certificate-identity", signer["identity"], "--certificate-oidc-issuer", signer["issuer"]]
         policy = {"identity_policy": "exact", "identity": signer["identity"], "issuer": signer["issuer"]}
     else:  # no expected publisher: report whether ANY keyless signature verifies
@@ -559,10 +552,10 @@ def benchmark_image(ctx, t, variant, arch) -> dict:
         ("signature", ["cosign", "verify", *ident, "-o", "json", index_ref], "signature-verification.json"),
         ("sbom_attestation", ["cosign", "verify-attestation", "--type", "spdxjson", *ident, index_ref], "attestation-verification.json"),
     ):
-        rc, so, se = run_tool(argv, env, cwd, timeout=300)
+        rc, so, se = run_tool(argv, ctx["env"], ctx["run_dir"], timeout=300)
         status = m.classify_cosign(rc, se)
         entry = {"status": status, **policy}
-        if res["role"] == "upstream" and status == "verified":
+        if role == "upstream" and status == "verified":
             entry["identity_match"] = "not_applicable"
         write_json(
             raw / fname,
@@ -578,6 +571,12 @@ def benchmark_image(ctx, t, variant, arch) -> dict:
             err(key, se)
             sc["status"] = "failed"
         sc[key] = entry
+    return sc
+
+
+def read_attestations(ctx, repo, index_ref, plat, raw, sc, err):
+    """In-index (buildx) attestations for this platform: listed, not verified."""
+    env, cwd = ctx["env"], ctx["run_dir"]
     rc, so, se = run_tool(["crane", "manifest", index_ref], env, cwd)
     try:
         if rc != 0:
@@ -599,6 +598,45 @@ def benchmark_image(ctx, t, variant, arch) -> dict:
         sc["status"] = "failed"
         sc["in_index_attestations"] = blank("failed")
         sc["provenance"] = blank("failed")
+
+
+def benchmark_image(ctx, t, variant, arch) -> dict:
+    ref, reason = variant_ref(ctx["matrix"], t, variant)
+    res = image_result(ctx["run_id"], t, variant, arch, ref)
+    out = ctx["run_dir"] / "images" / f"{t['distro']}-{t['version']}" / arch / variant
+    raw = out / "raw"
+    raw.mkdir(parents=True, exist_ok=True)
+
+    def err(step, msg):
+        res["errors"].append({"step": step, "message": tail(msg, 600)})
+
+    def finish():
+        res["status"] = res["status"] if res["status"] in ("unavailable", "unsupported") else overall_status(res)
+        res["evidence"] = {
+            "dir": str(out.relative_to(ctx["run_dir"])),
+            "files": {p.name: sha256_file(p) for p in sorted(raw.iterdir()) if p.is_file()},
+        }
+        write_json(out / "result.json", res)
+        return res
+
+    if ref is None:
+        set_all(res, "unavailable", reason)
+        return finish()
+    if arch not in t["arches"]:
+        set_all(res, "unsupported", f"{arch} is not built for {t['distro']} {t['version']}")
+        return finish()
+    check_ref(ref)
+    digests = resolve_digests(ctx, ref, arch, raw, res, err)
+    if digests is None:
+        return finish()
+    index_digest, plat = digests
+    repo, _ = split_ref(ref)
+    plat_ref, index_ref = f"{repo}@{plat}", f"{repo}@{index_digest}"
+    syft_doc = scan_syft(ctx, plat_ref, index_digest, plat, arch, raw, res, err)
+    scan_grype(ctx, syft_doc is not None and res["image"]["status"] == "ok", raw, res, err)
+    scan_trivy(ctx, plat_ref, plat, arch, raw, res, err)
+    sc = verify_signatures(ctx, res["role"], index_ref, raw, err)
+    read_attestations(ctx, repo, index_ref, plat, raw, sc, err)
     res["supply_chain"] = sc
     return finish()
 
