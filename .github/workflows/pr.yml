@@ -15,6 +15,9 @@ env:
   TRIVY_VERSION: v0.72.0
   TRIVY_INSTALL_SHA: 8a32853686209a428179bb3a1688802b25691564
   CST_VERSION: v1.22.1
+  # from the release's dockle_0.4.15_checksums.txt
+  DOCKLE_VERSION: 0.4.15
+  DOCKLE_SHA256: 8bfc9183d1d3d67800edb45bea4bb63ddf1d28bec5f89944075a07007d79caad
 
 jobs:
   lint:
@@ -187,6 +190,11 @@ jobs:
           retry sudo curl -sSfL -o /usr/local/bin/container-structure-test \
             "https://github.com/GoogleContainerTools/container-structure-test/releases/download/${CST_VERSION}/container-structure-test-linux-amd64"
           sudo chmod +x /usr/local/bin/container-structure-test
+          dockle_tgz="${RUNNER_TEMP}/dockle.tar.gz"
+          retry curl -sSfL -o "${dockle_tgz}" \
+            "https://github.com/goodwithtech/dockle/releases/download/v${DOCKLE_VERSION}/dockle_${DOCKLE_VERSION}_Linux-64bit.tar.gz"
+          echo "${DOCKLE_SHA256}  ${dockle_tgz}" | sha256sum -c -
+          sudo tar -xzf "${dockle_tgz}" -C /usr/local/bin dockle
 
       - name: Structure tests
         run: |
@@ -204,10 +212,7 @@ jobs:
         # micro only: 'full' runs as root by design (build-stage flavor),
         # which permanently trips CIS-DI-0001 at WARN threshold
         if: matrix.flavor == 'micro'
-        uses: erzz/dockle-action@e8a7c41f36f1236ca3282b298d425ffbfdb2e922 # v1
-        with:
-          image: local/${{ matrix.distro }}-hardened:${{ matrix.version }}-${{ matrix.flavor }}
-          exit-code: 1
-          failure-threshold: WARN
-          # pinned: "latest" makes the action query the GitHub API, and a failed lookup yields an empty version and a broken download
-          dockle-version: "0.4.15"
+        # run directly (pinned, checksum-verified above): the former action downloaded Dockle with no -f and no retry
+        run: |
+          dockle --exit-code 1 --exit-level WARN --timeout 10m \
+            local/${{ matrix.distro }}-hardened:${{ matrix.version }}-${{ matrix.flavor }}
