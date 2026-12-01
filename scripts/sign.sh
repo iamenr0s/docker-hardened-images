@@ -23,12 +23,12 @@ retry cosign attest --predicate "${SBOM}" --type spdxjson "${IMAGE}"
 echo "==> verifying signature"
 # Registries (notably Docker Hub) can lag before a just-pushed signature is listable
 # ("no signatures found"), so retry before failing.
-for attempt in 1 2 3 4 5 6; do
+for attempt in 1 2 3 4 5 6 7 8 9 10; do
   cosign verify \
     --certificate-identity-regexp "https://github.com/.+/.+/\.github/workflows/.+" \
     --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
     "${IMAGE}" > /dev/null && break
-  [ "${attempt}" -eq 6 ] && exit 1
-  sleep $((attempt * 15))  # 15..75s, ~225s total: Docker Hub lagged past 50s
+  [ "${attempt}" -eq 10 ] && exit 1
+  sleep $((attempt * 15))  # 15..135s, ~675s total: Docker Hub lagged past 225s on 2026-12-01
 done
 echo "signature verified for ${IMAGE}"
