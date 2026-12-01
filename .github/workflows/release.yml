@@ -169,9 +169,21 @@ jobs:
 
       - name: Install syft, grype & trivy (SHA-pinned installers, pinned versions)
         run: |
-          curl -sSfL "https://raw.githubusercontent.com/anchore/syft/${SYFT_INSTALL_SHA}/install.sh" | sudo sh -s -- -b /usr/local/bin "${SYFT_VERSION}"
-          curl -sSfL "https://raw.githubusercontent.com/anchore/grype/${GRYPE_INSTALL_SHA}/install.sh" | sudo sh -s -- -b /usr/local/bin "${GRYPE_VERSION}"
-          curl -sSfL "https://raw.githubusercontent.com/aquasecurity/trivy/${TRIVY_INSTALL_SHA}/contrib/install.sh" | sudo sh -s -- -b /usr/local/bin "${TRIVY_VERSION}"
+          # GitHub release downloads fail transiently (e.g. HTTP 5xx/618) and the installers' own curls do not retry,
+          # so retry each whole install; pipefail makes a failed script download count as a failure
+          set -o pipefail
+          retry() {
+            for attempt in 1 2 3 4; do
+              "$@" && return 0
+              echo "::warning::install attempt ${attempt} failed: $*"
+              sleep $((attempt * 15))
+            done
+            return 1
+          }
+          installer() { curl -sSfL "$1" | sudo sh -s -- -b /usr/local/bin "$2"; }
+          retry installer "https://raw.githubusercontent.com/anchore/syft/${SYFT_INSTALL_SHA}/install.sh" "${SYFT_VERSION}"
+          retry installer "https://raw.githubusercontent.com/anchore/grype/${GRYPE_INSTALL_SHA}/install.sh" "${GRYPE_VERSION}"
+          retry installer "https://raw.githubusercontent.com/aquasecurity/trivy/${TRIVY_INSTALL_SHA}/contrib/install.sh" "${TRIVY_VERSION}"
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
 
       - name: Compute tags
