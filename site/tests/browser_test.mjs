@@ -258,7 +258,12 @@ try {
   chrome.kill();
   await Promise.race([exited, sleep(5000)]);
   server.close();
-  fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  // Chrome's helper processes can outlive the browser and still write here; a leftover temp dir is not a test failure
+  try {
+    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+  } catch (e) {
+    console.warn(`warning: could not remove ${profile}: ${e.code}`);
+  }
 }
 const failed = results.filter((r) => !r.ok).length;
 console.log(`\n${results.length} checks, ${failed} failed`);
