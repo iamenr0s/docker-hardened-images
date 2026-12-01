@@ -8,6 +8,12 @@
       "description": "One PR for the benchmark lock file: its packages depend on each other and share one hashed file",
       "matchFileNames": ["benchmarks/requirements.txt"],
       "groupName": "benchmark python dependencies"
+    },
+    {
+      "description": "Benchmark cosign must equal the version release.yml's cosign-installer installs (benchmarks/matrix.yaml, test_benchmark_tools_match_release_pins); bump it with the installer, not alone",
+      "matchFileNames": [".github/actions/bench-tools/action.yml"],
+      "matchDepNames": ["sigstore/cosign"],
+      "enabled": false
     }
   ]
 }
