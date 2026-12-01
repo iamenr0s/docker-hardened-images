@@ -242,13 +242,16 @@ jobs:
           exit 1
 
   # Appends a complete, schema-valid run to the orphan benchmark-data branch (never main).
-  # Off until the repository variable BENCHMARK_PUBLISH is set to 'true'.
+  # Off until the repository variable BENCHMARK_PUBLISH is set to 'true'. Narrow manual runs
+  # (one distro or one arch) are skipped here; bench.py publish would refuse them anyway.
   publish:
     needs: [prepare, report]
     if: >-
       needs.report.outputs.status == 'complete' &&
       vars.BENCHMARK_PUBLISH == 'true' &&
-      github.ref == 'refs/heads/main'
+      github.ref == 'refs/heads/main' &&
+      contains(fromJSON('["enabled", "all"]'), inputs.targets || 'enabled') &&
+      (inputs.arch || 'all') == 'all'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

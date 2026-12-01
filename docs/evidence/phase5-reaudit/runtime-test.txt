@@ -1,0 +1,20 @@
+==> build (podman)
+PASS  image user is 65532:65532
+==> run: read-only root, all capabilities dropped, no-new-privileges, non-root, tmpfs /tmp
+PASS  service answers /healthz
+    /info: {"uid":65532,"gid":65532,"cap_eff":"0000000000000000","cap_bnd":"0000000000000000","no_new_privs":"1","root_writable":false,"tmp_writable":true,"system_certs":148,"libc":"2.36","shell_available":false}
+PASS  process runs as 65532:65532
+PASS  no effective capabilities
+PASS  empty capability bounding set
+PASS  no_new_privs is set
+PASS  root filesystem is read-only
+PASS  /tmp (tmpfs) is writable
+PASS  system CA bundle is present and parses
+PASS  dynamically linked glibc loads
+PASS  no shell in the image
+PASS  exec health probe works without a shell
+PASS  exec /bin/sh is impossible
+==> troubleshooting without a shell: ephemeral debug container sharing the PID namespace
+PASS  debug container sees the app process (Name: app, Uid: 65532 65532 65532 65532)
+
+all checks passed

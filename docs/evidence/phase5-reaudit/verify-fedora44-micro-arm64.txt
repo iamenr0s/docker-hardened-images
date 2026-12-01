@@ -1,0 +1,70 @@
+
+== 1. Resolve the tag to immutable digests
+index (multi-arch) : quay.io/iamenr0s/fedora-hardened@sha256:2176146498326d508c8d718e8884f0fc4b81cd39d4616f333e63f35db1e99f62
+linux/arm64      : quay.io/iamenr0s/fedora-hardened@sha256:f099b42c1743fac4b37d97cec03dd0f5b219784d80c24a248cbc3472444e9e12
+Use these digests from now on; the tag can move, the digest cannot.
+PASS  pulled quay.io/iamenr0s/fedora-hardened@sha256:2176146498326d508c8d718e8884f0fc4b81cd39d4616f333e63f35db1e99f62 with podman
+
+== 2. Image configuration
+{
+  "architecture": "arm64",
+  "os": "linux",
+  "created": "2026-12-01T19:16:09.993097466Z",
+  "user": "65532:65532",
+  "entrypoint": null,
+  "cmd": null,
+  "workdir": "/home/nonroot",
+  "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "LANG=C.UTF-8"
+  ]
+}
+PASS  configured user is 65532:65532 (non-root)
+
+== 3. Filesystem listing (streamed from the registry, not extracted)
+entries: 4941
+PASS  no setuid/setgid files
+PASS  no shells, package managers, login or network tools
+PASS  package database kept for scanners
+
+== 4. Package inventory (syft)
+distro: Fedora Linux 44 (Forty Four)
+packages: 99
+by type: rpm=99
+
+== 5. Vulnerability scans (grype, trivy) - counts only, see docs/METHODOLOGY.md
+grype: 0 findings, 0 fixable; by severity: 
+PASS  release gate (policies/grype.yaml, fixable High/Critical) passes today
+trivy: OS packages of this distro are not supported (not measured - not zero)
+Zero findings would not mean no vulnerabilities: scanners only know published advisories.
+
+== 6. Cosign signature with the exact publisher identity
+PASS  verified for https://github.com/iamenr0s/docker-hardened-images/.github/workflows/release.yml@refs/heads/main
+  enforced: issuer https://token.actions.githubusercontent.com, workflow repository iamenr0s/docker-hardened-images, ref refs/heads/main
+  verified bundles: https://sigstore.dev/cosign/sign/v1, https://spdx.dev/Document
+PASS  an image signature bundle (cosign/sign/v1) is among them
+PASS  a different publisher identity is rejected
+PASS  a different workflow ref is rejected
+
+== 7. SBOM attestation (SPDX) with the same identity
+PASS  SPDX attestation verified
+  predicateType: https://spdx.dev/Document
+  subject: quay.io/iamenr0s/fedora-hardened@sha256:2176146498326d508c8d718e8884f0fc4b81cd39d4616f333e63f35db1e99f62
+  SPDX packages: 100
+PASS  attestation subject is this image's index digest
+
+== 8. Build provenance (buildx, stored inside the image index)
+PASS  attestation manifest sha256:00ad83f779f043c7d3bcab593136c5252b68c7483942e6b7eb19e28784153e84 is listed in the signed index
+  predicateType: https://slsa.dev/provenance/v1
+  builder: https://github.com/iamenr0s/docker-hardened-images/actions/runs/46723058941/attempts/1
+  buildType: https://github.com/moby/buildkit/blob/master/docs/attestations/slsa-definitions.md
+  frontend: gateway.v0
+  started / finished: 2026-12-01T19:16:14.778505551Z / 2026-12-01T19:16:15.191471946Z
+  resolved dependencies (first 6):
+    pkg:docker/docker/dockerfile@1.29 572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+    pkg:docker/fedora@44?platform=linux%2Farm64 15da97ed9aa94dd3d92c3925eb89520f6c80e07ea7ee24cba848d1f8b6912b3e
+  Integrity: the provenance is content-addressed and its manifest is listed in the index that the
+  signature in step 6 covers, so it is the provenance published with the signed image. It is not
+  separately signed: it is not an independent statement about how the image was built.
+
+all checks passed

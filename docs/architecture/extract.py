@@ -13,7 +13,9 @@ DOC = HERE.parent / "ARCHITECTURE.md"
 
 def main():
     text = DOC.read_text()
-    found = re.findall(r"^## (\d+)\. ([^\n]+)\n(?:(?!^## ).)*?```mermaid\n(.*?)```", text, re.M | re.S)
+    found = re.findall(
+        r"^## (\d+)\. ([^\n]+)\n(?:(?!^## ).)*?```mermaid\n(.*?)```", text, re.M | re.S
+    )
     for old in HERE.glob("*.mmd"):
         old.unlink()
     for num, title, body in found:

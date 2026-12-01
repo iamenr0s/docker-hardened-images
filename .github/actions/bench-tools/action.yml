@@ -34,12 +34,23 @@ runs:
         set -euo pipefail
         bin="${RUNNER_TEMP}/bench-bin"
         mkdir -p "${bin}"
+        # GitHub release downloads fail transiently and the installers' own curls do not retry,
+        # so retry each whole install (as release.yml and pr.yml do)
+        retry() {
+          for attempt in 1 2 3 4; do
+            "$@" && return 0
+            echo "::warning::install attempt ${attempt} failed: $*"
+            sleep $((attempt * 15))
+          done
+          return 1
+        }
+        installer() { curl -sSfL "$1" | sh -s -- -b "${bin}" "$2"; }
         # SHA-pinned installer scripts (as in release.yml); each verifies the release checksum
-        curl -sSfL "https://raw.githubusercontent.com/anchore/syft/${SYFT_INSTALL_SHA}/install.sh" | sh -s -- -b "${bin}" "${SYFT_VERSION}"
-        curl -sSfL "https://raw.githubusercontent.com/anchore/grype/${GRYPE_INSTALL_SHA}/install.sh" | sh -s -- -b "${bin}" "${GRYPE_VERSION}"
-        curl -sSfL "https://raw.githubusercontent.com/aquasecurity/trivy/${TRIVY_INSTALL_SHA}/contrib/install.sh" | sh -s -- -b "${bin}" "${TRIVY_VERSION}"
+        retry installer "https://raw.githubusercontent.com/anchore/syft/${SYFT_INSTALL_SHA}/install.sh" "${SYFT_VERSION}"
+        retry installer "https://raw.githubusercontent.com/anchore/grype/${GRYPE_INSTALL_SHA}/install.sh" "${GRYPE_VERSION}"
+        retry installer "https://raw.githubusercontent.com/aquasecurity/trivy/${TRIVY_INSTALL_SHA}/contrib/install.sh" "${TRIVY_VERSION}"
         tgz="${RUNNER_TEMP}/crane.tar.gz"
-        curl -sSfL -o "${tgz}" "https://github.com/google/go-containerregistry/releases/download/${CRANE_VERSION}/go-containerregistry_Linux_x86_64.tar.gz"
+        retry curl -sSfL -o "${tgz}" "https://github.com/google/go-containerregistry/releases/download/${CRANE_VERSION}/go-containerregistry_Linux_x86_64.tar.gz"
         echo "${CRANE_SHA256}  ${tgz}" | sha256sum -c -
         tar -xzf "${tgz}" -C "${bin}" crane
         rm -f "${tgz}"
