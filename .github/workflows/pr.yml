@@ -91,7 +91,7 @@ jobs:
           "${BENCH_PYTHON}" -m unittest discover -s benchmarks/tests
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "22"   # built-in WebSocket for the DevTools-protocol test driver
+          node-version: "26"   # built-in WebSocket for the DevTools-protocol test driver
       - name: Dashboard browser tests (synthetic fixtures)
         run: |
           "${BENCH_PYTHON}" site/tests/make_fixture_sites.py "${RUNNER_TEMP}/fixture-sites"
