@@ -7,12 +7,9 @@ on:
     # triggering. Explicit ignore list (not an allow-list) so new files
     # fail safe: anything unlisted still triggers a release.
     paths-ignore:
-      - "README.md"
+      - "**/*.md"            # documentation anywhere; no build input is Markdown
       - "docs/**"
       - "LICENSE"
-      - "CODE_OF_CONDUCT.md"
-      - "CONTRIBUTING.md"
-      - "SECURITY.md"
       - ".gitignore"
       - ".hadolint.yaml"     # lint config; enforced in pr.yml only
       - "Makefile"           # local-dev entry point; release.yml calls scripts/ directly
@@ -21,8 +18,10 @@ on:
       - ".github/dependabot.yml"
       - "renovate.json"      # bot config; cannot affect the built images
       - ".github/ISSUE_TEMPLATE/**"
-      - ".github/PULL_REQUEST_TEMPLATE.md"
       - ".github/workflows/pr.yml"
+      - ".github/workflows/autoheal.yml"               # opens snapshot-bump PRs; their merge releases
+      - ".github/workflows/renovate-auto-approve.yml"
+      - "scripts/update-snapshot.sh"                   # used by update-snapshot.yml/autoheal.yml only
       - ".github/workflows/nightly.yml"
       - ".github/workflows/rescan.yml"
       - ".github/workflows/quay-pulls-badge.yml"
