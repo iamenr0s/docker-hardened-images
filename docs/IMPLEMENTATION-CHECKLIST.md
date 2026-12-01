@@ -78,4 +78,8 @@ Repository assessed; image refs, signer identity (live Fulcio certificate), sign
 | Controlled reproducibility builds and level-by-level comparison | done (Debian 12 micro amd64) | `benchmarks/repro.sh`, `benchmarks/repro_compare.py`, `docs/REPRODUCIBILITY.md` |
 | Reproducibility fixes (timestamps, logs, shadow, hostname) | pending decision | `docs/REPRODUCIBILITY.md` (changes the release build) |
 | Exact signing identity in README and `policies/cosign-verify.md` | done | executed as written |
-## Phase 5 - release readiness audit: pending
+## Phase 5 - release readiness audit: done (CONDITIONAL GO)
+
+See [RELEASE-READINESS.md](RELEASE-READINESS.md) (re-audit of `77a8eb0`) and
+[`evidence/phase5-reaudit/`](evidence/phase5-reaudit/). The SVG/PNG exports above stay
+uncommitted by choice: GitHub renders the Mermaid sources, and all 17 render with mermaid-cli 12.2.0.

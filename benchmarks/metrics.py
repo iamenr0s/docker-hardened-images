@@ -302,7 +302,7 @@ def grype_findings(doc: dict, key: str = "matches"):
         out.append(
             {
                 "id": v["id"],
-                "aliases": sorted({r for r in related if r.startswith("CVE-")}),
+                "aliases": sorted({r for r in (v["id"], *related) if r.startswith("CVE-")}),  # a CVE id is its own alias (as for trivy)
                 "package": _str(a.get("name")),
                 "installed": _str(a.get("version")),
                 "type": _str(a.get("type")),

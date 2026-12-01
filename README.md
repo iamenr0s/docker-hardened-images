@@ -10,7 +10,7 @@
 [![License](https://img.shields.io/github/license/iamenr0s/docker-hardened-images)](LICENSE)
 
 A collection of minimal, hardened container base images built from scratch,
-targeting **near-zero CVEs** through aggressive minimisation, reproducible
+targeting **zero fixable High/Critical CVEs** through aggressive minimisation, reproducible
 pinned builds, and a fully automated patch pipeline. All images are
 multi-arch (**amd64 + arm64**), signed with **cosign**, and ship with
 **syft** SBOMs attached as attestations.
@@ -94,7 +94,7 @@ ENTRYPOINT ["/usr/bin/mytool"]
 
 ---
 
-## How near-zero CVEs is achieved
+## How zero fixable High/Critical CVEs is achieved
 
 1. **Minimal by construction** — rootfs built with
    `debootstrap --variant=minbase`; docs, man pages, locales and caches
@@ -121,7 +121,7 @@ ENTRYPOINT ["/usr/bin/mytool"]
 ## Benchmarks
 
 A weekly, independent benchmark compares each hardened image with the official
-image it is built from: image size, installed packages, grype and trivy
+standard and minimal images of the same distribution release: image size, installed packages, grype and trivy
 findings (reported separately), fixable findings, runtime hardening (shells,
 package managers, setuid files, default user) and signature/attestation
 verification. Every result is tied to image digests, scanner versions and

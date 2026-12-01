@@ -1,255 +1,275 @@
-# Release readiness - benchmark platform (Phase 5 audit, 2026-12-01)
+# Release readiness - benchmark platform (Phase 5 re-audit, 2026-12-01)
 
-Independent audit of the Phase 1-4 benchmark platform (benchmarks/, site/, benchmark.yml, pages.yml,
-.github/actions/bench-tools, examples/, docs/) against the approved requirements and the existing
-release security architecture. Audited tree: `776c2c0` plus the uncommitted Phase 1-5 changes.
-Evidence: [`docs/evidence/phase5/`](evidence/phase5/).
+Independent re-audit of the benchmark platform merged in #292 (`benchmarks/`, `site/`,
+`benchmark.yml`, `pages.yml`, `.github/actions/bench-tools`, `examples/`, docs) at `main` =
+`77a8eb0`, including the four commits after the merge (#294, #301, #303, #305). It supersedes the
+first Phase 5 audit shipped with #292 (in git history at `6fca6df`); that audit's findings M1-M3 and
+L1-L7 were re-checked, their regression tests pass, and none has regressed.
+Evidence: [`docs/evidence/phase5-reaudit/`](evidence/phase5-reaudit/).
 
 Labels: **verified** = executed in this audit, output retained; **not tested** = could not be
 executed here; **by design** = documented behaviour.
 
 ## 1. Executive summary
 
-The platform does what it claims, and its numbers are reproducible from raw evidence. The full
-enabled matrix (4 distros × 2 architectures × 4 variants = 32 images) ran to `complete` with the
-pinned tools and a single vulnerability-DB snapshot. Representative metrics recomputed with `jq`
-directly from the raw scanner output matched the reported values exactly. No critical or high
-findings. Three medium findings were fixed: one CI-breaking dashboard issue, a fairness gap that
-contradicted the methodology, and a flaky browser test. Seven low findings were also fixed. None
-of the fixes touches the image build, release, signing or CVE-exception paths.
+The benchmark measures what it says it measures, and its numbers are traceable to raw scanner
+output. A fresh full run of the enabled matrix (32 images, both architectures) on the pinned
+toolchain completed with one consistent DB snapshot. Seven images, chosen from targets the first
+audit did not recompute, were recalculated independently with `jq` from raw `grype.json`,
+`trivy.json` and `syft.json`; every value matched. Report generation is byte-for-byte
+deterministic. No critical or high findings. One medium finding (a README security claim that
+the project's own benchmark contradicts) and five low findings were fixed. None of the fixes
+touches the image build, signing, release gate or CVE-exception paths.
 
-**Verdict: CONDITIONAL GO**: the conditions are GitHub-hosted runs that this environment cannot
-perform (section 17).
+**Verdict: CONDITIONAL GO.** The remaining condition is the first GitHub-hosted run of
+`benchmark.yml` and of the Pages deployment, which this environment cannot perform (section 17).
 
 ## 2. Final architecture
 
-Unchanged by the audit (diagrams 14-17 in [ARCHITECTURE.md](ARCHITECTURE.md)):
+Unchanged by this audit (diagrams 14-17 in [ARCHITECTURE.md](ARCHITECTURE.md)); all 17 diagrams
+render with mermaid-cli 12.2.0 and match the `.mmd` sources.
 
-- `benchmark.yml` (weekly, read-only): `prepare` (validate inputs, download the DBs once, sha256 the bundle)
-  → `scan` shards per distro × arch (`--reuse-db --expect-db`, at most 4 in parallel) → `report`
-  (merge; missing shards become explicit `failed` images; schema validation; job summary) →
-  `publish` (complete runs only, `contents: write` in that job only, orphan `benchmark-data` branch,
-  off until `BENCHMARK_PUBLISH=true`).
-- `pages.yml`: builds the static dashboard from `benchmark-data` (`bench.py site` validates the
-  data; invalid data fails the build, so the previous deployment stays online) → `deploy-pages`;
-  off until `BENCHMARK_PAGES=true`.
+- `benchmark.yml` (weekly + manual, `permissions: {}` default): `prepare` (validate inputs, download
+  the DBs once, sha256 the bundle) → `scan` shards per distro × arch (`--reuse-db --expect-db`, max
+  4 parallel) → `report` (merge; missing shards become explicit `failed` images; schema validation)
+  → `publish` (complete broad runs only; `contents: write` in that job only; orphan `benchmark-data`
+  branch; off until `BENCHMARK_PUBLISH=true`).
+- `pages.yml`: builds the static dashboard from `benchmark-data` (invalid data fails the build, so the
+  previous deployment stays online) → `deploy-pages`; off until `BENCHMARK_PAGES=true`.
 - `bench.py` (orchestration, argv-only subprocesses), `metrics.py` (pure parsing of untrusted
   evidence), `report.py` (aggregation, schema, CSV/Markdown escaping), `charts.py` (stdlib SVG),
   `site/` (no dependencies, CSP `default-src 'none'`, text-only DOM insertion).
-- The release pipeline is untouched apart from `paths-ignore` entries in `release.yml`, so
-  benchmark-only commits do not trigger a release.
+- Release pipeline: only `paths-ignore` entries were added to `release.yml`; benchmarks never gate a
+  release and are not called by, nor call, any other workflow.
 
 ## 3. Completed features
 
-Matrix derived from and cross-checked against `images/*/*/env`; digest-pinned scanning of upstream
-standard/minimal and hardened full/micro images; grype (raw + release-policy view) and trivy kept
-separate; fix-state normalisation; static runtime-hardening inspection (no extraction, no execution);
-cosign signature + SPDX attestation verification with the exact release identity; in-index provenance
-presence; explicit status model (a metric that was not measured is never reported as zero);
-sharded CI with one DB snapshot; bounded history on `benchmark-data`; SVG charts and Markdown report;
-static dashboard; verification and runtime examples; reproducibility study; architecture diagrams.
+Matrix cross-checked against `images/*/*/env` in both directions; digest-pinned scans of upstream
+standard/minimal and hardened full/micro; grype raw view, grype release-policy view and trivy kept
+separate; fix-state normalisation and deduplication; static runtime-hardening inspection (no image
+code executed); cosign signature and SPDX attestation verification with the exact release identity;
+in-index provenance presence (reported as `present_unverified`); explicit status model (not measured
+is never zero); sharded CI on one DB snapshot; bounded history; SVG charts and Markdown report;
+static dashboard with freshness badge; verification and runtime examples; reproducibility study.
 
 ## 4. Requirements traceability
 
 | Requirement | Implementation | Verification (this audit) |
 |---|---|---|
-| Fair upstream vs hardened comparison | matrix + `variant_ref`, same arch, same digest-pinned inputs | verified: 32-image run, refs resolved by digest |
-| Immutable digests | `crane digest` index + platform; syft digest cross-check | verified: unit tests + real run |
-| Same scanner versions | pins read from `release.yml`; refuse on mismatch | verified: run refused newer local tools; pinned run `tool_version_mismatch: false` |
-| Same vulnerability DB | DB identity before/after; `--expect-db` in shards | verified: `databases_consistent: true`; test `test_shard_refuses_a_different_db_snapshot` |
-| Same scanner config | hermetic configs; **environment now stripped** (M2) | verified: new test `test_scanner_settings_from_the_environment_never_apply` |
-| Package/CVE counting, fix status | `metrics.packages/summarize/dedupe` | verified: recomputed independently from raw JSON (section 6) |
-| Reductions, negative values kept | `metrics.reduction` | verified: recomputed, e.g. debian grype -0.41 % |
-| Failed/partial/missing results explicit | status model, `merge` missing shards | verified: unit + integration tests |
-| Unsupported scanner coverage explicit | `trivy_os_coverage` | verified: Fedora trivy `unsupported` in the real run |
-| Signature/attestation policy | exact identity for hardened, any for upstream | verified: real run + `verify-image.sh` negative tests |
-| Historical data | `publish` (complete, newer, scheduled scope, bounded) | verified: unit tests; not tested on GitHub |
-| Dashboard safety + accessibility | CSP, textContent, contrast, a11y probes | verified: 37/37 browser checks ×3 |
-| No regressions in build/release | only `paths-ignore` added to `release.yml`; Makefile recipes unchanged | verified: diff review, Makefile recipe hash identical to `HEAD` |
-| No release gating by benchmarks | separate workflow, no `workflow_call` | verified: workflow review |
+| Fair upstream vs hardened comparison | same distro release, same arch, digest-pinned refs | verified: 32-image run; README/dashboard wording corrected (M1, L3) |
+| Immutable digests | `crane digest` index + platform; syft-read digest and config arch cross-checked | verified: real run; quay.io and docker.io digests identical (2 images checked) |
+| Same scanner versions | pins read from `release.yml`; refuses on mismatch | verified: newer local tools refused; pinned run `tool_version_mismatch: false` |
+| Same vulnerability DB | DB identity before/after; `--expect-db` in shards | verified: `databases_consistent: true` |
+| Scanner config isolation | explicit configs; `SYFT_/GRYPE_/TRIVY_*` env stripped | verified: unit test |
+| Package/CVE counting, fix status | `metrics.packages/summarize/dedupe` | verified: independent `jq` recalculation, 7 images, all metrics equal; alias edge case fixed (I1) |
+| Reductions, negative values kept | `metrics.reduction` | verified: recomputed to 0.01 % (e.g. AlmaLinux minimal→micro grype -42.65 %) |
+| Failed/partial/missing results explicit | status model, `merge` | verified: unit + integration tests (88) |
+| Unsupported scanner coverage explicit | `trivy_os_coverage` | verified: Fedora trivy `unsupported`, comparisons `incomplete` |
+| Signature/attestation policy | exact identity for hardened, `any` for upstream | verified: real run + `verify-image.sh` 13/13 ×2 |
+| Historical data, stale data | `publish` (complete, newer, broad, bounded 52); freshness badge | verified: unit tests; not tested on GitHub |
+| Dashboard safety + accessibility | CSP, textContent, link allow-list, a11y | verified: 37/37 ×3; Lighthouse a11y 100 / best practices 100, 3 states × desktop/mobile |
+| No regressions in build/release | `paths-ignore` only; Makefile recipes unchanged | verified: diff review; pre-existing recipes identical; `make -n` of every existing target |
+| No release gating by benchmarks | separate workflow | verified: workflow review |
 
-## 5. Security audit findings
+## 5. Security and quality findings (this audit)
 
-No critical or high findings. All medium and low findings were fixed and re-tested.
+No critical or high findings. All fixed items were re-tested.
 
-| ID | Sev. | Finding | Files | Evidence | Impact | Remediation (done) | Validation |
+| ID | Sev. | Finding | Files | Evidence | Impact | Remediation | Validation |
 |---|---|---|---|---|---|---|---|
-| M1 | Medium | Dashboard declared no icon, so browsers request `/favicon.ico` at the origin root, outside the Pages subpath | `site/index.html` | browser test: 2 of 37 checks failed (console 404, request outside subpath) with Chromium 159 | the PR `benchmark` job fails with current Chrome; a console error on the live site | `site/favicon.svg` + `<link rel="icon">` (same-origin, CSP unchanged); added to `SITE_FILES` | 37/37, three runs |
-| M2 | Medium | `tool_env` passed the caller's whole environment to the scanners: `GRYPE_*`/`TRIVY_*`/`SYFT_*` could silently change counts, contradicting METHODOLOGY ("no env defaults leak in") | `benchmarks/bench.py` | code review | non-comparable local results (CI environment is clean) | strip those prefixes before setting the explicit ones | new unit test |
-| M3 | Medium | Browser test removed Chrome's profile before Chrome exited (`ENOTEMPTY`), exiting 1 even with 37/37 passing | `site/tests/browser_test.mjs` | crash trace on run 1 | flaky CI | wait for Chrome to exit; retrying `rmSync` | 3 consecutive green runs |
-| L1 | Low | `history/runs.jsonl` image fields (distro/version/arch/variant) were not validated, yet chart file names are built from them; the data branch is outside `main`'s review | `benchmarks/bench.py` (`load_history`) | PoC: `distro: "x/../../../pwned"` crashed `bench.py site` with a traceback (the write was blocked only because a prefix directory did not exist) | site build crash instead of the designed `invalid` state; a fragile path boundary | validate against the matrix patterns/enums | new unit test; PoC now yields `state: invalid`, exit 1 |
-| L2 | Low | In-index attestation digests from registry data were passed to `crane` unvalidated | `benchmarks/metrics.py` | review (argv starts with `repo@`, so no option injection) | defence in depth | require `sha256:<64 hex>` | unit test |
-| L3 | Low | `bench.py validate <missing>` crashed with a traceback | `bench.py` | reproduced | UX/CI log noise | `load_json` + `EvidenceError` handled in `main` | rc 2 with a clear message |
-| L4 | Low | `publish --keep 0` kept the whole history (`rows[-0:]`) | `bench.py` | code review | unbounded history if misused | reject `--keep < 1` | review |
-| L5 | Low | `summary.md` linked `../../../docs/METHODOLOGY.md`, which breaks once copied to the data branch, the site or a job summary | `report.py` | link check | broken link | plain repository path | tests |
-| L6 | Low | `verify-image.sh` "fixable" counts were not deduplicated while "findings" were | `examples/verify/verify-image.sh` | review | inconsistent with dashboard numbers | dedupe by (id, package, version) | live run 13/13 PASS, counts equal the benchmark (242/255) |
-| L7 | Low | Claim "upstream-standard is the image the Dockerfile bootstraps FROM" is false for Debian (`debian:<suite>-slim`) | `docs/METHODOLOGY.md`, `benchmarks/matrix.yaml` | `grep FROM images/*/Dockerfile` | inaccurate documentation | corrected wording | review |
-| I1 | Info | Micro keeps dpkg/rpm metadata of removed packages, so its package/CVE counts equal full and overstate exposure | image build (pre-existing) | `bash`/`apt` in micro SBOM only via `/var/lib/dpkg` | conservative (unfavourable) numbers | documented in METHODOLOGY Limitations | - |
-| I2 | Info | CVE gaps are dominated by image freshness (upstream 8-28 days old vs hardened <1.2 days) | data | section 7 ages | readers may credit hardening for freshness | age shown beside counts; METHODOLOGY explains | - |
-| I3 | Info | Pre-existing: `pr.yml` checkouts in `lint`/`build-scan` keep credentials (zizmor `artipacked` ×2); `release.yml` SC2129 | `pr.yml`, `release.yml` | zizmor 1.17.0, actionlint | not introduced by Phase 4 | not changed (outside scope; would alter existing workflows) | - |
-| I4 | Info | `publish` keeps the write-token checkout while installing hash-pinned wheels | `benchmark.yml` | review | small supply-chain exposure in one job | accepted: `--require-hashes --only-binary`, job uploads nothing | - |
-| I5 | Info | `merge` does not re-hash raw evidence from shard artifacts | `bench.py` | review | artifacts come from the same run | accepted; hashes kept in each `result.json` | - |
+| M1 | Medium | Headline claim "near-zero CVEs" is contradicted by the project's own benchmark: hardened images have 0-303 raw grype findings, and Debian/AlmaLinux hardened have *more* raw findings than an upstream counterpart | `README.md` | `audit-p5b`: AlmaLinux hardened 303 (upstream minimal 215), Debian 242 (upstream 241), Ubuntu 98 (upstream 90) | an unsupported security claim next to a public dashboard that refutes it | **fixed**: "zero fixable High/Critical CVEs", which matches the release gate and the data | `audit-full2` and `audit-p5b`: 0 fixable High/Critical matches in all 16 hardened images, grype and trivy |
+| L1 | Low | `bench-tools` installs did not retry; #294/#301 added retries to `release.yml`/`pr.yml` for the same transient GitHub download failures | `.github/actions/bench-tools/action.yml` | diff `6fca6df..77a8eb0` | each weekly run installs tools in ≥10 jobs; one transient failure makes a shard `failed` and the run `partial` (not published) | **fixed**: same `retry` wrapper; pins, installer SHAs and checksum checks unchanged | actionlint, zizmor, shellcheck of the run block, pin-drift test |
+| L2 | Low | With `BENCHMARK_PUBLISH=true`, a narrow manual dispatch reaches `publish`, where `bench.py` refuses it with exit 2: a deliberate debug run turns red | `.github/workflows/benchmark.yml` | code review (`cmd_publish`) | false alarms; trains operators to ignore red runs | **fixed**: job-level condition skips narrow selections; `bench.py` refusal kept as backstop | actionlint, zizmor; not tested on GitHub |
+| L3 | Low | README and dashboard said each hardened image is compared with "the official image it is built from"; hardened images are `FROM scratch` and Debian bootstraps from `-slim` | `README.md`, `site/index.html` | README's own "Built `FROM scratch`"; METHODOLOGY (L7 of the first audit) | inaccurate fairness description | **fixed**: "official standard and minimal images of the same distribution release" | browser tests 37/37 |
+| L4 | Low | The four scripts added in #292 are committed `100644`; the docs tell users to run them directly, which fails with "Permission denied" (unnoticed because `core.fileMode=false` locally) | `examples/verify/verify-image.sh`, `examples/hardened-runtime/test.sh`, `benchmarks/repro.sh`, `docs/architecture/render.sh` | `git ls-files -s`; exit 126 reproduced | documented commands fail on a fresh clone | **fixed**: mode `100755` staged in the index | scripts executed as documented |
+| L5 | Low | ruff is not run in CI; 2 files from #292 failed `ruff format`, and the first audit reported "ruff check + format: clean" | `site/tests/make_fixture_sites.py`, `docs/architecture/extract.py`, `pr.yml` | `ruff format --check` | style drift, inaccurate evidence | **fixed** formatting (fixture output proven identical); CI enforcement **recommended**, not done (adds a tool install to `pr.yml`) | ruff 0.14.0 clean |
+| I1 | Info | `grype_findings` built CVE aliases only from related vulnerabilities, so a CVE-id match whose related list names another CVE dropped its own id from `unique_ids` | `benchmarks/metrics.py` | 0 affected matches in all 32 real images | none observed; theoretical undercount | **fixed** (CVE id is its own alias, as for trivy) + regression test | 88 tests |
+| I2 | Info | In the dashboard's `invalid` state the error text includes the builder's absolute path | `bench.py` (`load_valid_latest`) | fixture `invalid/data/index.json` | discloses a CI runner path only | not changed | - |
+| I3 | Info | `pages.yml` rebuilds on a cron 2 h after the benchmark rather than on publish; a delayed run leaves the site a week behind | `pages.yml` | review | mitigated by the freshness badge (stale after 8 days) | recommend `workflow_run` on `benchmark` later | - |
+| I4 | Info | `bench.py site` schema-validates `latest.json` and history rows, but copies `latest.csv`, `summary.md`, `metadata.json` from `benchmark-data` unvalidated (served as static files, never rendered as HTML) | `bench.py` (`cmd_site`) | review | branch tampering could change downloadable files | restrict `benchmark-data` pushes with a ruleset (prerequisite) | - |
+| I5 | Info | Pre-existing, outside this platform: `pr.yml` `lint`/`build-scan` checkouts keep credentials (zizmor `artipacked`); `release.yml` SC2129; micro keeps package metadata of removed packages (counts equal full); Ubuntu hardened ships 6 fixable Medium findings (the gate is High+ by policy) | various | zizmor, actionlint, data | none new | unchanged (existing security policy) | - |
 
-Also reviewed with no issue found: action pinning (all full SHAs, test-enforced), workflow
-permissions (`{}` default, per-job least privilege), input handling (env-only, validated by
-`plan`), tool integrity (SHA-pinned installers that verify checksums; crane sha256; hash-pinned
-wheels), DB bundle integrity (sha256 passed as job output), CSV formula neutralisation, Markdown/SVG
-escaping, dashboard sinks (no HTML strings, `safeLink` allow-list), shadow/passwd redaction, cosign
-identity policy (exact identity; regexp only for upstream, labelled `any`), provenance described
-as `present_unverified` (not overclaimed).
+Re-checked with no issue found: every action pinned to a full SHA (test-enforced); per-job least
+privilege; workflow inputs reach shells only via env and are validated against the matrix; tool
+integrity (SHA-pinned installers with checksum verification, crane sha256, hash-pinned wheels,
+pip-audit clean); DB bundle sha256 passed as a job output; no `actions/cache` (no cache-poisoning
+surface); archives extracted only after a hash check and only named members; refs and digests
+regex-validated before reaching argv; scanner output parsed defensively (malformed → `failed`, never
+0); history field validation before file names; CSV formula neutralisation; Markdown/SVG escaping;
+dashboard sinks; `/etc/shadow` contents redacted from evidence; cosign identity policy exact for
+hardened images; provenance described as `present_unverified`; no secrets used by the benchmark
+workflows. The `pr.yml` drift guard was observed blocking a cosign-only Renovate bump on GitHub
+(run 46704964385).
 
 ## 6. Benchmark integrity assessment
 
-- **Independent recalculation (verified).** For debian 12 amd64 (all 4 variants), findings, fixable,
-  critical, trivy findings, unique packages and compressed size were recomputed with `jq` from
-  `grype.json`, `trivy.json` and `syft.json`. Every value equals `latest.json`. Reductions were
-  recomputed by hand: grype (241→242) = -0.41 %, size standard→full = 33.87 %,
-  minimal→micro = -2.08 %.
-- **Reference-run hashes** in ENGINEERING-EVIDENCE.md (`latest.json`, `latest.csv`, `summary.md`,
-  `metadata.json`) match the files on disk.
-- **Architecture/version consistency**: every variant of a target is scanned for the same
-  `linux/<arch>`; syft-read digest and config architecture are cross-checked.
-- **Coverage**: trivy cannot scan Fedora, so it is recorded as `unsupported` and Fedora comparisons
-  are `incomplete`, never 100 %. Grype does cover Fedora 44 (`fedora:distro:fedora:44` namespace).
-  Its zeros are real measurements against a feed that lists only fixed advisories.
-- **Unfavourable results are shown**: AlmaLinux micro is 41.5 % larger and has 42.7 % more grype
-  findings than `almalinux:9-minimal`. Debian hardened has 0.4 % more findings than upstream.
-  Ubuntu hardened has 9.3 % more grype findings, but 17.1 % fewer trivy findings and 50 % fewer
-  fixable findings.
-- **No unsupported comparative claims** remain in README, docs or the dashboard.
+- **Independent recalculation (verified).** From raw evidence of run `audit-full2`, with `jq` only:
+  AlmaLinux 9 amd64 upstream-standard / upstream-minimal / hardened-micro, Ubuntu 24.04 amd64
+  upstream-standard / hardened-full, Fedora 44 arm64 upstream-standard and amd64 hardened-full.
+  Grype findings, fixable, critical, high; trivy findings and fixable; unique packages; compressed size;
+  setuid count: all equal to `latest.json`. Reductions recomputed: equal to 0.01 %.
+- **Evidence integrity.** `audit-full2` raw evidence (302 files) matches its committed sha256 manifest;
+  its four summary files are byte-identical to the committed copies.
+- **Determinism.** `bench.py report` on `audit-p5b` reproduces `latest.json`, `latest.csv` and
+  `summary.md` byte-for-byte.
+- **Run-to-run interpretation.** Between `audit-full2` (02:51Z) and `audit-p5b` (22:47Z): package
+  counts are identical for all 30 measured images; upstream images with unchanged digests changed
+  only where the vulnerability DB changed (AlmaLinux grype +14/+4, Ubuntu grype +4, trivy +15);
+  every hardened image was rebuilt (new digests). History therefore mixes DB drift and image
+  changes; the dashboard marks DB changes and digest changes on trend charts.
+- **Fairness.** Same distro release, same `linux/<arch>`, same scanner versions and DB snapshot for
+  every image of a run. Upstream images are 8-29 days old, hardened ones under 2 days, so CVE gaps
+  are largely freshness (shown beside the counts). Micro counts equal full because package metadata
+  is kept (conservative for the hardened side).
+- **Coverage.** trivy does not scan Fedora: recorded as `unsupported`, comparisons `incomplete`.
+  Ubuntu has no official minimal image: `unavailable` by matrix declaration.
+- **Unfavourable results are published**: AlmaLinux micro is 41.5 % larger and has 40.9 % more raw
+  grype findings than `almalinux:9-minimal`; Debian hardened has 0.4 % more grype and trivy findings
+  than upstream; Ubuntu hardened has 8.9 % more grype findings (but 10 % fewer trivy findings and
+  50 % fewer fixable ones).
+- **Claims.** After M1 and L3, no README, doc or dashboard text claims more than the data shows.
+  The release-policy view is documented as an approximation of the gate (it scans the SBOM).
 
 ## 7. Actual benchmark results (verified)
 
-Run `audit-full2`: 2026-12-01T02:51:52Z → 03:09:23Z, `complete`, 32 images (30 ok, 2 unavailable:
-Ubuntu publishes no minimal image), `databases_consistent: true`, tools syft v1.46.0, grype v0.115.0,
-trivy v0.72.0, cosign v3.1.5, crane v0.22.1 (match pins), grype DB built 2026-11-30T06:29:54Z, trivy DB
-2026-11-30T13:07:49Z. Summary outputs and a sha256 manifest of all 302 raw files:
-[`evidence/phase5/run-audit-full2/`](evidence/phase5/run-audit-full2/) (`latest.json` sha256
-`06a3a73fd34fdd54cbabaa2fbf88358792db67fd02ac6f696d48bdd061c36bce`).
+Run `audit-p5b`: 2026-12-01T22:47:02Z → 23:05:35Z, `complete`, 32 images (30 ok, 2 `unavailable`:
+no official Ubuntu minimal image), commit `77a8eb0`, `databases_consistent: true`,
+`tool_version_mismatch: false`; syft v1.46.0, grype v0.115.0, trivy v0.72.0, cosign v3.1.5,
+crane v0.22.1; grype DB built 2026-12-01T06:28:10Z, trivy DB 2026-12-01T19:01:25Z. Summary files and
+a sha256 manifest of the 270 raw files:
+[`evidence/phase5-reaudit/run-audit-p5b/`](evidence/phase5-reaudit/run-audit-p5b/)
+(`latest.json` sha256 `6fcb028f3a51532a08827ed34f9e8d8434d0af628eda7413658ebf5caf272aed`).
 
-linux/amd64 (arm64: identical package and finding counts; sizes within 6 %):
+linux/amd64 (arm64: identical package and finding counts):
 
 | Target | Variant | Age (d) | Size MB | Pkgs | grype (fixable) | crit/high | trivy (fixable) | setuid | cosign |
 |---|---|---|---|---|---|---|---|---|---|
-| almalinux 9 | upstream-standard | 14.2 | 71.7 | 166 | 583 (34) | 0/26 | 34 (34) | 8 | not_found |
-| | upstream-minimal | 14.2 | 36.2 | 102 | 211 (29) | 0/19 | 29 (29) | 3 | not_found |
-| | hardened-full | 0.4 | 52.6 | 127 | 301 (0) | 0/10 | 0 (0) | 0 | verified |
-| | hardened-micro | 0.4 | 51.3 | 127 | 301 (0) | 0/10 | 0 (0) | 0 | verified |
-| debian 12 | upstream-standard | 8.1 | 48.5 | 88 | 241 (11) | 2/52 | 254 (11) | 8 | not_found |
-| | upstream-minimal | 8.1 | 28.2 | 88 | 241 (11) | 2/52 | 254 (11) | 8 | not_found |
-| | hardened-full | 1.1 | 32.1 | 92 | 242 (0) | 2/53 | 255 (0) | 0 | verified |
-| | hardened-micro | 1.1 | 28.8 | 92 | 242 (0) | 2/53 | 255 (0) | 0 | verified |
-| fedora 44 | upstream-standard | 28.3 | 69.8 | 147 | 40 (40) | 0/31 | unsupported | 9 | not_found |
-| | upstream-minimal | 0.9 | 56.8 | 106 | 0 (0) | 0/0 | unsupported | 6 | not_found |
-| | hardened-full | 0.4 | 38.5 | 99 | 0 (0) | 0/0 | unsupported | 0 | verified |
-| | hardened-micro | 0.4 | 36.9 | 99 | 0 (0) | 0/0 | unsupported | 0 | verified |
-| ubuntu 24.04 | upstream-standard | 20.3 | 29.8 | 92 | 86 (12) | 0/0 | 35 (12) | 8 | not_found |
+| almalinux 9 | upstream-standard | 15.0 | 71.7 | 166 | 597 (43) | 0/24 | 34 (34) | 8 | not_found |
+| | upstream-minimal | 15.0 | 36.2 | 102 | 215 (38) | 0/18 | 29 (29) | 3 | not_found |
+| | hardened-full | 0.1 | 52.6 | 127 | 303 (0) | 0/5 | 0 (0) | 0 | verified |
+| | hardened-micro | 0.1 | 51.3 | 127 | 303 (0) | 0/5 | 0 (0) | 0 | verified |
+| debian 12 | upstream-standard | 8.9 | 48.5 | 88 | 241 (11) | 2/52 | 254 (11) | 8 | not_found |
+| | upstream-minimal | 8.9 | 28.2 | 88 | 241 (11) | 2/52 | 254 (11) | 8 | not_found |
+| | hardened-full | 2.0 | 32.1 | 92 | 242 (0) | 2/53 | 255 (0) | 0 | verified |
+| | hardened-micro | 2.0 | 28.8 | 92 | 242 (0) | 2/53 | 255 (0) | 0 | verified |
+| fedora 44 | upstream-standard | 29.1 | 69.8 | 147 | 40 (40) | 0/31 | unsupported | 9 | not_found |
+| | upstream-minimal | 0.7 | 56.8 | 106 | 0 (0) | 0/0 | unsupported | 6 | not_found |
+| | hardened-full | 0.1 | 38.5 | 99 | 0 (0) | 0/0 | unsupported | 0 | verified |
+| | hardened-micro | 0.1 | 36.9 | 99 | 0 (0) | 0/0 | unsupported | 0 | verified |
+| ubuntu 24.04 | upstream-standard | 21.2 | 29.8 | 92 | 90 (12) | 0/0 | 50 (12) | 8 | not_found |
 | | upstream-minimal | - | unavailable | | | | | | |
-| | hardened-full | 0.4 | 29.8 | 94 | 94 (6) | 0/0 | 29 (6) | 0 | verified |
-| | hardened-micro | 0.4 | 26.6 | 94 | 94 (6) | 0/0 | 29 (6) | 0 | verified |
+| | hardened-full | 0.1 | 29.8 | 94 | 98 (6) | 0/0 | 45 (6) | 0 | verified |
+| | hardened-micro | 0.1 | 26.6 | 94 | 98 (6) | 0/0 | 45 (6) | 0 | verified |
 
-What is consistent across all targets: hardened images have 0 setuid/setgid files, micro has no
-shell, package manager or network tool, and the release signature and SPDX attestation verify
-with the exact identity. Size, package and raw-CVE comparisons depend on the target and include
-negative results. Zero findings do not mean an image has no vulnerabilities.
+Consistent across all targets: hardened images have 0 setuid/setgid files, a locked root account
+and no network tools; micro has no shell or package manager and runs as `65532:65532`; signature and
+SPDX attestation verify with the exact release identity; 0 fixable High/Critical findings. Size,
+package and raw-CVE comparisons depend on the target and include negative results. Zero findings do
+not mean an image has no vulnerabilities.
 
-## 8. Test and linting results (verified; [`evidence/phase5/checks.txt`](evidence/phase5/checks.txt))
+## 8. Test and linting results ([`evidence/phase5-reaudit/checks.txt`](evidence/phase5-reaudit/checks.txt))
 
 | Check | Result |
 |---|---|
 | `bench.py validate-matrix` | matrix ok |
-| unit + offline integration tests (`unittest`) | 87 passed (85 before + 2 new regression tests, plus new assertions) |
-| ruff 0.14.0 check + format | clean |
-| ShellCheck 0.11.0 (repo scripts, benchmarks, examples, docs) | clean |
-| actionlint 1.7.12 (all workflows, checksum-verified binary) | only pre-existing `release.yml` SC2129 style note |
+| unit + offline integration tests | 88 passed on Python 3.14 and on Python 3.12 with the hash-pinned `requirements.txt` (as CI) |
+| ruff 0.14.0 check + format (`benchmarks site docs/architecture`) | clean (after L5) |
+| ShellCheck 0.11.0 (`pr.yml` file set + the `bench-tools` run block) | clean |
+| actionlint 1.7.12, checksum-verified, **all** workflows | only pre-existing `release.yml` SC2129 |
 | zizmor 1.17.0 offline (benchmark.yml, pages.yml, bench-tools) | 0 findings (3 documented ignores) |
-| yamllint 1.37.1 | clean |
-| pip-audit 2.9.0 on `requirements.txt` | no known vulnerabilities |
-| relative Markdown links (42 files) | all resolve (after L5) |
-| external links (101 URLs) | 97 return 200; 4 are identifiers rather than pages (certificate identity, OIDC issuer, SPDX predicate URI, `OWNER/REPO` placeholder) |
-| dashboard browser tests incl. a11y probes, contrast light/dark, XSS fixture, mobile layout | 37/37 ×3 runs (Chromium 159, no sandbox: host AppArmor, synthetic local data only) |
-| practical: `examples/verify/verify-image.sh` on `debian-hardened:12-micro` | 13/13 PASS (live registry, Sigstore) |
-| practical: `examples/hardened-runtime/test.sh` (podman) | 14/14 PASS |
-| full benchmark matrix, both arches | `complete`, 32 images, 17.5 min |
-| Makefile existing targets | recipes byte-identical to `HEAD` |
+| yamllint 1.37.1 | clean (relaxed rules listed in checks.txt) |
+| pip-audit on `requirements.txt` | no known vulnerabilities |
+| relative Markdown links and anchors | 24 files, 54 links, 0 broken |
+| Mermaid diagrams | 17/17 render; no drift from ARCHITECTURE.md |
+| dashboard browser tests (a11y probes, contrast, XSS fixture, mobile) | 37/37, three runs (Chrome for Testing 159) |
+| Lighthouse 12.8.2 on ok/empty/invalid states, desktop + mobile | accessibility 100, best practices 100 (all 6) |
+| practical: `verify-image.sh` debian-hardened:12-micro amd64, fedora-hardened:44-micro arm64 | 13/13 PASS each (live registry, Sigstore) |
+| practical: `hardened-runtime/test.sh` (podman 5.7.0) | 14/14 PASS |
+| full enabled matrix, both arches | `complete`, 32 images, 18.5 min |
+| reproducibility: report rebuild; independent recalculation | byte-identical; all values equal |
+| existing Makefile targets | pre-existing recipes identical; `make -n` lint/build/test/sbom/scan/push as before |
+| GitHub-hosted `pr.yml` `benchmark` job | green on PR runs 46757282500, 46757258920, 46704948309 |
+| GitHub-hosted `benchmark.yml`, `publish`, Pages deployment | **not tested**: never run (first schedule 2026-12-06) |
 
 ## 9. Operational cost assessment
 
-Measured locally: about 33 s per image, sequential (17.5 min for 32 images), 227 MB raw evidence
-for 32 images, about 1.6 GB scanner DBs. This is consistent with [BENCHMARKS.md](BENCHMARKS.md)
-estimates for the weekly enabled selection: about 45 runner-minutes, about 15 min wall clock with
-4 parallel shards, about 0.25 GB evidence kept 30 days, and a 1.6 GB DB artifact kept 1 day.
-Registry load (estimate) is a few anonymous Docker Hub manifest reads per upstream image per week,
-well under rate limits. `benchmark-data` grows by about 60 KB per run, bounded at 52 runs.
+Measured: 18.5 min for 32 images sequentially (~35 s/image), 228 MB raw evidence per full run, about
+1.6 GB scanner DBs. Expected in CI (estimates, consistent with [BENCHMARKS.md](BENCHMARKS.md)): about
+45 runner-minutes and 15 min wall clock per weekly run with 4 parallel shards; 8 shard artifacts
+(~0.23 GB total) kept 30 days, a 1-day DB artifact, a 90-day report artifact. Registry load: a few
+manifest reads per upstream image per week on Docker Hub, far below anonymous limits; hardened
+images are read from quay.io. `benchmark-data` grows by about 60 KB per run, bounded at 52 runs.
+Free for a public repository.
 
 ## 10. Known limitations
 
-The scanners only see package metadata (micro counts overstate exposure, I1). CVE gaps are mostly
-freshness (I2). trivy does not cover Fedora. Feeds differ by distro, so cross-distro comparisons
-are meaningless. Provenance is presence-checked, not verified. Upstream images are not
-cosign-signed, which says nothing about their security. Phase 1 evidence is local only.
+Scanners see package metadata only (micro counts equal full). CVE gaps are dominated by image age.
+trivy does not cover Fedora. Feeds differ per distro, so cross-distro comparisons are meaningless.
+Provenance is presence-checked, not verified. Upstream images are not cosign-signed, which says
+nothing about their security. The policy view approximates the release gate. History mixes DB and
+image changes. Raw evidence for local runs is not committed (sha256 manifests are).
 
 ## 11. Outstanding risks
 
-- The modified workflows have not run on GitHub-hosted runners in this audit (condition 1).
-- `benchmark-data` is protected only by repository write access; validation (L1, schema checks)
-  limits the damage but does not authenticate the data. A branch ruleset is recommended.
-- Pre-existing `pr.yml` credential persistence (I3) remains, by scope decision.
-- The first `publish` and Pages deployment have not been executed (forbidden in this phase).
+- `benchmark.yml` (including the L1/L2 changes), `publish` and the Pages deployment have never run
+  on GitHub.
+- `benchmark-data` is protected only by repository write access (I4).
+- ruff is not enforced in CI (L5); style drift can recur.
+- Pre-existing `pr.yml` credential persistence (I5) remains, by scope decision.
 
 ## 12. Deployment prerequisites
 
-Phase 1-5 changes committed on a branch and merged to `main` via a PR with a green `pr.yml`
-(including the `benchmark` job); repository variables `QUAY_ORG`/`DOCKERHUB_ORG` already set;
-Pages source = GitHub Actions; `github-pages` environment allows `main`; optionally a ruleset
-restricting pushes to `benchmark-data` to the Actions bot.
+This audit's changes reviewed and merged to `main` via a PR with green `lint`, `benchmark` and
+`build-scan` jobs; `QUAY_ORG`/`DOCKERHUB_ORG` already set (verified); Pages source = GitHub Actions;
+`github-pages` environment allows `main`; recommended: a ruleset restricting pushes to
+`benchmark-data` to GitHub Actions.
 
 ## 13. Deployment procedure
 
-1. Open the PR; require `lint`, `build-scan` and `benchmark` jobs green. Merge.
-2. `gh workflow run benchmark.yml -f targets=debian -f version=12 -f arch=amd64`. Expect
-   `prepare` → `scan (debian-amd64)` → `report` green. Nothing is published (narrow selection).
-3. `gh workflow run benchmark.yml -f targets=enabled -f arch=all`. Expect 8 shards, report `complete`.
+1. Merge the audit PR.
+2. `gh workflow run benchmark.yml -f targets=debian -f version=12 -f arch=amd64`; expect `prepare`,
+   `scan (debian-amd64)`, `report` green and `publish` skipped.
+3. `gh workflow run benchmark.yml -f targets=enabled -f arch=all`; expect 8 shards and report `complete`.
 4. Set `BENCHMARK_PUBLISH=true`, re-dispatch step 3, confirm one commit on `benchmark-data`.
-5. Set `BENCHMARK_PAGES=true`, `gh workflow run pages.yml`, open the site and check that
-   `state=ok` is shown in the job log and on the page.
+5. Set `BENCHMARK_PAGES=true`, `gh workflow run pages.yml`; check `state=ok` in the job log and on
+   the page.
 
 ## 14. Rollback procedure
 
-- Stop immediately: unset `BENCHMARK_PUBLISH` / `BENCHMARK_PAGES` (the jobs are skipped), or
-  `gh workflow disable benchmark.yml` / `pages.yml`.
-- Bad data: `git revert` the publish commit on `benchmark-data`, then re-run `pages.yml`.
-- Bad dashboard build: a failing `site` build leaves the previous deployment online. To return to
-  an older version, revert on `main` and re-run `pages.yml`, or unpublish Pages in the repository
-  settings.
-- Code: revert the merge commit. The release pipeline is unaffected apart from the `paths-ignore`
-  entries in `release.yml`.
+- Stop: unset `BENCHMARK_PUBLISH` / `BENCHMARK_PAGES` (jobs are skipped) or `gh workflow disable`.
+- Bad data: `git revert` the publish commit on `benchmark-data`, re-run `pages.yml`.
+- Bad dashboard: a failing build keeps the previous deployment; otherwise revert on `main` and re-run
+  `pages.yml`, or unpublish Pages.
+- Code: revert the merge commit; the release pipeline only gained `paths-ignore` entries.
 
 ## 15. Maintenance guidance
 
-- When bumping syft/grype/trivy in `release.yml`, update `bench-tools` in the same PR; the
-  `WorkflowPins` test fails on drift. Bump cosign/crane in `matrix.yaml` together with the action.
-- A new `images/<distro>/<version>/env` needs a matrix target (`validate-matrix` fails otherwise).
-- Run `make benchmark-check-refs ARCH=all` when upstream tags change.
-- Regenerate `requirements.txt` with the `uv pip compile` command in `requirements.in`.
-- Treat a red weekly run as a data-quality signal. It never gates releases.
+- Bump syft/grype/trivy in `release.yml` and `bench-tools` together (the pin test fails on drift);
+  bump cosign/crane in `matrix.yaml` with the action; Renovate holds cosign-only bumps.
+- Every new `images/<distro>/<version>/env` needs a matrix target (`validate-matrix` enforces it).
+- Run `make benchmark-check-refs ARCH=all` when upstream tags change; regenerate
+  `requirements.txt` with the command in `requirements.in`; run
+  `uvx ruff@0.14.0 format benchmarks site docs/architecture` before committing.
+- A red weekly run is a data-quality signal and never gates releases.
 
 ## 16. Engineering evidence index
 
 | Evidence | Location |
 |---|---|
-| Phase 5 checks log | `docs/evidence/phase5/checks.txt` |
-| Full-matrix run summaries + raw-evidence sha256 manifest | `docs/evidence/phase5/run-audit-full2/` |
-| Raw evidence (227 MB, local only) | git-ignored `benchmarks/results/audit-full2/` of the maintainer's working copy; `sha256sum -c` against `raw-evidence.sha256` passes |
+| Checks log (lint, tests, browser, Lighthouse, practical, GitHub run ids) | `docs/evidence/phase5-reaudit/checks.txt` |
+| Full-matrix run summaries + raw-evidence sha256 manifest | `docs/evidence/phase5-reaudit/run-audit-p5b/` |
+| Practical test logs | `docs/evidence/phase5-reaudit/verify-*.txt`, `runtime-test.txt` |
+| Raw evidence (228 MB each, local only) | git-ignored `benchmarks/results/audit-p5b/`, `audit-full2/` |
+| First Phase 5 audit and its evidence | `6fca6df:docs/RELEASE-READINESS.md`, `docs/evidence/phase5/` |
 | Phases 1-4 | [ENGINEERING-EVIDENCE.md](ENGINEERING-EVIDENCE.md), `docs/evidence/phase4/` |
-| Regression tests added | `test_scanner_settings_from_the_environment_never_apply`, `test_history_rows_with_unsafe_fields_are_rejected`, extra assertions in `SupplyChain.test_in_index_attestations` |
+| Regression test added | `test_grype_cve_id_counts_even_when_related_lists_another_cve` |
 
 ## 17. Verdict: CONDITIONAL GO
 
-No critical or high findings remain open. Validated in this environment: everything in section 8.
-**Not tested here:** execution of `benchmark.yml`, `pages.yml` and the modified `pr.yml` job on
-GitHub-hosted runners, publishing to `benchmark-data`, and the Pages deployment. Conditions:
+No critical or high findings are open; M1 and L1-L5 are fixed and re-tested. Validated here:
+everything in section 8 except the last row. **Not tested:** `benchmark.yml` on GitHub-hosted
+runners, publishing to `benchmark-data`, and the Pages deployment. Conditions:
 
-1. `pr.yml`'s `benchmark` job (now including M1/M3) and a dispatched `benchmark.yml` run are green
-   on GitHub before `BENCHMARK_PUBLISH` is enabled.
+1. A dispatched `benchmark.yml` run (procedure steps 2-3) is green on GitHub before
+   `BENCHMARK_PUBLISH` is enabled.
 2. The first published run and Pages build are reviewed before `BENCHMARK_PAGES` stays on.

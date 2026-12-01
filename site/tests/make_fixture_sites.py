@@ -37,7 +37,9 @@ def image(distro, version, arch, variant, scale, digest):
         "layer_count": 1,
         "default_user": "65532:65532" if variant == "hardened-micro" else "",
         "packages_status": "ok",
-        "packages_total": 90 if hardened else 80,  # hardened worse on purpose: must be shown as worse
+        "packages_total": 90
+        if hardened
+        else 80,  # hardened worse on purpose: must be shown as worse
         "packages_os": 90 if hardened else 80,
         "packages_application": 0,
         "hardening_status": "ok",
@@ -82,12 +84,34 @@ def run(run_id, started, tools, grype_built, digest_of):
     images = []
     for d, v in (("alpha", "1"), ("beta", "2.04")):
         for arch in ("amd64", "arm64"):
-            for variant in ("upstream-standard", "upstream-minimal", "hardened-full", "hardened-micro"):
-                images.append(image(d, v, arch, variant, 1.0 if d == "alpha" else 1.3, digest_of(d, variant)))
-    for r in images:  # a scanner that does not support one distro: not measured, never 0
+            for variant in (
+                "upstream-standard",
+                "upstream-minimal",
+                "hardened-full",
+                "hardened-micro",
+            ):
+                images.append(
+                    image(
+                        d,
+                        v,
+                        arch,
+                        variant,
+                        1.0 if d == "alpha" else 1.3,
+                        digest_of(d, variant),
+                    )
+                )
+    for (
+        r
+    ) in images:  # a scanner that does not support one distro: not measured, never 0
         if r["distro"] == "beta":
             not_measured(r, "trivy", "unsupported")
-    failed = next(r for r in images if r["distro"] == "alpha" and r["arch"] == "arm64" and r["variant"] == "upstream-minimal")
+    failed = next(
+        r
+        for r in images
+        if r["distro"] == "alpha"
+        and r["arch"] == "arm64"
+        and r["variant"] == "upstream-minimal"
+    )
     failed["status"] = "partial"
     not_measured(failed, "grype", "failed")
     return {
@@ -97,7 +121,10 @@ def run(run_id, started, tools, grype_built, digest_of):
         "finished_at": started,
         "commit": "0" * 40 + XSS,
         "tools": {**tools, "syft": "v1.0.0"},
-        "databases": {"grype_built": grype_built, "trivy_updated_at": "2026-01-01T00:00:00Z"},
+        "databases": {
+            "grype_built": grype_built,
+            "trivy_updated_at": "2026-01-01T00:00:00Z",
+        },
         "images": images,
     }
 
@@ -106,14 +133,42 @@ def history():
     t1 = {"grype": "v0.1.0", "trivy": "v0.1.0", "cosign": "v1", "crane": "v1"}
     t2 = {**t1, "grype": "v0.2.0" + XSS}
     return [
-        run("SYN-1", "2026-01-04T05:23:00Z", t1, "2026-01-04T00:00:00Z", lambda d, v: "a"),
-        run("SYN-2", "2026-01-11T05:23:00Z", t1, "2026-01-11T00:00:00Z", lambda d, v: "b" if v == "hardened-micro" else "a"),
-        run("SYN-3", "2026-01-18T05:23:00Z", t2, "2026-01-18T00:00:00Z", lambda d, v: "b" if v == "hardened-micro" else "a"),
+        run(
+            "SYN-1",
+            "2026-01-04T05:23:00Z",
+            t1,
+            "2026-01-04T00:00:00Z",
+            lambda d, v: "a",
+        ),
+        run(
+            "SYN-2",
+            "2026-01-11T05:23:00Z",
+            t1,
+            "2026-01-11T00:00:00Z",
+            lambda d, v: "b" if v == "hardened-micro" else "a",
+        ),
+        run(
+            "SYN-3",
+            "2026-01-18T05:23:00Z",
+            t2,
+            "2026-01-18T00:00:00Z",
+            lambda d, v: "b" if v == "hardened-micro" else "a",
+        ),
     ]
 
 
 def site(data: Path, out: Path):
-    cmd = [sys.executable, str(BENCH), "site", "--data-dir", str(data), "--out", str(out), "--preview", f"{BANNER} {XSS}"]
+    cmd = [
+        sys.executable,
+        str(BENCH),
+        "site",
+        "--data-dir",
+        str(data),
+        "--out",
+        str(out),
+        "--preview",
+        f"{BANNER} {XSS}",
+    ]
     subprocess.run(cmd, check=False)
 
 
@@ -122,16 +177,22 @@ def main(out: Path):
         shutil.rmtree(out)
     data = out / "_data"
     (data / "ok" / "history").mkdir(parents=True)
-    (data / "ok" / "history" / "runs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in history()))
+    (data / "ok" / "history" / "runs.jsonl").write_text(
+        "".join(json.dumps(r) + "\n" for r in history())
+    )
     site(data / "ok", out / "ok")
     (data / "empty").mkdir()
     site(data / "empty", out / "empty")
     (data / "invalid" / "latest").mkdir(parents=True)
-    (data / "invalid" / "latest" / "latest.json").write_text(json.dumps({"schema_version": "1.0.0", "run": {"note": XSS}}))
+    (data / "invalid" / "latest" / "latest.json").write_text(
+        json.dumps({"schema_version": "1.0.0", "run": {"note": XSS}})
+    )
     site(data / "invalid", out / "invalid")
     # valid at build time, corrupted afterwards (e.g. a truncated or tampered deployment)
     site(data / "ok", out / "broken-history")
-    (out / "broken-history" / "data" / "history.jsonl").write_text('{"run_id": "x", "images": "' + XSS + '"}\n{truncated')
+    (out / "broken-history" / "data" / "history.jsonl").write_text(
+        '{"run_id": "x", "images": "' + XSS + '"}\n{truncated'
+    )
     shutil.rmtree(data)
 
 

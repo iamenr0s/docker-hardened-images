@@ -159,6 +159,10 @@ class Vulnerabilities(unittest.TestCase):
         self.assertEqual(s["fixable"], 2)
         self.assertEqual(s["affected_packages"], 4)
 
+    def test_grype_cve_id_counts_even_when_related_lists_another_cve(self):
+        match = {"vulnerability": {"id": "CVE-2026-1"}, "artifact": {}, "relatedVulnerabilities": [{"id": "CVE-2026-2"}]}
+        self.assertEqual(m.summarize(m.grype_findings({"matches": [match]}))["unique_ids"], 2)
+
     def test_grype_ignored_matches(self):
         self.assertEqual(len(m.grype_findings(fixture("grype.json"), "ignoredMatches")), 1)
 

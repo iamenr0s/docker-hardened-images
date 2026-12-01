@@ -1,0 +1,44 @@
+# Phase 5 re-audit checks - 2026-12-01T22:59Z, tree: 77a8eb0 + uncommitted audit fixes
+## bench.py validate-matrix
+matrix ok
+## unittest (python 3.14.4, system packages)
+Ran 88 tests in 25.495s
+OK
+## ruff 0.14.0 check + format (benchmarks site docs/architecture)
+12 files already formatted
+## shellcheck 0.11.0 (pr.yml file set + bench-tools run block)
+clean
+## actionlint 1.7.12 (checksum-verified), all workflows
+.github/workflows/release.yml:192:9: shellcheck reported issue in this script: SC2129:style:2:1: Consider using { cmd1; cmd2; } >> file instead of individual redirects [shellcheck]
+## zizmor 1.17.0 --offline (benchmark.yml, pages.yml, bench-tools)
+No findings to report. Good job! (3 ignored, 5 suppressed)
+## yamllint 1.37.1 (relaxed: line-length, document-start, truthy, comments, braces off)
+clean
+## pip-audit (benchmarks/requirements.txt)
+No known vulnerabilities found
+## unittest (python 3.12 via uv, hash-pinned requirements.txt as in CI)
+Ran 88 tests in 24.201s
+OK
+## dashboard browser tests (Chrome for Testing 159.0.8154.6, synthetic fixture sites, 3 runs)
+37 checks, 0 failed
+37 checks, 0 failed
+37 checks, 0 failed
+## Lighthouse 12.8.2 (accessibility, best-practices) on fixture sites
+ok/desktop: accessibility=100 best-practices=100
+ok/mobile: accessibility=100 best-practices=100
+empty/desktop: accessibility=100 best-practices=100
+empty/mobile: accessibility=100 best-practices=100
+invalid/desktop: accessibility=100 best-practices=100
+invalid/mobile: accessibility=100 best-practices=100
+## Mermaid diagrams (mermaid-cli 12.2.0): 17/17 render; .mmd files match ARCHITECTURE.md (extract.py, no drift)
+## relative Markdown links: 24 files, 54 links, 0 broken
+## practical: examples/verify/verify-image.sh (live registry + Sigstore, pinned tools)
+quay.io/iamenr0s/debian-hardened:12-micro amd64: all checks passed (13 PASS)
+quay.io/iamenr0s/fedora-hardened:44-micro arm64: all checks passed (13 PASS)
+## practical: examples/hardened-runtime/test.sh (podman 5.7.0)
+all checks passed (14 PASS)
+## independent jq recalculation vs audit-full2 latest.json (7 images: almalinux 9 x3, ubuntu 24.04 x2, fedora 44 x2)
+grype findings/fixable/critical/high, trivy findings/fixable, packages, compressed size, setuid: all equal
+## fixable High/Critical across the 16 hardened images of audit-full2: grype 0, trivy 0
+## GitHub-hosted: pr.yml 'benchmark' job green on runs 46757282500, 46757258920, 46704948309; drift guard failed run 46704964385 as designed (cosign-only bump)
+## GitHub-hosted: benchmark.yml never run; pages.yml run 46644356150 skipped (BENCHMARK_PAGES unset, as designed)
