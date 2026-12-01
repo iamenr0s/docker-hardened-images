@@ -209,3 +209,5 @@ jobs:
           image: local/${{ matrix.distro }}-hardened:${{ matrix.version }}-${{ matrix.flavor }}
           exit-code: 1
           failure-threshold: WARN
+          # pinned: "latest" makes the action query the GitHub API, and a failed lookup yields an empty version and a broken download
+          dockle-version: "0.4.15"
