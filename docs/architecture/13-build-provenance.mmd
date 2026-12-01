@@ -1,0 +1,5 @@
+flowchart LR
+  bk["BuildKit via build-push-action,<br/>provenance: mode=max"] --> am["attestation manifest per platform<br/>(in-toto, https://slsa.dev/provenance/v1)"]
+  am --> idx[image index]
+  idx -->|digest covered by| sig["🔒 cosign signature"]
+  am -.->|not separately signed| note["integrity bound to the signed index;<br/>no independent authenticity"]

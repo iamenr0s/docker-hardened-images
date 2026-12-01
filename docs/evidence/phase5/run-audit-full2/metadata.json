@@ -1,0 +1,79 @@
+{
+  "config": {
+    "grype_policy_sha256": "sha256:fccb9fa2a1668ba4a6e219f4b6e0eb87cc69f9069e0fdbd0753bfe6f0138ed65",
+    "grype_raw_config_sha256": "sha256:9aee3e875e9cafcb974a70517a522059598073e0f809dcd2dd9fab9bbb5eb5a5",
+    "matrix_sha256": "sha256:7644986ca149ccbdde5c77e9b66fe593d791dc3e5e8ca36b0b02112af8a88afb",
+    "selection": {
+      "arch": "all",
+      "distro": null,
+      "variants": [
+        "upstream-standard",
+        "upstream-minimal",
+        "hardened-full",
+        "hardened-micro"
+      ],
+      "version": null
+    },
+    "syft_config_sha256": "sha256:f0ac6a82ac41eab76c0aa62f6870192725b588c29e952410a7e1b38e0fce7f6b"
+  },
+  "counts": {
+    "images": 32,
+    "ok": 30,
+    "unavailable": 2
+  },
+  "databases": {
+    "grype": {
+      "archive_checksum": "sha256:c9a56ab96bee5486a9eedb395cc92fe0e29d7487d1d07baac00d94d2daa9de3b",
+      "built": "2026-11-30T06:29:54Z",
+      "db_sha256": "sha256:548112d91d1ecf2bc20b658e5fe7901d91ef2ff65844cb44e6ce67ee59c158fe",
+      "schema_version": "v6.1.10",
+      "source": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-11-30T00:25:42Z_1796020194.tar.zst",
+      "valid": true
+    },
+    "trivy": {
+      "db_sha256": "sha256:0b0ccf1e6b383f1714e95a0d707fe6629acc17ede1e5fd7900cfdf65f9823395",
+      "downloaded_at": "2026-11-30T14:28:10.713184826Z",
+      "updated_at": "2026-11-30T13:07:49.908137254Z",
+      "version": 2
+    },
+    "trivy_java": {
+      "updated_at": "2026-11-30T00:59:23.451296425Z",
+      "version": 1
+    }
+  },
+  "databases_consistent": true,
+  "finished_at": "2026-12-01T03:09:23Z",
+  "git": {
+    "branch": "main",
+    "commit": "776c2c0ed7fbc1f0c53a96b07d42aeaef6bd2f14",
+    "dirty": true
+  },
+  "run_id": "audit-full2",
+  "schema_version": "1.0.0",
+  "started_at": "2026-12-01T02:51:52Z",
+  "status": "complete",
+  "status_reasons": [],
+  "tool_version_mismatch": false,
+  "tools": {
+    "cosign": {
+      "pinned": "v3.1.5",
+      "version": "v3.1.5"
+    },
+    "crane": {
+      "pinned": "v0.22.1",
+      "version": "v0.22.1"
+    },
+    "grype": {
+      "pinned": "v0.115.0",
+      "version": "v0.115.0"
+    },
+    "syft": {
+      "pinned": "v1.46.0",
+      "version": "v1.46.0"
+    },
+    "trivy": {
+      "pinned": "v0.72.0",
+      "version": "v0.72.0"
+    }
+  }
+}

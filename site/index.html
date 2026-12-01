@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Hardened image benchmarks</title>
+  <meta name="description" content="Weekly measurements of the hardened images against their official upstream images: size, packages, vulnerability findings, runtime hardening and signatures.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><!-- else browsers fetch /favicon.ico outside the Pages subpath -->
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to results</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <h1>Hardened image benchmarks</h1>
+      <button type="button" id="theme" class="ghost">Theme: automatic</button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div id="banners" aria-live="polite"></div>
+
+    <section id="run" aria-labelledby="run-h" hidden>
+      <h2 id="run-h" class="sr-only">Benchmark run</h2>
+      <dl id="run-facts" class="facts"></dl>
+    </section>
+
+    <form id="filters" class="filters" hidden aria-label="Filters">
+      <div class="field"><label for="f-run">Benchmark run</label><select id="f-run"></select></div>
+      <div class="field"><label for="f-distro">Distribution</label><select id="f-distro"></select></div>
+      <div class="field"><label for="f-version">Version</label><select id="f-version"></select></div>
+      <div class="field"><label for="f-arch">Architecture</label><select id="f-arch"></select></div>
+      <div class="field"><label for="f-scanner">Scanner</label><select id="f-scanner"></select></div>
+      <fieldset class="field"><legend>Image variants</legend><div id="f-variants" class="checks"></div></fieldset>
+      <fieldset class="field"><legend>Severities</legend><div id="f-severities" class="checks"></div></fieldset>
+    </form>
+
+    <section id="s-compare" aria-labelledby="h-compare" hidden>
+      <h2 id="h-compare">Official vs hardened</h2>
+      <p class="note">Each hardened image next to the official image it is built from. Lower is better for every metric
+        here; a <strong>worse</strong> result is shown as such, not hidden. Findings follow the scanner and severity filters.</p>
+      <div id="compare"></div>
+    </section>
+
+    <section id="s-vulns" aria-labelledby="h-vulns" hidden>
+      <h2 id="h-vulns">Vulnerability findings by severity</h2>
+      <p class="note">Findings are vulnerability × package matches, unfixed included. Zero reported findings do not mean an image has no vulnerabilities.</p>
+      <div id="vulns"></div>
+    </section>
+
+    <section id="s-size" aria-labelledby="h-size" hidden>
+      <h2 id="h-size">Image size and packages</h2>
+      <div id="size"></div>
+    </section>
+
+    <section id="s-hardening" aria-labelledby="h-hardening" hidden>
+      <h2 id="h-hardening">Runtime hardening</h2>
+      <p class="note">Static inspection of the image filesystem and configuration; nothing from the image is executed.</p>
+      <div id="hardening"></div>
+    </section>
+
+    <section id="s-supply" aria-labelledby="h-supply" hidden>
+      <h2 id="h-supply">Signatures and attestations</h2>
+      <p class="note">Hardened images are verified against the exact release-workflow identity; upstream images against any keyless identity.
+        In-index provenance is present but not signed, so it is reported as unverified.</p>
+      <div id="supply"></div>
+    </section>
+
+    <section id="s-trends" aria-labelledby="h-trends" hidden>
+      <h2 id="h-trends">History</h2>
+      <p class="note">One point per published run. A dashed line marks a scanner or database version change and a diamond
+        an image digest change: values on either side are not like-for-like. Gaps mean not measured.</p>
+      <div id="trends"></div>
+    </section>
+
+    <section id="s-data" aria-labelledby="h-data">
+      <h2 id="h-data">Data and method</h2>
+      <ul id="links" class="links"></ul>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Static page: no cookies, no tracking, no third-party requests. Values come only from validated benchmark data.</p>
+  </footer>
+</body>
+</html>

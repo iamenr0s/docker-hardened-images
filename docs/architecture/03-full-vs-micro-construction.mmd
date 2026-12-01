@@ -1,0 +1,9 @@
+flowchart LR
+  boot["bootstrap stage<br/>(official distro image)"] --> rootfs["rootfs built and upgraded"]
+  rootfs --> hf["harden-full: hardening.sh full"]
+  rootfs --> hm["harden-micro: hardening.sh micro"]
+  hf --> c1["🔒 strip all setuid/setgid bits<br/>🔒 remove curl, wget, nc, netcat, telnet<br/>🔒 lock root"]
+  hm --> c1m["same as full, plus:"]
+  c1m --> c2["🔒 remove apt/dpkg or dnf/dnf5/yum/rpm,<br/>keep the package database for scanners<br/>🔒 remove shells, login tools, perl (deb)"]
+  c1 --> full["FROM scratch: full<br/>root, CMD bash (for build stages)"]
+  c2 --> micro["FROM scratch: micro<br/>USER 65532:65532, WORKDIR /home/nonroot<br/>(runtime base)"]

@@ -1,0 +1,23 @@
+flowchart TB
+  subgraph DEB["deb family: build-rootfs-deb.sh (Debian, Ubuntu)"]
+    d0{SNAPSHOT set?}
+    d0 -->|yes| d0a["🔒 snapshot.debian.org / snapshot.ubuntu.com<br/>at the pinned timestamp, GPG verified"]
+    d0 -->|no| d0b[live mirrors]
+    d0a --> d1["debootstrap --variant=minbase<br/>+ ca-certificates, tzdata, netbase"]
+    d0b --> d1
+    d1 -.->|"fail (e.g. 503)"| d1r["retry 3x with backoff,<br/>then print debootstrap.log and fail"]
+    d1 --> d2[apt sources pinned to the same snapshot]
+    d2 --> d3["dpkg path-exclude: docs, man, locales"]
+    d3 --> d4["strip docs, caches, logs, /tmp"]
+    d4 --> d5["add user nonroot 65532:65532"]
+    d5 --> d6["empty /etc/machine-id"]
+    d6 --> d7[clamp mtimes to the snapshot epoch]
+  end
+  subgraph RPM["rpm family: build-rootfs-rpm.sh (Fedora, Alma, Rocky, CentOS, Oracle, Amazon)"]
+    r0["EL: use the authoritative baseurl<br/>(mirrorlist disabled)"] --> r1["dnf --installroot with host repos:<br/>dnf, coreutils-single, glibc-minimal-langpack,<br/>filesystem, ca-certificates, tzdata, release package"]
+    r1 --> r2["Fedora: /var/lib/rpm compat symlink"]
+    r2 --> r3["update-ca-trust if the CA bundle is empty"]
+    r3 --> r4["dnf clean, add user nonroot 65532"]
+  end
+  d7 --> up["Dockerfile: chroot apt-get upgrade<br/>(security + updates), remove resolv.conf"]
+  r4 --> up2["Dockerfile: chroot dnf upgrade, remove resolv.conf"]

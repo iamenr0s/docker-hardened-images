@@ -1,0 +1,8 @@
+flowchart LR
+  in["schedule Sun 05:23 or dispatch<br/>(inputs validated by bench.py plan)"] --> prep["prepare (contents: read):<br/>pinned tools, DBs downloaded once"]
+  prep -->|"bench-db, sha256 as job output"| s1["scan shards: distro x arch,<br/>at most 4 in parallel"]
+  s1 -->|"🔒 --expect-db: refuse any other DB snapshot"| res[results + raw evidence]
+  res --> rep["report: merge, missing shard = failed results,<br/>schema validation, job summary"]
+  s1 -.->|"fail / timeout"| rep
+  rep -->|complete| pub[publish gate]
+  rep -.->|partial or failed| red["red workflow, not published"]

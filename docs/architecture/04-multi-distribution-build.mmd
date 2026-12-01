@@ -1,0 +1,9 @@
+flowchart TB
+  env["images/DISTRO/VERSION/env<br/>SUITE, VERSION, SNAPSHOT, EXTRA_TAGS"] --> df["images/DISTRO/Dockerfile"]
+  common["images/common/: build-rootfs-deb.sh,<br/>build-rootfs-rpm.sh, hardening.sh"] --> df
+  df --> b1["deb bootstrap FROM:<br/>debian:SUITE-slim, ubuntu:SUITE"]
+  df --> b2["rpm bootstrap FROM: fedora:V, almalinux:V,<br/>rockylinux/rockylinux:V, quay.io/centos/centos:streamV,<br/>oraclelinux:V, amazonlinux:V"]
+  b1 --> out["DISTRO-hardened:VERSION-full and -micro"]
+  b2 --> out
+  matrix["workflow matrices (pr.yml, release.yml, rescan.yml):<br/>8 distros, 19 versions, 2 flavors = 38 images"] --> out
+  bm["benchmarks/matrix.yaml<br/>(checked against every env file)"] -.-> out

@@ -1,0 +1,10 @@
+flowchart LR
+  c1["update-snapshot.yml, daily 01:00 UTC"] -->|"bump SNAPSHOT in deb-family env files"| prs[pull request]
+  c2["autoheal.yml (nightly failure)"] -->|bump snapshot to now| prs
+  c3["Dependabot weekly:<br/>GitHub Actions, Debian base image"] --> prs
+  c4["Renovate: config:recommended"] --> prs
+  ap["renovate-auto-approve.yml:<br/>approves renovate[bot] and github-actions[bot] PRs"] -.-> prs
+  prs --> gate["🔒 pr.yml: lint, 38 builds, structure tests,<br/>SBOM, grype + trivy gate, dockle"]
+  gate -->|pass| merge["auto-merge (snapshot PRs)"]
+  gate -.->|fail| hold[PR stays open]
+  merge --> rel["release.yml / nightly rebuild:<br/>gated, signed publish"]
