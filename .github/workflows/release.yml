@@ -19,6 +19,7 @@ on:
       - "tests/**"           # structure tests; run in pr.yml, not here
       - ".github/CODEOWNERS"
       - ".github/dependabot.yml"
+      - "renovate.json"      # bot config; cannot affect the built images
       - ".github/ISSUE_TEMPLATE/**"
       - ".github/PULL_REQUEST_TEMPLATE.md"
       - ".github/workflows/pr.yml"
