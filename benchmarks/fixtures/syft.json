@@ -1,0 +1,349 @@
+{
+ "_comment": "SYNTHETIC test fixture shaped like syft v1.46.0 syft-json output; not from a real image",
+ "artifacts": [
+  {
+   "id": "bash5.2.15-2/var/lib/dpkg/status",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "name": "bash",
+   "type": "deb",
+   "version": "5.2.15-2"
+  },
+  {
+   "id": "bash5.2.15-2/usr/share/doc/bash/copyright",
+   "locations": [
+    {
+     "path": "/usr/share/doc/bash/copyright"
+    }
+   ],
+   "name": "bash",
+   "type": "deb",
+   "version": "5.2.15-2"
+  },
+  {
+   "id": "libc62.36-9/var/lib/dpkg/status",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "name": "libc6",
+   "type": "deb",
+   "version": "2.36-9"
+  },
+  {
+   "id": "dash0.5.12-2/var/lib/dpkg/status",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "name": "dash",
+   "type": "deb",
+   "version": "0.5.12-2"
+  },
+  {
+   "id": "requests2.31.0/usr/lib/python3/dist-packages",
+   "locations": [
+    {
+     "path": "/usr/lib/python3/dist-packages"
+    }
+   ],
+   "name": "requests",
+   "type": "python",
+   "version": "2.31.0"
+  }
+ ],
+ "distro": {
+  "id": "debian",
+  "versionID": "12"
+ },
+ "files": [
+  {
+   "id": "/bin",
+   "location": {
+    "path": "/bin"
+   },
+   "metadata": {
+    "groupID": 0,
+    "linkDestination": "usr/bin",
+    "mimeType": "",
+    "mode": 1000000777,
+    "size": 0,
+    "type": "SymbolicLink",
+    "userID": 0
+   }
+  },
+  {
+   "id": "/usr",
+   "location": {
+    "path": "/usr"
+   },
+   "metadata": {
+    "groupID": 0,
+    "mimeType": "",
+    "mode": 20000000755,
+    "size": 0,
+    "type": "Directory",
+    "userID": 0
+   }
+  },
+  {
+   "id": "/usr/bin",
+   "location": {
+    "path": "/usr/bin"
+   },
+   "metadata": {
+    "groupID": 0,
+    "mimeType": "",
+    "mode": 20000000755,
+    "size": 0,
+    "type": "Directory",
+    "userID": 0
+   }
+  },
+  {
+   "id": "/usr/bin/bash",
+   "location": {
+    "path": "/usr/bin/bash"
+   },
+   "metadata": {
+    "groupID": 0,
+    "mimeType": "",
+    "mode": 755,
+    "size": 0,
+    "type": "RegularFile",
+    "userID": 0
+   }
+  },
+  {
+   "id": "/usr/bin/sh",
+   "location": {
+    "path": "/usr/bin/sh"
+   },
+   "metadata": {
+    "groupID": 0,
+    "linkDestination": "dash",
+    "mimeType": "",
+    "mode": 1000000777,
+    "size": 0,
+    "type": "SymbolicLink",
+    "userID": 0
+   }
+  },
+  {
+   "id": "/usr/bin/dash",
+   "location": {
+    "path": "/usr/bin/dash"
+   },
+   "metadata": {
+    "groupID": 0,
+    "mimeType": "",
+    "mode": 755,
+    "size": 0,
+    "type": "RegularFile",
+    "userID": 0
+   }
+  },
+  {
+   "id": "/usr/bin/passwd",
+   "location": {
+    "path": "/usr/bin/passwd"
+   },
+   "metadata": {
+    "groupID": 0,
+    "mimeType": "",
+    "mode": 40000755,
+    "size": 0,
+    "type": "RegularFile",
+    "userID": 0
+   }
+  },
+  {
+   "id": "/usr/bin/chage",
+   "location": {
+    "path": "/usr/bin/chage"
+   },
+   "metadata": {
+    "groupID": 0,
+    "mimeType": "",
+    "mode": 20000755,
+    "size": 0,
+    "type": "RegularFile",
+    "userID": 0
+   }
+  },
+  {
+   "id": "/usr/bin/su",
+   "location": {
+    "path": "/usr/bin/su"
+   },
+   "metadata": {
+    "groupID": 0,
+    "linkDestination": "/usr/bin/passwd",
+    "mimeType": "",
+    "mode": 40000755,
+    "size": 0,
+    "type": "HardLink",
+    "userID": 0
+   }
+  },
+  {
+   "id": "/usr/bin/curl",
+   "location": {
+    "path": "/usr/bin/curl"
+   },
+   "metadata": {
+    "groupID": 0,
+    "linkDestination": "/nonexistent/curl",
+    "mimeType": "",
+    "mode": 1000000777,
+    "size": 0,
+    "type": "SymbolicLink",
+    "userID": 0
+   }
+  },
+  {
+   "id": "/usr/bin/wget",
+   "location": {
+    "path": "/usr/bin/wget"
+   },
+   "metadata": {
+    "groupID": 0,
+    "linkDestination": "../../../../../usr/bin/apt-get",
+    "mimeType": "",
+    "mode": 1000000777,
+    "size": 0,
+    "type": "SymbolicLink",
+    "userID": 0
+   }
+  },
+  {
+   "id": "/usr/bin/apt-get",
+   "location": {
+    "path": "/usr/bin/apt-get"
+   },
+   "metadata": {
+    "groupID": 0,
+    "mimeType": "",
+    "mode": 755,
+    "size": 0,
+    "type": "RegularFile",
+    "userID": 0
+   }
+  },
+  {
+   "id": "/usr/bin/nc",
+   "location": {
+    "path": "/usr/bin/nc"
+   },
+   "metadata": {
+    "groupID": 0,
+    "linkDestination": "ncloop",
+    "mimeType": "",
+    "mode": 1000000777,
+    "size": 0,
+    "type": "SymbolicLink",
+    "userID": 0
+   }
+  },
+  {
+   "id": "/usr/bin/ncloop",
+   "location": {
+    "path": "/usr/bin/ncloop"
+   },
+   "metadata": {
+    "groupID": 0,
+    "linkDestination": "nc",
+    "mimeType": "",
+    "mode": 1000000777,
+    "size": 0,
+    "type": "SymbolicLink",
+    "userID": 0
+   }
+  },
+  {
+   "id": "/usr/bin/setuid-dir",
+   "location": {
+    "path": "/usr/bin/setuid-dir"
+   },
+   "metadata": {
+    "groupID": 0,
+    "mimeType": "",
+    "mode": 40000755,
+    "size": 0,
+    "type": "Directory",
+    "userID": 0
+   }
+  },
+  {
+   "id": "/var/lib/dpkg/status",
+   "location": {
+    "path": "/var/lib/dpkg/status"
+   },
+   "metadata": {
+    "groupID": 0,
+    "mimeType": "",
+    "mode": 644,
+    "size": 0,
+    "type": "RegularFile",
+    "userID": 0
+   }
+  },
+  {
+   "contents": "cm9vdDohOjIwMDAwOjA6OTk5OTk6Nzo6Ogpub25yb290Oio6MjAwMDA6MDo5OTk5OTo3Ojo6Cg==",
+   "id": "/etc/shadow",
+   "location": {
+    "path": "/etc/shadow"
+   },
+   "metadata": {
+    "groupID": 0,
+    "mimeType": "",
+    "mode": 640,
+    "size": 0,
+    "type": "RegularFile",
+    "userID": 0
+   }
+  },
+  {
+   "contents": "cm9vdDp4OjA6MDpyb290Oi9yb290Oi9iaW4vc2gKbm9ucm9vdDp4OjY1NTMyOjY1NTMyOjovaG9tZS9ub25yb290Oi9zYmluL25vbG9naW4K",
+   "id": "/etc/passwd",
+   "location": {
+    "path": "/etc/passwd"
+   },
+   "metadata": {
+    "groupID": 0,
+    "mimeType": "",
+    "mode": 644,
+    "size": 0,
+    "type": "RegularFile",
+    "userID": 0
+   }
+  }
+ ],
+ "source": {
+  "metadata": {
+   "architecture": "amd64",
+   "config": "eyJhcmNoaXRlY3R1cmUiOiAiYW1kNjQiLCAib3MiOiAibGludXgiLCAiY3JlYXRlZCI6ICIyMDI2LTExLTAxVDAwOjAwOjAwWiIsICJjb25maWciOiB7IlVzZXIiOiAibm9ucm9vdCJ9fQ==",
+   "imageSize": 9000,
+   "layers": [
+    {
+     "digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+     "size": 4000
+    },
+    {
+     "digest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "size": 5000
+    }
+   ],
+   "manifest": "eyJzY2hlbWFWZXJzaW9uIjogMiwgIm1lZGlhVHlwZSI6ICJhcHBsaWNhdGlvbi92bmQub2NpLmltYWdlLm1hbmlmZXN0LnYxK2pzb24iLCAiY29uZmlnIjogeyJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5jb25maWcudjEranNvbiIsICJkaWdlc3QiOiAic2hhMjU2OmNjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2MiLCAic2l6ZSI6IDEwMH0sICJsYXllcnMiOiBbeyJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLm9jaS5pbWFnZS5sYXllci52MS50YXIrZ3ppcCIsICJkaWdlc3QiOiAic2hhMjU2OmRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQiLCAic2l6ZSI6IDEwMDB9LCB7Im1lZGlhVHlwZSI6ICJhcHBsaWNhdGlvbi92bmQub2NpLmltYWdlLmxheWVyLnYxLnRhcitnemlwIiwgImRpZ2VzdCI6ICJzaGEyNTY6ZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZSIsICJzaXplIjogMjUwMH1dfQ==",
+   "manifestDigest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "mediaType": "application/vnd.oci.image.manifest.v1+json",
+   "os": "linux"
+  },
+  "type": "image"
+ }
+}

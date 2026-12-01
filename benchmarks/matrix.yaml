@@ -1,0 +1,85 @@
+# Benchmark matrix: official upstream images vs this project's hardened images.
+#
+# Hardened refs are NOT listed here: they are derived from images/<distro>/<version>/env
+# (the build's own source of truth) as <hardened.registry>/<distro>-hardened:<version>-{full,micro}.
+# Every target must have a matching env file, and every env file must have a target
+# (enabled or not) - `bench.py validate-matrix` enforces both directions.
+#
+# `standard` is the official image each Dockerfile bootstraps FROM (see
+# images/<distro>/Dockerfile), except Debian, which bootstraps from the -slim image
+# (its `minimal` ref); the hardened rootfs itself is built from distro packages, not
+# copied from the bootstrap image. `minimal: null` means no official minimal image
+# exists; `minimal_note` says why.
+# `bench.py check-refs` re-resolves every ref below against its registry.
+schema_version: 1
+
+hardened:
+  # quay.io and docker.io receive the same multi-arch push (identical digests);
+  # quay is used to keep anonymous Docker Hub pulls for the upstream images.
+  registry: quay.io/iamenr0s
+  # Signer identity read from the live Fulcio certificate of a published image.
+  signer:
+    identity: https://github.com/iamenr0s/docker-hardened-images/.github/workflows/release.yml@refs/heads/main
+    issuer: https://token.actions.githubusercontent.com
+
+# Tools not already pinned in .github/workflows/release.yml (syft/grype/trivy are read
+# from there so the benchmark always uses the release pipeline's scanner versions).
+tools:
+  cosign: v3.1.5   # version installed by sigstore/cosign-installer v4.1.4 (release.yml)
+  crane: v0.22.1
+
+comparisons:
+  - baseline: upstream-standard
+    candidate: hardened-full
+    label: "Official standard vs hardened full (build-stage equivalents)"
+  - baseline: upstream-minimal
+    candidate: hardened-micro
+    label: "Official minimal vs hardened micro (runtime bases)"
+    caveat: "Upstream minimal images keep a shell and a package manager; hardened micro removes both, so they are not drop-in equivalents."
+  - baseline: upstream-standard
+    candidate: hardened-micro
+    label: "Official standard vs hardened micro (additional: default upstream pull vs smallest hardened)"
+    caveat: "Different intended use: hardened micro is a shell-less runtime base, not a general-purpose image."
+
+targets:
+  - { distro: debian, version: "12", enabled: true, arches: [amd64, arm64],
+      standard: docker.io/library/debian:12, minimal: docker.io/library/debian:12-slim }
+  - { distro: debian, version: "13", enabled: false, arches: [amd64, arm64],
+      standard: docker.io/library/debian:13, minimal: docker.io/library/debian:13-slim }
+  - { distro: ubuntu, version: "22.04", enabled: false, arches: [amd64, arm64],
+      standard: docker.io/library/ubuntu:22.04, minimal: null,
+      minimal_note: "Ubuntu publishes no official minimal container image" }
+  - { distro: ubuntu, version: "24.04", enabled: true, arches: [amd64, arm64],
+      standard: docker.io/library/ubuntu:24.04, minimal: null,
+      minimal_note: "Ubuntu publishes no official minimal container image" }
+  - { distro: ubuntu, version: "26.04", enabled: false, arches: [amd64, arm64],
+      standard: docker.io/library/ubuntu:26.04, minimal: null,
+      minimal_note: "Ubuntu publishes no official minimal container image" }
+  - { distro: fedora, version: "42", enabled: false, arches: [amd64, arm64],
+      standard: docker.io/library/fedora:42, minimal: registry.fedoraproject.org/fedora-minimal:42 }
+  - { distro: fedora, version: "43", enabled: false, arches: [amd64, arm64],
+      standard: docker.io/library/fedora:43, minimal: registry.fedoraproject.org/fedora-minimal:43 }
+  - { distro: fedora, version: "44", enabled: true, arches: [amd64, arm64],
+      standard: docker.io/library/fedora:44, minimal: registry.fedoraproject.org/fedora-minimal:44 }
+  - { distro: almalinux, version: "8", enabled: false, arches: [amd64, arm64],
+      standard: docker.io/library/almalinux:8, minimal: docker.io/library/almalinux:8-minimal }
+  - { distro: almalinux, version: "9", enabled: true, arches: [amd64, arm64],
+      standard: docker.io/library/almalinux:9, minimal: docker.io/library/almalinux:9-minimal }
+  - { distro: almalinux, version: "10", enabled: false, arches: [amd64, arm64],
+      standard: docker.io/library/almalinux:10, minimal: docker.io/library/almalinux:10-minimal }
+  - { distro: rockylinux, version: "8", enabled: false, arches: [amd64, arm64],
+      standard: docker.io/rockylinux/rockylinux:8, minimal: docker.io/rockylinux/rockylinux:8-minimal }
+  - { distro: rockylinux, version: "9", enabled: false, arches: [amd64, arm64],
+      standard: docker.io/rockylinux/rockylinux:9, minimal: docker.io/rockylinux/rockylinux:9-minimal }
+  - { distro: rockylinux, version: "10", enabled: false, arches: [amd64, arm64],
+      standard: docker.io/rockylinux/rockylinux:10, minimal: docker.io/rockylinux/rockylinux:10-minimal }
+  - { distro: centos, version: "9", enabled: false, arches: [amd64, arm64],
+      standard: quay.io/centos/centos:stream9, minimal: quay.io/centos/centos:stream9-minimal }
+  - { distro: centos, version: "10", enabled: false, arches: [amd64, arm64],
+      standard: quay.io/centos/centos:stream10, minimal: quay.io/centos/centos:stream10-minimal }
+  - { distro: oraclelinux, version: "8", enabled: false, arches: [amd64, arm64],
+      standard: docker.io/library/oraclelinux:8, minimal: docker.io/library/oraclelinux:8-slim }
+  - { distro: oraclelinux, version: "9", enabled: false, arches: [amd64, arm64],
+      standard: docker.io/library/oraclelinux:9, minimal: docker.io/library/oraclelinux:9-slim }
+  - { distro: amazonlinux, version: "2023", enabled: false, arches: [amd64, arm64],
+      standard: docker.io/library/amazonlinux:2023, minimal: public.ecr.aws/amazonlinux/amazonlinux:2023-minimal }

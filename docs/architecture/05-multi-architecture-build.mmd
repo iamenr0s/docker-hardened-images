@@ -1,0 +1,13 @@
+flowchart LR
+  subgraph RUNNER["GitHub-hosted runner: ubuntu-latest, or ubuntu-24.04-arm for Ubuntu rows"]
+    q["🔒 QEMU binfmt image pinned by digest"] --> bx[docker buildx]
+    bx --> g1["pre-push gate linux/amd64:<br/>scripts/scan.sh (grype + trivy)"]
+    bx --> g2["pre-push gate linux/arm64:<br/>grype --fail-on high --only-fixed"]
+    g1 -->|pass| push["build-push-action: linux/amd64 + linux/arm64,<br/>provenance: mode=max"]
+    g2 -->|pass| push
+    g1 -.->|fail| stop[nothing is pushed]
+    g2 -.->|fail| stop
+  end
+  push --> idx["image index (one digest):<br/>2 platform images + 2 attestation manifests"]
+  idx --> hub[(Docker Hub)]
+  idx --> quay[(Quay)]

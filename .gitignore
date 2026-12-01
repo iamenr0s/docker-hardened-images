@@ -40,7 +40,10 @@ htmlcov/
 .claude/
 .remember/
 CLAUDE.md
-docs/
+docs/superpowers/
+
+# Benchmark output (raw evidence is large; CI keeps it as workflow artifacts)
+benchmarks/results/
 
 # Build outputs (if any)
 dist/

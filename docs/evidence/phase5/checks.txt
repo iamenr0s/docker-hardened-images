@@ -1,0 +1,24 @@
+# Phase 5 final checks 2026-12-01T03:10:28Z on 776c2c0 + uncommitted Phase 4/5 changes
+## validate-matrix
+matrix ok
+## unittest
+Ran 87 tests in 20.389s
+
+OK
+## ruff 0.14.0
+All checks passed!
+10 files already formatted
+## shellcheck version: 0.11.0
+clean
+## actionlint 1.7.12 (all workflows)
+.github/workflows/release.yml:179:9: shellcheck reported issue in this script: SC2129:style:2:1: Consider using { cmd1; cmd2; } >> file instead of individual redirects [shellcheck]
+## zizmor 1.17.0 (new workflows + action)
+No findings to report. Good job! (3 ignored, 5 suppressed)
+## yamllint 1.37.1
+clean
+## pip-audit 2.9.0
+No known vulnerabilities found
+## browser tests (3 runs)
+37 checks, 0 failed
+37 checks, 0 failed
+37 checks, 0 failed

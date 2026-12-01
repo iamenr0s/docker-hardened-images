@@ -1,0 +1,35 @@
+distro=debian version=12 flavor=micro arch=linux/amd64
+suite=bookworm snapshot=20261129T235824Z source_date_epoch=1795996704 rewrite_timestamp=no
+bootstrap_base=docker.io/library/debian:bookworm-slim@sha256:311f7a192fd9a92b165a86b32fa3aae9005b11849bfb1db2d4fd784559ee464f
+git_commit=776c2c0ed7fbc1f0c53a96b07d42aeaef6bd2f14 dirty=0
+images_tree_sha256=9d8cfe01f1a91e58886797e11722b2be577caee1f9ec6870ba44e39c5ff559a1
+engine=sudo podman
+podman version 5.7.0
+==> published quay.io/iamenr0s/debian-hardened:12-micro (sha256:ffc14911a22dc6ab6a45acd353db94acf76c482c6c972866b108e8356e7f6832)
+published config.created=2026-11-29T23:58:24Z
+
+== a vs b
+  packages         same [92, 92]
+  file contents    DIFFERENT  (files: [3553, 3553])
+  file metadata    DIFFERENT  (208 differing paths)
+  layer diff_ids   DIFFERENT
+  image config     DIFFERENT  history, rootfs
+  layer digests    DIFFERENT
+  manifest digest  DIFFERENT  sha256:1c23d839adc59a089ae0725ba23f5383d7753b5d0f8eac59ec5e491fbbaf29ab / sha256:ba3c520061b62657d4b996e3a5f28fbbe1514ed078047754a695629f7789a03f
+    - /var/cache/ldconfig/aux-cache: ('file', 'eb3411ebd34f1c88026c250bff641ee3f772684ca1bfa42e8d3ac1edc09490d5') != ('file', '8d8439d1c34643e9596f5e00045fe6581058edfce757b6bb13c04cfbdf95411b')
+    - /var/log/apt/history.log: ('file', 'd565f7e376d0f2e82f2443e62c111ca4a601781af03bcb6004ed2ceff526a9f0') != ('file', 'c20d5d9014735cded1dca15f97870021225709353726dd58f1b9e1d026078ade')
+    - /var/log/apt/term.log: ('file', '96bcce7b8976b090006269fad4cfb3263d506539232ff00dfb7496c558fbdac2') != ('file', '54d3017b5140a2413a651765f83f95b3ca864ac549400b2f38841eda6dfdfa33')
+    - /var/log/dpkg.log: ('file', 'a69db13196a6176c4b1502dbc2b0501ac820505fba429e4e96d43c2f76a894c8') != ('file', 'c2d8593207634d0c6983eb769841892468c61b876f084b41215f6e92992a0d10')
+== a vs published
+  packages         same [92, 92]
+  file contents    DIFFERENT  (files: [3553, 3553])
+  file metadata    DIFFERENT  (209 differing paths)
+  layer diff_ids   DIFFERENT
+  image config     DIFFERENT  history, rootfs
+  layer digests    DIFFERENT
+  manifest digest  DIFFERENT  sha256:1c23d839adc59a089ae0725ba23f5383d7753b5d0f8eac59ec5e491fbbaf29ab / sha256:a009f37a7e02db66be020630af63011fda0e141eb4b6fb918159693e75baa0ac
+    - /etc/hostname: ('file', 'ea7ec57fa66bf8ac9b1989bc11350cfd42213d5e3f2cd8b4d2155fc53f9ba1b3') != ('file', '411eb208674138b8ce7624993e678f6b1d8a39c6f2bc4156e10d9466e0c71d2b')
+    - /var/cache/ldconfig/aux-cache: ('file', 'eb3411ebd34f1c88026c250bff641ee3f772684ca1bfa42e8d3ac1edc09490d5') != ('file', '6cce516c59d44b0823fb63ab160c9e34adf202a641031065bdd58d9394fd5d78')
+    - /var/log/apt/history.log: ('file', 'd565f7e376d0f2e82f2443e62c111ca4a601781af03bcb6004ed2ceff526a9f0') != ('file', '1f1cbc25e9cd7743ce8660f056f1fce215319e60b4e95f9e35485948bca33f46')
+    - /var/log/apt/term.log: ('file', '96bcce7b8976b090006269fad4cfb3263d506539232ff00dfb7496c558fbdac2') != ('file', '0bceba5c3d15d2eaaebe997e7883721edecf86864eb3becc2f4ec1b9b06a28cc')
+    - /var/log/dpkg.log: ('file', 'a69db13196a6176c4b1502dbc2b0501ac820505fba429e4e96d43c2f76a894c8') != ('file', '309523c69be216d0c78f5026480a810b40e641339694c75d55b6dfb1f9ce8705')

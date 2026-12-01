@@ -1,0 +1,5 @@
+flowchart LR
+  run[complete run] --> chk{"🔒 schema-valid, complete,<br/>DB-consistent, newer,<br/>scheduled scope?"}
+  chk -->|yes| w["benchmark-data branch:<br/>latest/ replaced,<br/>history/runs.jsonl appended, last 52 kept"]
+  chk -.->|no| keep[published data unchanged]
+  w --> commit["one commit per run<br/>(publish job only: contents: write,<br/>BENCHMARK_PUBLISH=true)"]

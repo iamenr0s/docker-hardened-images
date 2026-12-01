@@ -1,0 +1,19 @@
+sequenceDiagram
+  autonumber
+  participant T as Trigger - push to main, nightly 02.17 UTC or manual
+  participant R as release.yml job (environment release)
+  participant S as grype + trivy
+  participant H as Docker Hub + Quay
+  participant F as Sigstore (Fulcio, Rekor)
+  T->>R: one job per distro, version, flavor (concurrency group release-publish)
+  R->>R: build amd64 and arm64 (SOURCE_DATE_EPOCH from SNAPSHOT)
+  R->>S: 🔒 gate: no fixable High/Critical (policies/grype.yaml, trivy.yaml)
+  alt gate fails
+    S-->>R: fail: the job stops, nothing is pushed
+  end
+  R->>H: push the multi-arch index (+ buildx provenance)
+  R->>R: syft SBOM of the pushed digest (SPDX + CycloneDX)
+  R->>F: 🔒 OIDC token for a short-lived certificate (release.yml@refs/heads/main)
+  R->>H: cosign sign + attest SPDX in both registries (retried)
+  R->>H: 🔒 cosign verify before the job ends
+  Note over T,R: a failed nightly run calls autoheal.yml, which opens a snapshot-bump PR

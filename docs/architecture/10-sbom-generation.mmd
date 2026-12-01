@@ -1,0 +1,8 @@
+flowchart LR
+  d[pushed image digest] --> sy["syft (pinned version)"]
+  sy --> spdx[SPDX JSON]
+  sy --> cdx[CycloneDX JSON]
+  spdx -->|"cosign attest --type spdxjson"| att[(OCI referrer of the image)]
+  spdx --> a["workflow artifact sbom-DISTRO-VERSION-FLAVOR"]
+  cdx --> a
+  pr["pr.yml: scripts/sbom.sh on the local build"] --> local[SBOM for review]

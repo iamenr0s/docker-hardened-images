@@ -26,6 +26,12 @@ on:
       - ".github/workflows/rescan.yml"
       - ".github/workflows/quay-pulls-badge.yml"
       - ".github/workflows/update-snapshot.yml"
+      - ".github/workflows/benchmark.yml"     # benchmarks are read-only and independent of releases
+      - ".github/actions/bench-tools/**"
+      - "benchmarks/**"
+      - "site/**"                            # benchmark dashboard (pages.yml)
+      - "examples/**"                        # usage examples; they consume published images
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
   workflow_call:
     secrets:

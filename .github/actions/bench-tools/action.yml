@@ -1,0 +1,55 @@
+name: bench-tools
+description: >-
+  Install what benchmarks/bench.py needs: its hash-pinned Python dependencies and, unless
+  scanners is 'false', the pinned scanners. syft/grype/trivy versions and installer SHAs
+  are the ones release.yml uses (benchmarks/tests/test_bench.py fails on drift); cosign and
+  crane match benchmarks/matrix.yaml. bench.py itself refuses to run on any version mismatch.
+inputs:
+  scanners:
+    description: "'true' to install syft, grype, trivy, cosign and crane"
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - name: Install cosign
+      if: inputs.scanners == 'true'
+      uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      with:
+        cosign-release: v3.1.5
+
+    - name: Install syft, grype, trivy and crane (pinned, checksum-verified)
+      if: inputs.scanners == 'true'
+      shell: bash
+      env:
+        SYFT_VERSION: v1.46.0
+        SYFT_INSTALL_SHA: b15c5dbfe2bb21c9d73002c1056a829c8c411c75
+        GRYPE_VERSION: v0.115.0
+        GRYPE_INSTALL_SHA: fa8b7e2a528cf1f8b098123f256c61db9e5df69c
+        TRIVY_VERSION: v0.72.0
+        TRIVY_INSTALL_SHA: 8a32853686209a428179bb3a1688802b25691564
+        CRANE_VERSION: v0.22.1
+        # sha256 of go-containerregistry_Linux_x86_64.tar.gz from the release's checksums.txt
+        CRANE_SHA256: 0ab7a1d6932a213aed964ce97666c3077fe691c8606413674a8b3e0b9ec4cda0
+      run: | # zizmor: ignore[github-env] -- writes a constant runner path only
+        set -euo pipefail
+        bin="${RUNNER_TEMP}/bench-bin"
+        mkdir -p "${bin}"
+        # SHA-pinned installer scripts (as in release.yml); each verifies the release checksum
+        curl -sSfL "https://raw.githubusercontent.com/anchore/syft/${SYFT_INSTALL_SHA}/install.sh" | sh -s -- -b "${bin}" "${SYFT_VERSION}"
+        curl -sSfL "https://raw.githubusercontent.com/anchore/grype/${GRYPE_INSTALL_SHA}/install.sh" | sh -s -- -b "${bin}" "${GRYPE_VERSION}"
+        curl -sSfL "https://raw.githubusercontent.com/aquasecurity/trivy/${TRIVY_INSTALL_SHA}/contrib/install.sh" | sh -s -- -b "${bin}" "${TRIVY_VERSION}"
+        tgz="${RUNNER_TEMP}/crane.tar.gz"
+        curl -sSfL -o "${tgz}" "https://github.com/google/go-containerregistry/releases/download/${CRANE_VERSION}/go-containerregistry_Linux_x86_64.tar.gz"
+        echo "${CRANE_SHA256}  ${tgz}" | sha256sum -c -
+        tar -xzf "${tgz}" -C "${bin}" crane
+        rm -f "${tgz}"
+        echo "${bin}" >> "${GITHUB_PATH}"
+
+    - name: Install Python dependencies (hash-pinned wheels)
+      shell: bash
+      run: | # zizmor: ignore[github-env] -- writes a constant runner path only
+        set -euo pipefail
+        python3 -m venv "${RUNNER_TEMP}/bench-venv"
+        "${RUNNER_TEMP}/bench-venv/bin/pip" install --quiet --disable-pip-version-check \
+          --require-hashes --only-binary :all: -r "${GITHUB_WORKSPACE}/benchmarks/requirements.txt"
+        echo "BENCH_PYTHON=${RUNNER_TEMP}/bench-venv/bin/python" >> "${GITHUB_ENV}"

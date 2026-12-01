@@ -1,0 +1,51 @@
+flowchart LR
+  subgraph GH["GitHub: repository and GitHub-hosted runners"]
+    main[(main branch)]
+    pr[pr.yml]
+    rel[release.yml]
+    nightly[nightly.yml]
+    snap[update-snapshot.yml]
+    heal[autoheal.yml]
+    rescan[rescan.yml]
+    badge[quay-pulls-badge.yml]
+    bench[benchmark.yml]
+    pages[pages.yml]
+    badges[(badges branch)]
+    bdata[(benchmark-data branch)]
+  end
+  subgraph EXT["Third-party services"]
+    mirrors["Package sources: snapshot.debian.org,<br/>snapshot.ubuntu.com, dnf/yum repositories"]
+    bases["Bootstrap images: Docker Hub, quay.io/centos"]
+    hub[("Docker Hub iamenr0s/*-hardened")]
+    quay[("Quay iamenr0s/*-hardened")]
+    sig["Sigstore: Fulcio + Rekor"]
+    dbs["Scanner DBs: grype, trivy"]
+    ghpages[GitHub Pages]
+  end
+  subgraph USERS["Consumers"]
+    user["docker / podman / Kubernetes:<br/>pull by digest, cosign verify"]
+  end
+  snap -->|daily snapshot PR| main
+  main -->|pull requests| pr
+  main -->|push| rel
+  nightly -->|workflow_call| rel
+  nightly -.->|fail| heal
+  heal -->|PR| main
+  rel --> bases
+  rel --> mirrors
+  rel -->|push images| hub
+  rel -->|push images| quay
+  rel -->|"🔒 keyless sign + attest"| sig
+  rescan -->|scan published tags| hub
+  rescan -->|scan published tags| quay
+  rescan --> badges
+  badge --> badges
+  bench -->|read-only| hub
+  bench -->|read-only| quay
+  bench --> dbs
+  bench -->|complete runs only| bdata
+  pages -->|reads| bdata
+  pages --> ghpages
+  hub --> user
+  quay --> user
+  sig -.->|verify| user

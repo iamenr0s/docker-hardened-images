@@ -1,0 +1,8 @@
+flowchart LR
+  spdx[SPDX SBOM] --> att["cosign attest --type spdxjson<br/>(same keyless identity)"]
+  att --> ref["referrer bundle, predicate https://spdx.dev/Document"]
+  sig[cosign sign] --> ref2["referrer bundle, predicate https://sigstore.dev/cosign/sign/v1"]
+  ref --> idx[image index digest]
+  ref2 --> idx
+  v1["consumer: cosign verify-attestation --type spdxjson,<br/>exact identity + issuer"] --> ref
+  v2["consumer: cosign verify, exact identity,<br/>then require a cosign/sign/v1 bundle"] --> ref2

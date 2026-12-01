@@ -65,7 +65,44 @@ jobs:
       - name: shellcheck
         run: |
           sudo apt-get update -q && sudo apt-get install -y shellcheck
-          shellcheck scripts/*.sh images/common/*.sh
+          shellcheck scripts/*.sh images/common/*.sh benchmarks/*.sh examples/*/*.sh docs/architecture/*.sh
+
+  # Benchmark framework: matrix validation, unit + offline integration tests (fake scanners,
+  # no network) and a workflow lint. Independent of the image build; not a release gate.
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ACTIONLINT_VERSION: 1.7.12
+      ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/bench-tools
+        with:
+          scanners: "false"
+      - name: Matrix and tests
+        run: |
+          "${BENCH_PYTHON}" -I benchmarks/bench.py validate-matrix
+          "${BENCH_PYTHON}" -m unittest discover -s benchmarks/tests
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"   # built-in WebSocket for the DevTools-protocol test driver
+      - name: Dashboard browser tests (synthetic fixtures)
+        run: |
+          "${BENCH_PYTHON}" site/tests/make_fixture_sites.py "${RUNNER_TEMP}/fixture-sites"
+          # local static files with synthetic data only; the runner's Chrome cannot use its sandbox
+          CHROME="$(command -v google-chrome)" CHROME_NO_SANDBOX=1 \
+            node site/tests/browser_test.mjs "${RUNNER_TEMP}/fixture-sites" "${RUNNER_TEMP}/screenshots"
+      - name: actionlint (pinned, checksum-verified)
+        run: |
+          tgz="${RUNNER_TEMP}/actionlint.tar.gz"
+          curl -sSfL -o "${tgz}" "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          echo "${ACTIONLINT_SHA256}  ${tgz}" | sha256sum -c -
+          tar -xzf "${tgz}" -C "${RUNNER_TEMP}" actionlint
+          # benchmark workflow only: release.yml has a pre-existing shellcheck style note (SC2129)
+          "${RUNNER_TEMP}/actionlint" -color .github/workflows/benchmark.yml .github/workflows/pages.yml
 
   build-scan:
     needs: lint

@@ -1,0 +1,874 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/iamenr0s/docker-hardened-images/benchmarks/schemas/results.schema.json",
+  "title": "Hardened image benchmark results (latest.json)",
+  "description": "schema_version 1.0.0. A metric group is either {status: ok, ...values} or {status: <non-ok>, reason?} with NO values, so a failed or unavailable measurement can never be read as zero.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run",
+    "images",
+    "comparisons"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "run": {
+      "$ref": "#/$defs/run"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/imageResult"
+      }
+    },
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/comparison"
+      }
+    }
+  },
+  "$defs": {
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "nullableBool": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "nonOk": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "failed",
+            "skipped",
+            "unavailable",
+            "unsupported",
+            "not_applicable"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "imageOk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "index_digest",
+        "platform_digest",
+        "media_type",
+        "os",
+        "architecture",
+        "distro_id",
+        "distro_version",
+        "compressed_size_bytes",
+        "uncompressed_size_bytes",
+        "layer_count",
+        "default_user",
+        "created",
+        "age_days"
+      ],
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "index_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "platform_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "media_type": {
+          "type": "string"
+        },
+        "os": {
+          "type": "string"
+        },
+        "architecture": {
+          "enum": [
+            "amd64",
+            "arm64"
+          ]
+        },
+        "distro_id": {
+          "type": "string"
+        },
+        "distro_version": {
+          "type": "string"
+        },
+        "compressed_size_bytes": {
+          "$ref": "#/$defs/count",
+          "description": "sum of manifest layer sizes (registry transfer size)"
+        },
+        "uncompressed_size_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "sum of uncompressed layer sizes (approximates local image size)"
+        },
+        "layer_count": {
+          "$ref": "#/$defs/count"
+        },
+        "default_user": {
+          "type": "string",
+          "description": "image config User; empty means root"
+        },
+        "created": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "age_days": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "packagesOk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "total",
+        "os",
+        "application",
+        "raw_artifacts",
+        "by_type"
+      ],
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "total": {
+          "$ref": "#/$defs/count",
+          "description": "unique (type, name, version)"
+        },
+        "os": {
+          "$ref": "#/$defs/count"
+        },
+        "application": {
+          "$ref": "#/$defs/count"
+        },
+        "raw_artifacts": {
+          "$ref": "#/$defs/count"
+        },
+        "by_type": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/count"
+          }
+        }
+      }
+    },
+    "severityCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "negligible",
+        "unknown"
+      ],
+      "properties": {
+        "critical": {
+          "$ref": "#/$defs/count"
+        },
+        "high": {
+          "$ref": "#/$defs/count"
+        },
+        "medium": {
+          "$ref": "#/$defs/count"
+        },
+        "low": {
+          "$ref": "#/$defs/count"
+        },
+        "negligible": {
+          "$ref": "#/$defs/count"
+        },
+        "unknown": {
+          "$ref": "#/$defs/count"
+        }
+      }
+    },
+    "fixCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fixed",
+        "not_fixed",
+        "wont_fix",
+        "unknown"
+      ],
+      "properties": {
+        "fixed": {
+          "$ref": "#/$defs/count"
+        },
+        "not_fixed": {
+          "$ref": "#/$defs/count"
+        },
+        "wont_fix": {
+          "$ref": "#/$defs/count"
+        },
+        "unknown": {
+          "$ref": "#/$defs/count"
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "aliases",
+        "package",
+        "installed",
+        "type",
+        "severity",
+        "fix_state",
+        "fixed_versions"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "package": {
+          "type": "string"
+        },
+        "installed": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low",
+            "negligible",
+            "unknown"
+          ]
+        },
+        "fix_state": {
+          "enum": [
+            "fixed",
+            "not_fixed",
+            "wont_fix",
+            "unknown"
+          ]
+        },
+        "fixed_versions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "vulnOk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "findings",
+        "unique_ids",
+        "severity",
+        "fix_state",
+        "fixable",
+        "affected_packages"
+      ],
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "findings": {
+          "$ref": "#/$defs/count",
+          "description": "deduplicated (id, package, installed version)"
+        },
+        "unique_ids": {
+          "$ref": "#/$defs/count",
+          "description": "distinct vulnerability ids after folding to CVE aliases"
+        },
+        "severity": {
+          "$ref": "#/$defs/severityCounts"
+        },
+        "fix_state": {
+          "$ref": "#/$defs/fixCounts"
+        },
+        "fixable": {
+          "$ref": "#/$defs/count"
+        },
+        "affected_packages": {
+          "$ref": "#/$defs/count"
+        },
+        "policy_ignored": {
+          "$ref": "#/$defs/count"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        }
+      }
+    },
+    "hardeningOk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "default_user",
+        "runs_as_root",
+        "shells",
+        "package_managers",
+        "network_tools",
+        "setuid_count",
+        "setgid_count",
+        "setuid_paths",
+        "setgid_paths",
+        "package_metadata_present",
+        "root_locked"
+      ],
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "default_user": {
+          "type": "string"
+        },
+        "runs_as_root": {
+          "$ref": "#/$defs/nullableBool"
+        },
+        "shells": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "package_managers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "network_tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "setuid_count": {
+          "$ref": "#/$defs/count"
+        },
+        "setgid_count": {
+          "$ref": "#/$defs/count"
+        },
+        "setuid_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "setgid_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "package_metadata_present": {
+          "type": "boolean"
+        },
+        "root_locked": {
+          "$ref": "#/$defs/nullableBool"
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "identity_policy"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "verified",
+            "failed",
+            "not_found",
+            "error"
+          ]
+        },
+        "identity_policy": {
+          "enum": [
+            "exact",
+            "any"
+          ]
+        },
+        "identity": {
+          "type": "string"
+        },
+        "issuer": {
+          "type": "string"
+        },
+        "identity_match": {
+          "const": "not_applicable"
+        }
+      }
+    },
+    "presence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "present_unverified",
+            "not_found",
+            "failed"
+          ]
+        },
+        "predicate_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "supplyChain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "signature",
+        "sbom_attestation",
+        "in_index_attestations",
+        "provenance"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "failed"
+          ]
+        },
+        "signature": {
+          "$ref": "#/$defs/verification"
+        },
+        "sbom_attestation": {
+          "$ref": "#/$defs/verification"
+        },
+        "in_index_attestations": {
+          "$ref": "#/$defs/presence"
+        },
+        "provenance": {
+          "$ref": "#/$defs/presence"
+        }
+      }
+    },
+    "imageResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "run_id",
+        "distro",
+        "version",
+        "arch",
+        "variant",
+        "role",
+        "ref",
+        "status",
+        "errors",
+        "image",
+        "packages",
+        "vulnerabilities",
+        "hardening",
+        "supply_chain",
+        "evidence"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "distro": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9][0-9.]*$"
+        },
+        "arch": {
+          "enum": [
+            "amd64",
+            "arm64"
+          ]
+        },
+        "variant": {
+          "enum": [
+            "upstream-standard",
+            "upstream-minimal",
+            "hardened-full",
+            "hardened-micro"
+          ]
+        },
+        "role": {
+          "enum": [
+            "upstream",
+            "hardened"
+          ]
+        },
+        "ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "failed",
+            "unavailable",
+            "unsupported"
+          ]
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "step",
+              "message"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "step": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "image": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/imageOk"
+            },
+            {
+              "$ref": "#/$defs/nonOk"
+            }
+          ]
+        },
+        "packages": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/packagesOk"
+            },
+            {
+              "$ref": "#/$defs/nonOk"
+            }
+          ]
+        },
+        "vulnerabilities": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "grype",
+            "grype_policy",
+            "trivy"
+          ],
+          "properties": {
+            "grype": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/vulnOk"
+                },
+                {
+                  "$ref": "#/$defs/nonOk"
+                }
+              ]
+            },
+            "grype_policy": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/vulnOk"
+                },
+                {
+                  "$ref": "#/$defs/nonOk"
+                }
+              ]
+            },
+            "trivy": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/vulnOk"
+                },
+                {
+                  "$ref": "#/$defs/nonOk"
+                }
+              ]
+            }
+          }
+        },
+        "hardening": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/hardeningOk"
+            },
+            {
+              "$ref": "#/$defs/nonOk"
+            }
+          ]
+        },
+        "supply_chain": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/supplyChain"
+            },
+            {
+              "$ref": "#/$defs/nonOk"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dir": {
+              "type": "string"
+            },
+            "files": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/digest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "comparisonMetric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseline",
+        "candidate",
+        "reduction_pct"
+      ],
+      "properties": {
+        "baseline": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "candidate": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "reduction_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "((baseline-candidate)/baseline)*100; null if a side is unavailable or baseline is 0; negative if the candidate is higher"
+        }
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "distro",
+        "version",
+        "arch",
+        "baseline",
+        "candidate",
+        "label",
+        "status",
+        "metrics"
+      ],
+      "properties": {
+        "distro": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "arch": {
+          "enum": [
+            "amd64",
+            "arm64"
+          ]
+        },
+        "baseline": {
+          "type": "string"
+        },
+        "candidate": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "caveat": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "incomplete",
+            "unavailable"
+          ]
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/comparisonMetric"
+          }
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "run_id",
+        "started_at",
+        "finished_at",
+        "status",
+        "git",
+        "tools",
+        "databases",
+        "databases_consistent",
+        "config",
+        "counts"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "started_at": {
+          "type": "string"
+        },
+        "finished_at": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "failed"
+          ]
+        },
+        "status_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "git": {
+          "type": "object"
+        },
+        "tools": {
+          "type": "object"
+        },
+        "tool_version_mismatch": {
+          "type": "boolean"
+        },
+        "databases": {
+          "type": "object"
+        },
+        "databases_consistent": {
+          "type": "boolean"
+        },
+        "config": {
+          "type": "object"
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/count"
+          }
+        },
+        "ci": {
+          "type": "object",
+          "description": "GitHub Actions context (run URL, event, ref, sha) when produced in CI"
+        },
+        "shards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "reported",
+                  "missing"
+                ]
+              }
+            }
+          }
+        },
+        "merge_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

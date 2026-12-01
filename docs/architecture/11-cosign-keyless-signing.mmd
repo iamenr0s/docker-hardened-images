@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant J as release.yml job (id-token write)
+  participant O as GitHub OIDC
+  participant F as Fulcio
+  participant R as Rekor
+  participant G as Registry (Docker Hub / Quay)
+  J->>O: request an ID token (audience sigstore)
+  O-->>J: token naming repository, workflow ref and run
+  J->>F: ephemeral public key + token
+  F-->>J: short-lived certificate, SAN .../.github/workflows/release.yml@refs/heads/main
+  J->>R: 🔒 record the signature in the transparency log
+  J->>G: Sigstore bundle v0.3 stored as an OCI referrer of the index digest
+  J->>G: 🔒 cosign verify (sign.sh: identity regexp + issuer)
+  Note over J,G: no long-lived signing key exists

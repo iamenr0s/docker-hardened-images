@@ -1,0 +1,12 @@
+== ci-1301 vs ci-1808
+  packages         same [92, 92]
+  file contents    DIFFERENT  (files: [3553, 3553])
+  file metadata    DIFFERENT  (208 differing paths)
+  layer diff_ids   DIFFERENT
+  image config     DIFFERENT  rootfs
+  layer digests    DIFFERENT
+  manifest digest  DIFFERENT  sha256:414bacee85ffc4b2c8f137f5d4b55d20e775abb7d7cd7e75e92c646d9122cc58 / sha256:a009f37a7e02db66be020630af63011fda0e141eb4b6fb918159693e75baa0ac
+    - /var/cache/ldconfig/aux-cache: ('file', '08faf182a6037a402098174460d6b585cb65ec59b0fbf1c85c96a9a4c030488b') != ('file', '6cce516c59d44b0823fb63ab160c9e34adf202a641031065bdd58d9394fd5d78')
+    - /var/log/apt/history.log: ('file', '27b91ad9e2b2becb918be8e26ef7835f80e70c015b36fd46fff05bd95935026f') != ('file', '1f1cbc25e9cd7743ce8660f056f1fce215319e60b4e95f9e35485948bca33f46')
+    - /var/log/apt/term.log: ('file', 'a03ba415670c8c88d43b3d6bf0cde1ceac079fbdf430fd73146a50aebaf4af7f') != ('file', '0bceba5c3d15d2eaaebe997e7883721edecf86864eb3becc2f4ec1b9b06a28cc')
+    - /var/log/dpkg.log: ('file', '5d9e9826959eaac8232f888793481dab5b1a67b79cb7324da29e001d2b533d36') != ('file', '309523c69be216d0c78f5026480a810b40e641339694c75d55b6dfb1f9ce8705')

@@ -1,0 +1,7 @@
+flowchart LR
+  rj[per-image result.json] --> rb["report.build:<br/>latest.json (schema), latest.csv, summary.md"]
+  rb --> ch["charts.build:<br/>SVG charts + report.md (deterministic, escaped)"]
+  hist[history/runs.jsonl] --> ch
+  rb --> art[benchmark-report artifact]
+  ch --> art
+  ch --> site["dashboard charts/"]

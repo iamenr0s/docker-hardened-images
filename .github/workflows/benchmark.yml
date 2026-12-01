@@ -1,0 +1,292 @@
+name: benchmark
+# Compares the published hardened images with their official upstream images (see
+# docs/METHODOLOGY.md and docs/BENCHMARKS.md). Read-only towards every registry; never
+# builds, signs or publishes images and is not called by, and does not call, any other
+# workflow. Its results never gate a release.
+on:
+  schedule:
+    - cron: "23 5 * * 0"   # weekly, Sunday 05:23 UTC (clear of nightly 02:17 and badges 04:17)
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: "enabled = matrix targets with enabled: true; all = every maintained version; or one distro"
+        type: choice
+        default: enabled
+        options: [enabled, all, almalinux, amazonlinux, centos, debian, fedora, oraclelinux, rockylinux, ubuntu]
+      version:
+        description: "Only with a single distro: one of its versions (e.g. 12, 24.04). Empty = all its versions"
+        type: string
+        default: ""
+      arch:
+        description: "Architecture(s) to scan (all scans are static; no emulation is needed)"
+        type: choice
+        default: all
+        options: [all, amd64, arm64]
+
+permissions: {}
+
+# One run per ref at a time; a scheduled run waits for a manual one instead of cancelling it.
+concurrency:
+  group: benchmark-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      run_id: ${{ steps.plan.outputs.run_id }}
+      shards: ${{ steps.plan.outputs.shards }}
+      db_sha256: ${{ steps.db.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/bench-tools
+
+      - name: Validate the selection and plan shards
+        id: plan
+        # inputs reach the shell only as environment variables; bench.py validates them
+        # against the matrix and exits non-zero on anything it does not recognise
+        env:
+          TARGETS: ${{ inputs.targets || 'enabled' }}
+          VERSION: ${{ inputs.version }}
+          ARCH: ${{ inputs.arch || 'all' }}
+        run: |
+          set -euo pipefail
+          "${BENCH_PYTHON}" -I benchmarks/bench.py validate-matrix
+          plan=$("${BENCH_PYTHON}" -I benchmarks/bench.py plan --targets="${TARGETS}" --version="${VERSION}" \
+            --arch="${ARCH}" --plan-out "${RUNNER_TEMP}/plan/plan.json")
+          echo "run_id=$(jq -r .run_id <<<"${plan}")" >> "${GITHUB_OUTPUT}"
+          echo "shards=$(jq -c .shards <<<"${plan}")" >> "${GITHUB_OUTPUT}"
+          jq -r '.shards[] | "shard \(.id): \(.distro) \(.versions) \(.arch)"' <<<"${plan}"
+
+      - name: Download the scanner databases once for the whole run
+        id: db
+        env:
+          BENCH_CACHE: ${{ runner.temp }}/bench-cache
+        run: |
+          set -euo pipefail
+          "${BENCH_PYTHON}" -I benchmarks/bench.py prepare-db --out-file "${RUNNER_TEMP}/plan/prepared.json"
+          mkdir -p "${RUNNER_TEMP}/db"
+          tar -C "${BENCH_CACHE}" -cf - grype trivy/db trivy/java-db | zstd -T0 -3 -q -o "${RUNNER_TEMP}/db/bench-db.tar.zst"
+          # passed to the scan jobs as a job output, not inside the artifact it protects
+          echo "sha256=$(sha256sum "${RUNNER_TEMP}/db/bench-db.tar.zst" | cut -d' ' -f1)" >> "${GITHUB_OUTPUT}"
+          du -h "${RUNNER_TEMP}/db/bench-db.tar.zst"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bench-plan
+          path: ${{ runner.temp }}/plan/
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bench-db
+          path: ${{ runner.temp }}/db/bench-db.tar.zst
+          retention-days: 1
+          compression-level: 0   # already zstd-compressed
+          if-no-files-found: error
+
+  scan:
+    name: scan (${{ matrix.shard.id }})
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: ${{ fromJSON(needs.prepare.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/bench-tools
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bench-plan
+          path: ${{ runner.temp }}/plan
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bench-db
+          path: ${{ runner.temp }}/db
+
+      - name: Restore the prepared scanner databases
+        env:
+          DB_SHA256: ${{ needs.prepare.outputs.db_sha256 }}
+          BENCH_CACHE: ${{ runner.temp }}/bench-cache
+        run: |
+          set -euo pipefail
+          echo "${DB_SHA256}  ${RUNNER_TEMP}/db/bench-db.tar.zst" | sha256sum -c -
+          mkdir -p "${BENCH_CACHE}"
+          zstd -dc "${RUNNER_TEMP}/db/bench-db.tar.zst" | tar -C "${BENCH_CACHE}" -xf -
+          rm -f "${RUNNER_TEMP}/db/bench-db.tar.zst"
+
+      - name: Benchmark ${{ matrix.shard.id }}
+        id: run
+        env:
+          DISTRO: ${{ matrix.shard.distro }}
+          ARCH: ${{ matrix.shard.arch }}
+          VERSIONS: ${{ matrix.shard.versions }}
+          SHARD: ${{ matrix.shard.id }}
+          RUN_ID: ${{ needs.prepare.outputs.run_id }}
+          BENCH_CACHE: ${{ runner.temp }}/bench-cache
+        run: |
+          set -uo pipefail
+          args=()
+          for v in ${VERSIONS}; do args+=(--version "${v}"); done
+          # --expect-db: refuse to scan unless the restored DBs are exactly the prepared ones
+          "${BENCH_PYTHON}" -I benchmarks/bench.py --out "${RUNNER_TEMP}/out" run --reuse-db \
+            --expect-db "${RUNNER_TEMP}/plan/prepared.json" --distro "${DISTRO}" --arch "${ARCH}" \
+            "${args[@]}" --run-id "${RUN_ID}-${SHARD}"
+          echo "rc=$?" >> "${GITHUB_OUTPUT}"
+
+      - name: Upload shard results and raw evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bench-shard-${{ matrix.shard.id }}
+          path: ${{ runner.temp }}/out/
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Shard outcome
+        env:
+          RC: ${{ steps.run.outputs.rc }}
+        run: |
+          case "${RC}" in
+            0) echo "shard complete" ;;
+            3) echo "::warning::shard finished with partial results (see the report job)" ;;
+            *) echo "::error::shard failed (bench.py exit ${RC:-none})"; exit 1 ;;
+          esac
+
+  report:
+    needs: [prepare, scan]
+    # runs when shards fail too: their images are reported as failed, never dropped
+    if: ${{ !cancelled() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      status: ${{ steps.merge.outputs.status }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/bench-tools
+        with:
+          scanners: "false"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bench-plan
+          path: ${{ runner.temp }}/plan
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: bench-shard-*
+          path: ${{ runner.temp }}/shards
+
+      - name: Merge shards, validate and report
+        id: merge
+        env:
+          RUN_ID: ${{ needs.prepare.outputs.run_id }}
+        run: |
+          set -uo pipefail
+          mkdir -p "${RUNNER_TEMP}/shards"
+          "${BENCH_PYTHON}" -I benchmarks/bench.py --out "${RUNNER_TEMP}/report" merge \
+            --plan "${RUNNER_TEMP}/plan/plan.json" --prepared "${RUNNER_TEMP}/plan/prepared.json" \
+            --shards-dir "${RUNNER_TEMP}/shards"
+          rc=$?
+          run="${RUNNER_TEMP}/report/${RUN_ID}"
+          if [ ! -f "${run}/latest.json" ]; then
+            echo "::error::merge produced no report (exit ${rc})"
+            exit 1
+          fi
+          status=$(jq -r .run.status "${run}/latest.json")
+          echo "status=${status}" >> "${GITHUB_OUTPUT}"
+          "${BENCH_PYTHON}" -I benchmarks/bench.py validate "${run}/latest.json" || echo "::error::latest.json fails schema validation"
+          # SVG charts + report.md for this run (trends need the published history: see pages.yml)
+          "${BENCH_PYTHON}" -I benchmarks/bench.py charts --latest "${run}/latest.json" --out "${run}/charts" || echo "::error::chart generation failed"
+          # the job summary is capped at 1 MiB; the full report is in the artifact
+          limit=900000
+          head -c "${limit}" "${run}/summary.md" >> "${GITHUB_STEP_SUMMARY}"
+          if [ "$(wc -c < "${run}/summary.md")" -gt "${limit}" ]; then
+            printf '\n\n_Summary truncated; download the benchmark-report artifact for the full report._\n' >> "${GITHUB_STEP_SUMMARY}"
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: benchmark-report
+          # results only; raw evidence stays in the bench-shard-* artifacts
+          path: |
+            ${{ runner.temp }}/report/*/latest.json
+            ${{ runner.temp }}/report/*/latest.csv
+            ${{ runner.temp }}/report/*/summary.md
+            ${{ runner.temp }}/report/*/metadata.json
+            ${{ runner.temp }}/report/*/images/**/result.json
+            ${{ runner.temp }}/report/*/charts/
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: Flag an incomplete run
+        if: steps.merge.outputs.status != 'complete'
+        env:
+          STATUS: ${{ steps.merge.outputs.status }}
+        run: |
+          echo "::error::benchmark run is ${STATUS:-unknown}; it is reported but not published"
+          exit 1
+
+  # Appends a complete, schema-valid run to the orphan benchmark-data branch (never main).
+  # Off until the repository variable BENCHMARK_PUBLISH is set to 'true'.
+  publish:
+    needs: [prepare, report]
+    if: >-
+      needs.report.outputs.status == 'complete' &&
+      vars.BENCHMARK_PUBLISH == 'true' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write   # push to the benchmark-data branch only
+    concurrency:
+      group: benchmark-publish
+      cancel-in-progress: false
+    steps:
+      # credentials are kept for the push below; this job uploads no artifacts
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked]
+      - uses: ./.github/actions/bench-tools
+        with:
+          scanners: "false"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: benchmark-report
+          path: ${{ runner.temp }}/report
+
+      - name: Commit to benchmark-data
+        env:
+          RUN_ID: ${{ needs.prepare.outputs.run_id }}
+        run: |
+          set -euo pipefail
+          data="${RUNNER_TEMP}/data"
+          if git ls-remote --exit-code --heads origin benchmark-data >/dev/null; then
+            git fetch --no-tags --depth=1 origin benchmark-data
+            git worktree add --detach "${data}" FETCH_HEAD
+          else
+            git worktree add --orphan -b benchmark-data "${data}"
+          fi
+          # re-validates the run and refuses anything not complete, invalid or older than the published one
+          "${BENCH_PYTHON}" -I benchmarks/bench.py publish --run-dir "${RUNNER_TEMP}/report/${RUN_ID}" --data-dir "${data}"
+          cd "${data}"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing new to publish"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "benchmark: run ${RUN_ID}"
+          git push origin HEAD:refs/heads/benchmark-data

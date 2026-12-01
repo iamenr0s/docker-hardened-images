@@ -118,6 +118,22 @@ ENTRYPOINT ["/usr/bin/mytool"]
 - In micro: no shell, no login tooling, no apt/dpkg binaries, no perl
 - `Install-Recommends`/`Suggests` disabled; empty `/etc/machine-id`
 
+## Benchmarks
+
+A weekly, independent benchmark compares each hardened image with the official
+image it is built from: image size, installed packages, grype and trivy
+findings (reported separately), fixable findings, runtime hardening (shells,
+package managers, setuid files, default user) and signature/attestation
+verification. Every result is tied to image digests, scanner versions and
+vulnerability-database snapshots; unfavourable results are reported too, and a
+metric that could not be measured is shown as such, never as zero. Zero reported
+findings do not mean an image has no vulnerabilities.
+
+- Dashboard: GitHub Pages site built by `pages.yml` (not enabled yet)
+- Method, definitions and limitations: [docs/METHODOLOGY.md](docs/METHODOLOGY.md)
+- Workflow, data retention and costs: [docs/BENCHMARKS.md](docs/BENCHMARKS.md)
+- Run it locally: `make benchmark DISTRO=debian VERSION=12` ([benchmarks/README.md](benchmarks/README.md))
+
 ## Reproducible builds
 
 Debian and Ubuntu (the deb-family distros) pin a `SNAPSHOT` timestamp in
@@ -125,8 +141,10 @@ Debian and Ubuntu (the deb-family distros) pin a `SNAPSHOT` timestamp in
 through the distro's snapshot service (`snapshot.debian.org` /
 `snapshot.ubuntu.com`), and file mtimes plus `SOURCE_DATE_EPOCH` are
 normalised to it. The same commit therefore rebuilds to the same package
-set with byte-comparable layers, and package changes only ever enter through
-an auditable snapshot-bump commit — never silently.
+set, and package changes only ever enter through an auditable snapshot-bump
+commit — never silently. Measured on Debian 12 micro: identical packages and
+file contents except four build-time files, but not bit-for-bit identical
+layers or digests ([docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md)).
 
 Set `SNAPSHOT=` (empty) to build against live mirrors instead.
 
@@ -152,12 +170,14 @@ daily nightly rebuild rather than a reproducible historical pin.
 
 ```bash
 cosign verify \
-  --certificate-identity-regexp 'https://github.com/YOURORG/hardened-images/\.github/workflows/.+' \
+  --certificate-identity 'https://github.com/iamenr0s/docker-hardened-images/.github/workflows/release.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
-  docker.io/YOURORG/debian-hardened:12
+  quay.io/iamenr0s/debian-hardened@$(crane digest quay.io/iamenr0s/debian-hardened:12)
 ```
 
-Inspect the SBOM attestation — see `policies/cosign-verify.md` for the full commands.
+SBOM attestation, provenance and a full walkthrough: `policies/cosign-verify.md`,
+[docs/SECURITY-DEMOS.md](docs/SECURITY-DEMOS.md) and `examples/verify/verify-image.sh`.
+Architecture diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 
@@ -168,8 +188,10 @@ Inspect the SBOM attestation — see `policies/cosign-verify.md` for the full co
 | `pr.yml` | pull requests | hadolint + shellcheck, amd64 build, structure tests, SBOM, grype+trivy gate, dockle |
 | `release.yml` | push to `main` / manual | pre-push CVE gate, multi-arch build & push to Docker Hub + Quay, SBOM, cosign sign + attest + verify |
 | `update-snapshot.yml` | daily 01:00 UTC | bumps the pinned deb-family (Debian, Ubuntu) snapshot, opens the patch PR |
-| `nightly.yml` | daily 02:17 UTC | rebuilds pinned images: fresh signatures, verifies reproducibility |
+| `nightly.yml` | daily 02:17 UTC | rebuilds and re-signs the pinned images (does not compare builds) |
 | `rescan.yml` | every 6h | grype-scans published tags, opens security issues on findings |
+| `benchmark.yml` | weekly (Sun 05:23 UTC) / manual | read-only benchmark of hardened vs official images; never gates a release |
+| `pages.yml` | weekly / manual (off until enabled) | builds and deploys the benchmark dashboard from the `benchmark-data` branch |
 | `dependabot.yml` | weekly | pins/updates GitHub Actions and bootstrap image |
 
 **Patch lifecycle:** upstream fix → snapshot bump PR (01:00) → CI gate →

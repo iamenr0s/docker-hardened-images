@@ -1,0 +1,22 @@
+{
+ "layers": [
+  {
+   "annotations": {
+    "in-toto.io/predicate-type": "https://slsa.dev/provenance/v1"
+   },
+   "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+   "mediaType": "application/vnd.in-toto+json",
+   "size": 10
+  },
+  {
+   "annotations": {
+    "in-toto.io/predicate-type": "https://spdx.dev/Document"
+   },
+   "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+   "mediaType": "application/vnd.in-toto+json",
+   "size": 10
+  }
+ ],
+ "mediaType": "application/vnd.oci.image.manifest.v1+json",
+ "schemaVersion": 2
+}

@@ -1,0 +1,12 @@
+# Lint config for benchmarks/*.py: `uvx ruff@<version> check benchmarks` (version pinned in benchmarks/README.md).
+line-length = 140
+target-version = "py310"
+
+[lint]
+select = ["E", "F", "W", "B", "S", "UP", "I"]
+# S603/S607: subprocess with argv lists of PATH-resolved tools is the design (no shell); refs are regex-validated.
+# S101: assert is used only in tests.
+ignore = ["S603", "S607"]
+
+[lint.per-file-ignores]
+"tests/*" = ["S101", "S108"]
