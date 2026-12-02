@@ -5,7 +5,9 @@ name: pages
 # See docs/BENCHMARKS.md#reports-and-dashboard.
 on:
   schedule:
-    - cron: "47 7 * * 0"   # Sundays, about 2 h after the weekly benchmark (05:23 UTC)
+    # Mondays, 24 h after the weekly benchmark (Sun 05:23 UTC): scheduled runs here start hours
+    # late, so a 2 h gap could rebuild before the new run is published
+    - cron: "47 5 * * 1"
   push:
     branches: [main]
     paths:

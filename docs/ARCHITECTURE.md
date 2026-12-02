@@ -359,7 +359,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  t["pages.yml: Sun 07:47, push to site/, dispatch<br/>(only when BENCHMARK_PAGES=true)"] --> b["build (contents: read):<br/>checkout main + benchmark-data"]
+  t["pages.yml: Mon 05:47, push to site/, dispatch<br/>(only when BENCHMARK_PAGES=true)"] --> b["build (contents: read):<br/>checkout main + benchmark-data"]
   b --> s["bench.py site:<br/>🔒 validated data, CSP, no HTML sinks"]
   s -.->|"invalid data: build fails"| keep[previous deployment stays]
   s --> up[upload-pages-artifact]
