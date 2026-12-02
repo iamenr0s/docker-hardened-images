@@ -1,0 +1,122 @@
+{
+  "ci": {
+    "event": "workflow_dispatch",
+    "ref": "refs/heads/main",
+    "run_attempt": "1",
+    "run_url": "https://github.com/iamenr0s/docker-hardened-images/actions/runs/46780491664",
+    "sha": "05a2517afd7176accee69f416097b79d491a386c",
+    "workflow": "benchmark"
+  },
+  "config": {
+    "grype_policy_sha256": "sha256:dfae1ebd0ce745296fdce0662488b11e473b6673301704b76043c5b8d482502f",
+    "grype_raw_config_sha256": "sha256:9aee3e875e9cafcb974a70517a522059598073e0f809dcd2dd9fab9bbb5eb5a5",
+    "matrix_sha256": "sha256:04b84069c1ff67f5ad20fee5533e3dac7876b5895632aa1a061f171ede02a535",
+    "selection": {
+      "arch": "all",
+      "targets": "enabled",
+      "variants": [
+        "upstream-standard",
+        "upstream-minimal",
+        "hardened-full",
+        "hardened-micro"
+      ],
+      "version": null
+    },
+    "syft_config_sha256": "sha256:f0ac6a82ac41eab76c0aa62f6870192725b588c29e952410a7e1b38e0fce7f6b"
+  },
+  "counts": {
+    "images": 32,
+    "ok": 30,
+    "unavailable": 2
+  },
+  "databases": {
+    "grype": {
+      "archive_checksum": "sha256:5d7de3a261b5fe0c6d777dcdc669e72911b6fa37873d04aacdd3350d6f3abe7e",
+      "built": "2026-12-01T06:28:10Z",
+      "db_sha256": "sha256:f8eda80a3626770d3919dd8a67c1db2fbca32f78457ed794e417fb031ee16b9f",
+      "schema_version": "v6.1.10",
+      "source": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-01T00:28:55Z_1796106490.tar.zst",
+      "valid": true
+    },
+    "trivy": {
+      "db_sha256": "sha256:88261e88fdd08666437c9359a69f9acd7d8e4483e8ae796037fc31de62541b7c",
+      "downloaded_at": "2026-12-02T00:40:00.78413041Z",
+      "updated_at": "2026-12-01T19:01:25.410722442Z",
+      "version": 2
+    },
+    "trivy_java": {
+      "updated_at": "2026-12-01T01:00:47.870391684Z",
+      "version": 1
+    }
+  },
+  "databases_consistent": true,
+  "finished_at": "2026-12-02T00:47:38Z",
+  "git": {
+    "branch": "main",
+    "commit": "05a2517afd7176accee69f416097b79d491a386c",
+    "dirty": false
+  },
+  "merge_notes": [],
+  "run_id": "20261202T003803Z",
+  "schema_version": "1.0.0",
+  "shards": [
+    {
+      "id": "almalinux-amd64",
+      "status": "reported"
+    },
+    {
+      "id": "almalinux-arm64",
+      "status": "reported"
+    },
+    {
+      "id": "debian-amd64",
+      "status": "reported"
+    },
+    {
+      "id": "debian-arm64",
+      "status": "reported"
+    },
+    {
+      "id": "fedora-amd64",
+      "status": "reported"
+    },
+    {
+      "id": "fedora-arm64",
+      "status": "reported"
+    },
+    {
+      "id": "ubuntu-amd64",
+      "status": "reported"
+    },
+    {
+      "id": "ubuntu-arm64",
+      "status": "reported"
+    }
+  ],
+  "started_at": "2026-12-02T00:42:03Z",
+  "status": "complete",
+  "status_reasons": [],
+  "tool_version_mismatch": false,
+  "tools": {
+    "cosign": {
+      "pinned": "v3.1.5",
+      "version": "v3.1.5"
+    },
+    "crane": {
+      "pinned": "v0.22.1",
+      "version": "v0.22.1"
+    },
+    "grype": {
+      "pinned": "v0.115.0",
+      "version": "v0.115.0"
+    },
+    "syft": {
+      "pinned": "v1.46.0",
+      "version": "v1.46.0"
+    },
+    "trivy": {
+      "pinned": "v0.72.0",
+      "version": "v0.72.0"
+    }
+  }
+}
