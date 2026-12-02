@@ -129,7 +129,7 @@ vulnerability-database snapshots; unfavourable results are reported too, and a
 metric that could not be measured is shown as such, never as zero. Zero reported
 findings do not mean an image has no vulnerabilities.
 
-- Dashboard: GitHub Pages site built by `pages.yml` (not enabled yet)
+- Dashboard: <https://iamenr0s.github.io/docker-hardened-images/> (built weekly by `pages.yml`)
 - Method, definitions and limitations: [docs/METHODOLOGY.md](docs/METHODOLOGY.md)
 - Workflow, data retention and costs: [docs/BENCHMARKS.md](docs/BENCHMARKS.md)
 - Run it locally: `make benchmark DISTRO=debian VERSION=12` ([benchmarks/README.md](benchmarks/README.md))
