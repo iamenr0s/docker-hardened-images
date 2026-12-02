@@ -43,11 +43,11 @@ Repository assessed; image refs, signer identity (live Fulcio certificate), sign
 | Scanner DBs downloaded once, sha256-checked hand-off, shards refuse a different snapshot | done | `bench.py prepare-db`, `run --expect-db`, `merge` |
 | Failed / missing shards become explicit `failed` image results; run `partial` | done | `bench.py merge`, tests `CIPipeline` |
 | Aggregation, schema validation, report, job summary, artifacts with bounded retention | done | `report` job |
-| History on `benchmark-data` (latest + 52 runs), complete + valid + newer runs only | done (code); publishing **off** until `BENCHMARK_PUBLISH=true` | `bench.py publish`, `publish` job |
+| History on `benchmark-data` (latest + 52 runs), complete + valid + newer runs only | done; enabled (`BENCHMARK_PUBLISH=true`), first publish `0041ce6` by run 46780491664 | `bench.py publish`, `publish` job |
 | Least privilege (`permissions: {}`, write only in `publish`), SHA-pinned actions, pinned + verified tools | done | tests `WorkflowPins`; actionlint; zizmor |
 | `pr.yml` benchmark job (tests + actionlint), `release.yml` paths-ignore for benchmark files | done | additive; not a required check |
 | Costs, rate limits, retention, validation instructions | done | `docs/BENCHMARKS.md` |
-| First real GitHub Actions run | pending | needs push + merge to `main` (approval); steps in `docs/BENCHMARKS.md#validating-the-workflow` |
+| First real GitHub Actions run | done | runs 46776434985, 46778627415, 46780491664 ([DEPLOYMENT-REPORT.md](DEPLOYMENT-REPORT.md)) |
 
 ## Phase 3 - reporting and dashboard (`feat/benchmark-framework`)
 
@@ -62,16 +62,16 @@ Repository assessed; image refs, signer identity (live Fulcio certificate), sign
 | Empty / invalid / corrupted / stale / incomplete states | done | `site/app.js`, `bench.py site` |
 | Injection protection (no HTML sinks, CSP `default-src 'none'`, escaped SVG/Markdown) | done | tests `DashboardSource`, `Charts.test_untrusted_text_is_escaped`, browser test |
 | Light/dark, responsive, subpath-safe, accessibility probes | done | `site/style.css`, `site/tests/browser_test.mjs` |
-| Pages deployment workflow, least privilege, off by default | done (not enabled) | `.github/workflows/pages.yml` (`BENCHMARK_PAGES`) |
+| Pages deployment workflow, least privilege, off by default | done; enabled (`BENCHMARK_PAGES=true`) | `.github/workflows/pages.yml` |
 | Publish only scheduled-scope runs (no narrow run replaces "latest") | done | `bench.py publish`, test `test_publish_refuses_narrow_selections` |
 | README benchmark section | done | `README.md` |
-| First deployed dashboard with published data | pending | needs merge + `BENCHMARK_PUBLISH` + `BENCHMARK_PAGES` (approval) |
+| First deployed dashboard with published data | done | <https://iamenr0s.github.io/docker-hardened-images/>, pages run 46782101949 |
 ## Phase 4 - architecture docs, security demonstrations, reproducibility
 
 | Item | Status | Where |
 |---|---|---|
 | Architecture document with 17 Mermaid diagrams from the code (trust boundaries, controls, failure paths) | done | `docs/ARCHITECTURE.md`, `docs/architecture/*.mmd` |
-| SVG/PNG exports | blocked | `docs/architecture/render.sh` written; rendering not permitted in this environment |
+| SVG/PNG exports | not committed (by choice) | all 17 render with mermaid-cli 12.2.0 (Phase 5 re-audit); GitHub renders the sources |
 | Verification walkthrough for published images (14 demos) | done | `examples/verify/verify-image.sh`, `docs/SECURITY-DEMOS.md` |
 | Go example: multi-stage build, read-only, no capabilities, non-root, glibc + CA checks | done | `examples/hardened-runtime/` |
 | Shell-less troubleshooting guidance | done | `docs/SECURITY-DEMOS.md` |

@@ -1,0 +1,253 @@
+{
+  "images": [
+    {
+      "arch": "amd64",
+      "distro": "debian",
+      "variant": "upstream-standard",
+      "version": "12"
+    },
+    {
+      "arch": "amd64",
+      "distro": "debian",
+      "variant": "upstream-minimal",
+      "version": "12"
+    },
+    {
+      "arch": "amd64",
+      "distro": "debian",
+      "variant": "hardened-full",
+      "version": "12"
+    },
+    {
+      "arch": "amd64",
+      "distro": "debian",
+      "variant": "hardened-micro",
+      "version": "12"
+    },
+    {
+      "arch": "arm64",
+      "distro": "debian",
+      "variant": "upstream-standard",
+      "version": "12"
+    },
+    {
+      "arch": "arm64",
+      "distro": "debian",
+      "variant": "upstream-minimal",
+      "version": "12"
+    },
+    {
+      "arch": "arm64",
+      "distro": "debian",
+      "variant": "hardened-full",
+      "version": "12"
+    },
+    {
+      "arch": "arm64",
+      "distro": "debian",
+      "variant": "hardened-micro",
+      "version": "12"
+    },
+    {
+      "arch": "amd64",
+      "distro": "ubuntu",
+      "variant": "upstream-standard",
+      "version": "24.04"
+    },
+    {
+      "arch": "amd64",
+      "distro": "ubuntu",
+      "variant": "upstream-minimal",
+      "version": "24.04"
+    },
+    {
+      "arch": "amd64",
+      "distro": "ubuntu",
+      "variant": "hardened-full",
+      "version": "24.04"
+    },
+    {
+      "arch": "amd64",
+      "distro": "ubuntu",
+      "variant": "hardened-micro",
+      "version": "24.04"
+    },
+    {
+      "arch": "arm64",
+      "distro": "ubuntu",
+      "variant": "upstream-standard",
+      "version": "24.04"
+    },
+    {
+      "arch": "arm64",
+      "distro": "ubuntu",
+      "variant": "upstream-minimal",
+      "version": "24.04"
+    },
+    {
+      "arch": "arm64",
+      "distro": "ubuntu",
+      "variant": "hardened-full",
+      "version": "24.04"
+    },
+    {
+      "arch": "arm64",
+      "distro": "ubuntu",
+      "variant": "hardened-micro",
+      "version": "24.04"
+    },
+    {
+      "arch": "amd64",
+      "distro": "fedora",
+      "variant": "upstream-standard",
+      "version": "44"
+    },
+    {
+      "arch": "amd64",
+      "distro": "fedora",
+      "variant": "upstream-minimal",
+      "version": "44"
+    },
+    {
+      "arch": "amd64",
+      "distro": "fedora",
+      "variant": "hardened-full",
+      "version": "44"
+    },
+    {
+      "arch": "amd64",
+      "distro": "fedora",
+      "variant": "hardened-micro",
+      "version": "44"
+    },
+    {
+      "arch": "arm64",
+      "distro": "fedora",
+      "variant": "upstream-standard",
+      "version": "44"
+    },
+    {
+      "arch": "arm64",
+      "distro": "fedora",
+      "variant": "upstream-minimal",
+      "version": "44"
+    },
+    {
+      "arch": "arm64",
+      "distro": "fedora",
+      "variant": "hardened-full",
+      "version": "44"
+    },
+    {
+      "arch": "arm64",
+      "distro": "fedora",
+      "variant": "hardened-micro",
+      "version": "44"
+    },
+    {
+      "arch": "amd64",
+      "distro": "almalinux",
+      "variant": "upstream-standard",
+      "version": "9"
+    },
+    {
+      "arch": "amd64",
+      "distro": "almalinux",
+      "variant": "upstream-minimal",
+      "version": "9"
+    },
+    {
+      "arch": "amd64",
+      "distro": "almalinux",
+      "variant": "hardened-full",
+      "version": "9"
+    },
+    {
+      "arch": "amd64",
+      "distro": "almalinux",
+      "variant": "hardened-micro",
+      "version": "9"
+    },
+    {
+      "arch": "arm64",
+      "distro": "almalinux",
+      "variant": "upstream-standard",
+      "version": "9"
+    },
+    {
+      "arch": "arm64",
+      "distro": "almalinux",
+      "variant": "upstream-minimal",
+      "version": "9"
+    },
+    {
+      "arch": "arm64",
+      "distro": "almalinux",
+      "variant": "hardened-full",
+      "version": "9"
+    },
+    {
+      "arch": "arm64",
+      "distro": "almalinux",
+      "variant": "hardened-micro",
+      "version": "9"
+    }
+  ],
+  "run_id": "20261202T003803Z",
+  "schema_version": "1.0.0",
+  "selection": {
+    "arch": "all",
+    "targets": "enabled",
+    "version": null
+  },
+  "shards": [
+    {
+      "arch": "amd64",
+      "distro": "almalinux",
+      "id": "almalinux-amd64",
+      "versions": "9"
+    },
+    {
+      "arch": "arm64",
+      "distro": "almalinux",
+      "id": "almalinux-arm64",
+      "versions": "9"
+    },
+    {
+      "arch": "amd64",
+      "distro": "debian",
+      "id": "debian-amd64",
+      "versions": "12"
+    },
+    {
+      "arch": "arm64",
+      "distro": "debian",
+      "id": "debian-arm64",
+      "versions": "12"
+    },
+    {
+      "arch": "amd64",
+      "distro": "fedora",
+      "id": "fedora-amd64",
+      "versions": "44"
+    },
+    {
+      "arch": "arm64",
+      "distro": "fedora",
+      "id": "fedora-arm64",
+      "versions": "44"
+    },
+    {
+      "arch": "amd64",
+      "distro": "ubuntu",
+      "id": "ubuntu-amd64",
+      "versions": "24.04"
+    },
+    {
+      "arch": "arm64",
+      "distro": "ubuntu",
+      "id": "ubuntu-arm64",
+      "versions": "24.04"
+    }
+  ]
+}

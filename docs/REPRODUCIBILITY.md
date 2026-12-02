@@ -68,8 +68,9 @@ need a maintainer decision.
 
 ## Scope and limitations
 
-- **Tested**: Debian 12 micro, linux/amd64 only. Ubuntu uses the same snapshot mechanism and build
-  steps, so the same findings are expected, but it was **not** measured; arm64 was not built.
+- **Tested**: Debian 12 micro, linux/amd64 only. Ubuntu uses the same build steps but ships
+  `SNAPSHOT=` empty (live mirrors, no `ubuntu-ports` snapshot), so its package set is not pinned;
+  it was **not** measured; arm64 was not built.
 - **RPM family** (Fedora, AlmaLinux, Rocky, CentOS, Oracle, Amazon): not reproducible across days by
   design. There is no public timestamp mirror, and builds resolve the current repositories
   (`build-rootfs-rpm.sh`), so two builds hours apart can install different package versions. Not tested.

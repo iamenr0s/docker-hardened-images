@@ -1,0 +1,65 @@
+# 2026-12-02T09:20:24Z gh api .../actions/runs/<id>/jobs and /artifacts (read-only)
+
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/actions/workflow-jobs#list-jobs-for-a-workflow-run","status":"404"}
+run 46776434985 benchmark event=workflow_dispatch branch=fix/benchmark-ci-merge sha=e0f5276 conclusion=success created=2026-12-02T00:09:51Z updated=2026-12-02T00:15:51Z
+https://github.com/iamenr0s/docker-hardened-images/actions/runs/46776434985
+  job prepare: success 2026-12-02T00:09:55Z -> 2026-12-02T00:12:51Z
+  job scan (debian-amd64): success 2026-12-02T00:12:53Z -> 2026-12-02T00:15:36Z
+  job report: success 2026-12-02T00:15:39Z -> 2026-12-02T00:15:50Z
+  job publish: skipped 2026-12-02T00:15:51Z -> 2026-12-02T00:15:50Z
+
+run 46778627415 benchmark event=workflow_dispatch branch=fix/benchmark-ci-merge sha=e0f5276 conclusion=success created=2026-12-02T00:24:34Z updated=2026-12-02T00:33:49Z
+https://github.com/iamenr0s/docker-hardened-images/actions/runs/46778627415
+  job prepare: success 2026-12-02T00:24:38Z -> 2026-12-02T00:27:07Z
+  job scan (ubuntu-arm64): success 2026-12-02T00:31:10Z -> 2026-12-02T00:33:23Z
+  job scan (debian-amd64): success 2026-12-02T00:27:09Z -> 2026-12-02T00:29:01Z
+  job scan (almalinux-amd64): success 2026-12-02T00:27:10Z -> 2026-12-02T00:29:05Z
+  job scan (ubuntu-amd64): success 2026-12-02T00:29:36Z -> 2026-12-02T00:31:25Z
+  job scan (debian-arm64): success 2026-12-02T00:27:10Z -> 2026-12-02T00:29:35Z
+  job scan (fedora-amd64): success 2026-12-02T00:29:02Z -> 2026-12-02T00:31:26Z
+  job scan (almalinux-arm64): success 2026-12-02T00:27:10Z -> 2026-12-02T00:31:08Z
+  job scan (fedora-arm64): success 2026-12-02T00:29:07Z -> 2026-12-02T00:31:32Z
+  job report: success 2026-12-02T00:33:26Z -> 2026-12-02T00:33:49Z
+  job publish: skipped 2026-12-02T00:33:49Z -> 2026-12-02T00:33:49Z
+
+run 46780491664 benchmark event=workflow_dispatch branch=main sha=05a2517 conclusion=success created=2026-12-02T00:37:40Z updated=2026-12-02T00:47:56Z
+https://github.com/iamenr0s/docker-hardened-images/actions/runs/46780491664
+  job prepare: success 2026-12-02T00:37:48Z -> 2026-12-02T00:40:58Z
+  job scan (almalinux-arm64): success 2026-12-02T00:41:00Z -> 2026-12-02T00:43:20Z
+  job scan (fedora-arm64): success 2026-12-02T00:43:12Z -> 2026-12-02T00:45:21Z
+  job scan (ubuntu-amd64): success 2026-12-02T00:43:22Z -> 2026-12-02T00:45:28Z
+  job scan (fedora-amd64): success 2026-12-02T00:43:06Z -> 2026-12-02T00:45:24Z
+  job scan (almalinux-amd64): success 2026-12-02T00:41:00Z -> 2026-12-02T00:44:17Z
+  job scan (debian-arm64): success 2026-12-02T00:41:00Z -> 2026-12-02T00:43:10Z
+  job scan (ubuntu-arm64): success 2026-12-02T00:44:20Z -> 2026-12-02T00:47:28Z
+  job scan (debian-amd64): success 2026-12-02T00:41:00Z -> 2026-12-02T00:43:05Z
+  job report: success 2026-12-02T00:47:30Z -> 2026-12-02T00:47:41Z
+  job publish: success 2026-12-02T00:47:44Z -> 2026-12-02T00:47:56Z
+
+run 46782101949 pages event=workflow_dispatch branch=main sha=05a2517 conclusion=success created=2026-12-02T00:49:11Z updated=2026-12-02T00:49:45Z
+https://github.com/iamenr0s/docker-hardened-images/actions/runs/46782101949
+  job build: success 2026-12-02T00:49:15Z -> 2026-12-02T00:49:28Z
+  job deploy: success 2026-12-02T00:49:32Z -> 2026-12-02T00:49:44Z
+
+run 46787463831 pages event=push branch=main sha=2c10e7b conclusion=success created=2026-12-02T01:28:16Z updated=2026-12-02T01:28:47Z
+https://github.com/iamenr0s/docker-hardened-images/actions/runs/46787463831
+  job build: success 2026-12-02T01:28:18Z -> 2026-12-02T01:28:34Z
+  job deploy: success 2026-12-02T01:28:38Z -> 2026-12-02T01:28:46Z
+
+run 46788915076 pages event=push branch=main sha=5ba3563 conclusion=success created=2026-12-02T01:39:08Z updated=2026-12-02T01:39:38Z
+https://github.com/iamenr0s/docker-hardened-images/actions/runs/46788915076
+  job build: success 2026-12-02T01:39:11Z -> 2026-12-02T01:39:24Z
+  job deploy: success 2026-12-02T01:39:28Z -> 2026-12-02T01:39:37Z
+
+artifacts of run 46780491664 (name, bytes, expires_at):
+  bench-db 1619559675 2026-12-03T00:40:39Z
+  benchmark-report 228402 2027-03-02T00:37:46Z
+  bench-plan 1231 2027-03-02T00:37:46Z
+  bench-shard-almalinux-amd64 3847610 2027-01-01T00:44:13Z
+  bench-shard-almalinux-arm64 3833316 2027-01-01T00:43:17Z
+  bench-shard-debian-amd64 2668995 2027-01-01T00:43:00Z
+  bench-shard-debian-arm64 2667632 2027-01-01T00:43:06Z
+  bench-shard-fedora-amd64 1723121 2027-01-01T00:45:19Z
+  bench-shard-fedora-arm64 1719007 2027-01-01T00:45:17Z
+  bench-shard-ubuntu-amd64 1242301 2027-01-01T00:45:24Z
+  bench-shard-ubuntu-arm64 1241327 2027-01-01T00:47:23Z

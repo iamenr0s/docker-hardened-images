@@ -1,0 +1,75 @@
+# 2026-12-02T09:23:43Z examples/verify/verify-image.sh quay.io/iamenr0s/fedora-hardened:44-full amd64
+# tools: syft 1.57.2, grype 0.122.1, trivy 0.76.2, cosign v3.1.6, crane 0.22.1 (local, newer than benchmark pins)
+
+== 1. Resolve the tag to immutable digests
+index (multi-arch) : quay.io/iamenr0s/fedora-hardened@sha256:d2b4400fc90cd3d3c1e8cedcfafd711e4a8b8a27f472a27ffcf69dc4efcee18a
+linux/amd64      : quay.io/iamenr0s/fedora-hardened@sha256:525d2a61ca761a59b3655ace1d80778aa80ddae37288db654db385d788d43af8
+Use these digests from now on; the tag can move, the digest cannot.
+PASS  pulled quay.io/iamenr0s/fedora-hardened@sha256:d2b4400fc90cd3d3c1e8cedcfafd711e4a8b8a27f472a27ffcf69dc4efcee18a with podman
+
+== 2. Image configuration
+{
+  "architecture": "amd64",
+  "os": "linux",
+  "created": "2026-12-01T23:49:28.605280582Z",
+  "user": null,
+  "entrypoint": null,
+  "cmd": [
+    "/bin/bash"
+  ],
+  "workdir": "/",
+  "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "LANG=C.UTF-8"
+  ]
+}
+note: full images run as root by design (they are build stages)
+
+== 3. Filesystem listing (streamed from the registry, not extracted)
+entries: 5150
+PASS  no setuid/setgid files
+tools present in this full image (expected): usr/bin/sh usr/bin/bash usr/bin/dnf usr/bin/dnf5 usr/bin/microdnf usr/bin/yum usr/bin/rpm
+PASS  package database kept for scanners
+
+== 4. Package inventory (syft)
+distro: Fedora Linux 44 (Forty Four)
+packages: 99
+by type: rpm=99
+
+== 5. Vulnerability scans (grype, trivy) - counts only, see docs/METHODOLOGY.md
+grype: 0 findings, 0 fixable; by severity: 
+PASS  release gate (policies/grype.yaml, fixable High/Critical) passes today
+trivy: OS packages of this distro are not supported (not measured - not zero)
+Zero findings would not mean no vulnerabilities: scanners only know published advisories.
+
+== 6. Cosign signature with the exact publisher identity
+PASS  verified for https://github.com/iamenr0s/docker-hardened-images/.github/workflows/release.yml@refs/heads/main
+  enforced: issuer https://token.actions.githubusercontent.com, workflow repository iamenr0s/docker-hardened-images, ref refs/heads/main
+  verified bundles: https://sigstore.dev/cosign/sign/v1
+PASS  an image signature bundle (cosign/sign/v1) is among them
+PASS  a different publisher identity is rejected
+PASS  a different workflow ref is rejected
+
+== 7. SBOM attestation (SPDX) with the same identity
+PASS  SPDX attestation verified
+  predicateType: https://spdx.dev/Document
+  subject: quay.io/iamenr0s/fedora-hardened@sha256:d2b4400fc90cd3d3c1e8cedcfafd711e4a8b8a27f472a27ffcf69dc4efcee18a
+  SPDX packages: 100
+PASS  attestation subject is this image's index digest
+
+== 8. Build provenance (buildx, stored inside the image index)
+PASS  attestation manifest sha256:0d36f69628b3d3f8174cc0799934a071b153c28a7bc327d0eb58913f51dcbe1e is listed in the signed index
+  predicateType: https://slsa.dev/provenance/v1
+  builder: https://github.com/iamenr0s/docker-hardened-images/actions/runs/46773192291/attempts/1
+  buildType: https://github.com/moby/buildkit/blob/master/docs/attestations/slsa-definitions.md
+  frontend: gateway.v0
+  started / finished: 2026-12-01T23:55:47.231540434Z / 2026-12-01T23:55:48.44149921Z
+  resolved dependencies (first 6):
+    pkg:docker/docker/dockerfile@1.29 572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+    pkg:docker/fedora@44?platform=linux%2Famd64 15da97ed9aa94dd3d92c3925eb89520f6c80e07ea7ee24cba848d1f8b6912b3e
+  Integrity: the provenance is content-addressed and its manifest is listed in the index that the
+  signature in step 6 covers, so it is the provenance published with the signed image. It is not
+  separately signed: it is not an independent statement about how the image was built.
+
+all checks passed
+# exit 0
