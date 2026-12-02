@@ -57,7 +57,8 @@ const wsUrl = await new Promise((resolve, reject) => {
     const m = buf.match(/DevTools listening on (ws:\/\/\S+)/);
     if (m) resolve(m[1]);
   });
-  setTimeout(() => reject(new Error("chrome did not start")), 15000);
+  // GitHub runners occasionally need more than 15 s to start Chrome (PR #312, first attempt)
+  setTimeout(() => reject(new Error("chrome did not start within 60 s")), 60000);
 });
 const ws = new WebSocket(wsUrl);
 await new Promise((r) => ws.addEventListener("open", r));
