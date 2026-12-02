@@ -83,6 +83,8 @@ No critical or high findings. All fixed items were re-tested.
 | L3 | Low | README and dashboard said each hardened image is compared with "the official image it is built from"; hardened images are `FROM scratch` and Debian bootstraps from `-slim` | `README.md`, `site/index.html` | README's own "Built `FROM scratch`"; METHODOLOGY (L7 of the first audit) | inaccurate fairness description | **fixed**: "official standard and minimal images of the same distribution release" | browser tests 37/37 |
 | L4 | Low | The four scripts added in #292 are committed `100644`; the docs tell users to run them directly, which fails with "Permission denied" (unnoticed because `core.fileMode=false` locally) | `examples/verify/verify-image.sh`, `examples/hardened-runtime/test.sh`, `benchmarks/repro.sh`, `docs/architecture/render.sh` | `git ls-files -s`; exit 126 reproduced | documented commands fail on a fresh clone | **fixed**: mode `100755` staged in the index | scripts executed as documented |
 | L5 | Low | ruff is not run in CI; 2 files from #292 failed `ruff format`, and the first audit reported "ruff check + format: clean" | `site/tests/make_fixture_sites.py`, `docs/architecture/extract.py`, `pr.yml` | `ruff format --check` | style drift, inaccurate evidence | **fixed** formatting (fixture output proven identical); CI enforcement **recommended**, not done (adds a tool install to `pr.yml`) | ruff 0.14.0 clean |
+| M2 | Medium | Found by the first hosted run (46773583732, after this report was written): `download-artifact` extracts a lone matching `bench-shard-*` artifact straight into `shards/`, but `merge` looked only two levels deep, so every one-shard run merged to `failed` ("no image produced usable measurements") | `benchmarks/bench.py` (`cmd_merge`) | run 46773583732; reproduced locally from its artifacts | every narrow manual run fails; the 8-shard weekly run was unaffected | **fixed**: shard run dirs found at depth 1 or 2, shard id taken from the run-dir name + regression test | real CI artifacts merge `complete` in both layouts; re-dispatched run |
+| M3 | Medium | Same run: GitHub runs `run:` steps with `bash -e`, so `set -uo pipefail` did not disable exit-on-error. A non-zero `merge` (any `partial`/`failed` run) aborted the report step before its status output, schema check, summary and `benchmark-report` upload; a `partial` shard (exit 3) failed its job instead of warning | `.github/workflows/benchmark.yml` | report step log (`shell: /usr/bin/bash -e {0}`), no `benchmark-report` artifact | incomplete runs were not reported as designed | **fixed**: `set +e` in both steps | `bash -e -c 'set +e …'`; actionlint, zizmor; re-dispatched run |
 | I1 | Info | `grype_findings` built CVE aliases only from related vulnerabilities, so a CVE-id match whose related list names another CVE dropped its own id from `unique_ids` | `benchmarks/metrics.py` | 0 affected matches in all 32 real images | none observed; theoretical undercount | **fixed** (CVE id is its own alias, as for trivy) + regression test | 88 tests |
 | I2 | Info | In the dashboard's `invalid` state the error text includes the builder's absolute path | `bench.py` (`load_valid_latest`) | fixture `invalid/data/index.json` | discloses a CI runner path only | not changed | - |
 | I3 | Info | `pages.yml` rebuilds on a cron 2 h after the benchmark rather than on publish; a delayed run leaves the site a week behind | `pages.yml` | review | mitigated by the freshness badge (stale after 8 days) | recommend `workflow_run` on `benchmark` later | - |
@@ -189,7 +191,8 @@ not mean an image has no vulnerabilities.
 | reproducibility: report rebuild; independent recalculation | byte-identical; all values equal |
 | existing Makefile targets | pre-existing recipes identical; `make -n` lint/build/test/sbom/scan/push as before |
 | GitHub-hosted `pr.yml` `benchmark` job | green on PR runs 46757282500, 46757258920, 46704948309 |
-| GitHub-hosted `benchmark.yml`, `publish`, Pages deployment | **not tested**: never run (first schedule 2026-12-06) |
+| GitHub-hosted `benchmark.yml` debian 12 amd64 (run 46773583732) | prepare and scan green; report **failed** → M2, M3 fixed |
+| GitHub-hosted `publish`, Pages deployment | **not tested** |
 
 ## 9. Operational cost assessment
 
@@ -266,7 +269,8 @@ This audit's changes reviewed and merged to `main` via a PR with green `lint`, `
 
 ## 17. Verdict: CONDITIONAL GO
 
-No critical or high findings are open; M1 and L1-L5 are fixed and re-tested. Validated here:
+No critical or high findings are open; M1-M3 and L1-L5 are fixed and re-tested. M2 and M3 were found
+by the first hosted run, which is what condition 1 is for. Validated here:
 everything in section 8 except the last row. **Not tested:** `benchmark.yml` on GitHub-hosted
 runners, publishing to `benchmark-data`, and the Pages deployment. Conditions:
 

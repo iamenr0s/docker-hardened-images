@@ -857,12 +857,15 @@ def cmd_merge(args) -> int:
     shards_dir = Path(args.shards_dir)
     notes, got, shard_meta = [], {}, []
 
-    for meta_path in sorted(shards_dir.glob("*/*/metadata.json")):
+    # download-artifact extracts a lone matching artifact straight into shards_dir and several into one
+    # sub-directory each, so a shard's run dir (<run_id>-<shard id>) sits at depth 1 or 2
+    run_dirs = sorted({p.parent for pat in ("*/metadata.json", "*/*/metadata.json") for p in shards_dir.glob(pat)})
+    for d in run_dirs:
         try:
-            shard_meta.append((meta_path.parent, load_json(meta_path)))
+            shard_meta.append((d, load_json(d / "metadata.json")))
         except m.EvidenceError as e:
-            notes.append(f"unreadable shard metadata {meta_path.parent.parent.name}: {e}")
-    for rp in sorted(shards_dir.glob("*/*/images/*/*/*/result.json")):
+            notes.append(f"unreadable shard metadata {d.name}: {e}")
+    for rp in sorted(rp for d in run_dirs for rp in d.glob("images/*/*/*/result.json")):
         try:
             r = load_json(rp)
             key = (r["distro"], r["version"], r["arch"], r["variant"])
@@ -879,7 +882,7 @@ def cmd_merge(args) -> int:
         got[key] = rp.parent
 
     shard_ids = {s["id"] for s in plan["shards"]}
-    reported = {p.parent.name.removeprefix("bench-shard-") for p, _ in shard_meta}
+    reported = {d.name.removeprefix(f"{run_id}-") for d, _ in shard_meta}  # run dirs are named <run_id>-<shard id>
     for key in expected:
         dest = run_dir / "images" / f"{key[0]}-{key[1]}" / key[2] / key[3]
         if key in got:

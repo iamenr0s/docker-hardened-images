@@ -355,6 +355,20 @@ class CIPipeline(FakeToolsTestCase):
         self.assertEqual(self.bench("publish", "--allow-narrow-selection", "--run-dir", str(run), "--data-dir", str(data))[0], 0)
         self.assertEqual(len((data / "history/runs.jsonl").read_text().splitlines()), 1)
 
+    def test_single_shard_extracted_without_artifact_dir_merges(self):
+        # download-artifact puts a lone matching artifact straight into the target directory
+        prepared = self.prepared()
+        _, plan = self.plan("--targets", "debian", "--version", "12", "--arch", "amd64")
+        self.assertEqual(self.shard(plan, plan["shards"][0], prepared), 0)
+        art = self.tmp / "shards" / "bench-shard-debian-amd64"
+        for p in art.iterdir():
+            p.rename(self.tmp / "shards" / p.name)
+        art.rmdir()
+        self.assertEqual(self.merge(prepared), 0)
+        doc = json.loads((self.tmp / "out" / plan["run_id"] / "latest.json").read_text())
+        self.assertEqual(doc["run"]["status"], "complete")
+        self.assertEqual(doc["run"]["shards"], [{"id": "debian-amd64", "status": "reported"}])
+
     def test_missing_shard_is_explicit_and_never_published(self):
         prepared = self.prepared()
         _, plan = self.plan("--targets", "debian", "--version", "12", "--arch", "all")
