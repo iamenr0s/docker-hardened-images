@@ -99,6 +99,13 @@ const evaluate = async (expression) => {
   if (r.exceptionDetails) throw new Error(`${expression}: ${r.exceptionDetails.text} ${JSON.stringify(r.exceptionDetails.exception?.description)}`);
   return r.result.value;
 };
+// Run fn in the page with args passed as CDP call arguments, never spliced into source text.
+const call = async (fn, ...args) => {
+  const { result: g } = await S("Runtime.evaluate", { expression: "globalThis" });
+  const r = await S("Runtime.callFunctionOn", { objectId: g.objectId, functionDeclaration: fn.toString(), arguments: args.map((value) => ({ value })), returnByValue: true, awaitPromise: true });
+  if (r.exceptionDetails) throw new Error(`${fn.name || "call"}: ${r.exceptionDetails.text} ${JSON.stringify(r.exceptionDetails.exception?.description)}`);
+  return r.result.value;
+};
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function open(site, root) {
   roots[site] = root;
@@ -123,10 +130,10 @@ async function shot(name) {
   fs.mkdirSync(shotDir, { recursive: true });
   fs.writeFileSync(path.join(shotDir, `${name}.png`), Buffer.from(data, "base64"));
 }
-const set = (id, value) => evaluate(`(() => { const e = document.getElementById(${JSON.stringify(id)}); e.value = ${JSON.stringify(value)}; e.dispatchEvent(new Event("change", { bubbles: true })); })()`);
-const tick = (name, value, on) => evaluate(`(() => { const e = document.querySelector('input[name=${JSON.stringify(name)}][value=${JSON.stringify(value)}]'); e.checked = ${on}; e.dispatchEvent(new Event("change", { bubbles: true })); })()`);
-const count = (sel) => evaluate(`document.querySelectorAll(${JSON.stringify(sel)}).length`);
-const text = (sel) => evaluate(`(document.querySelector(${JSON.stringify(sel)}) || {}).textContent || ""`);
+const set = (id, value) => call((id, value) => { const e = document.getElementById(id); e.value = value; e.dispatchEvent(new Event("change", { bubbles: true })); }, id, value);
+const tick = (name, value, on) => call((name, value, on) => { const e = [...document.querySelectorAll("input")].find((x) => x.name === name && x.value === value); e.checked = on; e.dispatchEvent(new Event("change", { bubbles: true })); }, name, value, on);
+const count = (sel) => call((sel) => document.querySelectorAll(sel).length, sel);
+const text = (sel) => call((sel) => (document.querySelector(sel) || {}).textContent || "", sel);
 const bannerText = () => text("#banners");
 
 // in-page accessibility and contrast probes

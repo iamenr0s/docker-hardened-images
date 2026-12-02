@@ -27,6 +27,13 @@ ws.addEventListener("message", (e) => {
 });
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 const ev = async (expr) => (await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true })).result.result.value;
+// Run fn in the page with args passed as CDP call arguments, never spliced into source text
+// (changed after live-dashboard-check.json, a condensed copy of this script's output at d050afd;
+// rerun on 2026-12-02 with this version: same results on every condensed field).
+const call = async (fn, ...args) => {
+  const g = (await send("Runtime.evaluate", { expression: "globalThis" })).result.result;
+  return (await send("Runtime.callFunctionOn", { objectId: g.objectId, functionDeclaration: fn.toString(), arguments: args.map((value) => ({ value })), awaitPromise: true, returnByValue: true })).result.result.value;
+};
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 await send("Runtime.enable"); await send("Log.enable"); await send("Page.enable");
 await send("Page.navigate", { url: URL });
@@ -40,8 +47,9 @@ const snap = `(() => { const s = (id) => { const e = document.getElementById(id)
     arches: ["linux/amd64","linux/arm64"].filter(a => (document.getElementById("vulns")||document.body).textContent.includes(a)),
     scannerTitle: (t.match(/Findings by severity, ([^,]+)/)||[])[1] || null,
     banner: (document.querySelector(".banner, [role=alert]")||{}).textContent || null }; })()`;
-const setSel = (sel, v) => ev(`(() => { const e = document.getElementById("${sel}"); e.value = ${JSON.stringify(v)}; e.dispatchEvent(new Event("change", { bubbles: true })); return e.value; })()`);
-const opts = (sel) => ev(`[...document.getElementById("${sel}").options].map(o => o.value)`);
+const setSel = (sel, v) => call((sel, v) => { const e = document.getElementById(sel); e.value = v; e.dispatchEvent(new Event("change", { bubbles: true })); return e.value; }, sel, v);
+const opts = (sel) => call((sel) => [...document.getElementById(sel).options].map((o) => o.value), sel);
+const toggle = (b) => call((b) => { const e = [...document.querySelectorAll("#filters fieldset input[type=checkbox]")].find((x) => (x.value || x.name) === b); e.checked = !e.checked; e.dispatchEvent(new Event("change", { bubbles: true })); }, b);
 const res = { url: URL, initial: await ev(snap), selects: {}, checks: {} };
 res.title = await ev("document.title");
 res.status_text = await ev(`(document.body.textContent.match(/(fresh|stale|out of date)[^.\\n]{0,40}/)||[])[0]||null`);
@@ -55,9 +63,9 @@ for (const sel of ["f-run", "f-distro", "f-version", "f-arch", "f-scanner"]) {
 const boxes = await ev(`[...document.querySelectorAll("#filters fieldset input[type=checkbox]")].map(b => b.value || b.name)`);
 for (const b of boxes) {
   const before = await ev(snap);
-  await ev(`(() => { const e = [...document.querySelectorAll("#filters fieldset input[type=checkbox]")].find(x => (x.value||x.name) === ${JSON.stringify(b)}); e.checked = !e.checked; e.dispatchEvent(new Event("change", { bubbles: true })); })()`);
+  await toggle(b);
   await sleep(300); const after = await ev(snap);
-  await ev(`(() => { const e = [...document.querySelectorAll("#filters fieldset input[type=checkbox]")].find(x => (x.value||x.name) === ${JSON.stringify(b)}); e.checked = !e.checked; e.dispatchEvent(new Event("change", { bubbles: true })); })()`);
+  await toggle(b);
   await sleep(300); const restored = await ev(snap);
   res.checks[b] = { changed: JSON.stringify(before) !== JSON.stringify(after), restored: JSON.stringify(before) === JSON.stringify(restored) };
 }
