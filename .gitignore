@@ -42,6 +42,10 @@ htmlcov/
 CLAUDE.md
 docs/superpowers/
 
+# Local code-intelligence indexes
+.codegraph/
+graphify-out/
+
 # Benchmark output (raw evidence is large; CI keeps it as workflow artifacts)
 benchmarks/results/
 
