@@ -658,7 +658,7 @@ or build change.
 | Q6 | Why did the last four `autoheal.yml` runs (2026-11-23 to 11-25) fail, and is autoheal still relied on? |
 | Q7 | Is shipping fixable Medium findings (Ubuntu 24.04 hardened: 6) intended policy, and should the README say so? |
 | Q8 | Should `main` require the `benchmark` check and `build-scan` for CentOS, Oracle Linux and Amazon Linux? |
-| Q9 | Should the evidence bundle be attached to a GitHub release (public, durable) or stay generated on demand? |
+| Q9 | ~~Should the evidence bundle be attached to a GitHub release?~~ Resolved: release `evidence-20261202` (section 37). |
 | Q10 | The `release` environment's branch policy and required reviewers (repository settings, not inspected here). |
 
 ## 37. Evidence bundle
@@ -675,11 +675,14 @@ git archive --format=tar.gz --prefix=dhi-evidence/ -o dhi-evidence.tar.gz HEAD \
 Contents: all docs (this index, ARCHITECTURE, METHODOLOGY, BENCHMARKS, REPRODUCIBILITY,
 SECURITY-DEMOS, RELEASE-READINESS, DEPLOYMENT-REPORT, IMPLEMENTATION-CHECKLIST), diagram sources,
 `docs/evidence/**` (transcripts, the published dataset copy, charts, manifests), policies, examples
-and the results schema. The handover bundle was generated on 2026-12-02 from the working tree
-(tracked files plus the new `docs/evidence/handover/`, before they were committed): 129 files,
-about 0.26 MB compressed, with its sha256 in a `.sha256` file beside it (a document cannot hold
-the checksum of an archive that contains it). After the handover commit, the `git archive` command
-above reproduces the same content.
+and the results schema.
+
+**Download:** GitHub release
+[`evidence-20261202`](https://github.com/iamenr0s/docker-hardened-images/releases/tag/evidence-20261202)
+(not an image release) carries `dhi-evidence-main-84f2ad7.tar.gz`, built with the command above
+from `84f2ad7` (PR #317): 129 files, 263,308 bytes, sha256 in the `.sha256` asset beside it (a
+document cannot hold the checksum of an archive that contains it). The archive checksum can differ
+between git versions; the contents do not.
 The raw evidence of the published run can be downloaded until 2027-01-01 with
 `gh run download 46780491664 -p 'bench-shard-*'`, then checked from inside the download directory
 with `sha256sum -c <path>/raw-evidence.sha256` (paths in the manifest start at the artifact name).
