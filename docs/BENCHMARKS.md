@@ -128,7 +128,7 @@ The dashboard (`site/index.html`, `app.js`, `style.css`) is static: no framework
 third-party requests, a Content-Security-Policy of `default-src 'none'` plus same-origin script,
 style, image and data, and no HTML-string rendering (all data is inserted as text). All paths are
 relative, so it works under `https://<owner>.github.io/<repo>/`. It shows the latest successful run
-with a freshness badge (stale after 8 days, out of date after 15), filters for run, distribution,
+with a freshness badge (stale after 9 days, out of date after 15), filters for run, distribution,
 version, architecture, variants, scanner and severities, official-vs-hardened comparisons that
 label worse results as worse, severity and size charts (each with a data table), runtime
 hardening, signature status, history trends and download links. States: `empty` (nothing
@@ -146,7 +146,7 @@ does not replace a good deployment with a broken one.
 1. Settings → Pages → Source: **GitHub Actions**.
 2. Settings → Secrets and variables → Actions → Variables: `BENCHMARK_PAGES=true`
    (and `BENCHMARK_PUBLISH=true` so there is data to show).
-3. Actions → pages → Run workflow (or wait for Sunday 07:47 UTC). `build` has `contents: read`;
+3. Actions → pages → Run workflow (or wait for Monday 05:47 UTC, a day after the Sunday benchmark). `build` has `contents: read`;
    only `deploy` has `pages: write` and `id-token: write`, inside the `github-pages` environment.
 
 Local preview: `make benchmark-site BENCH_DATA=<directory with latest/ and history/>`, then

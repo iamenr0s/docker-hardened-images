@@ -9,7 +9,7 @@ const PAIRS = [
   ["upstream-standard", "hardened-full", "Official standard vs hardened full"],
   ["upstream-minimal", "hardened-micro", "Official minimal vs hardened micro"],
 ];
-const STALE_DAYS = 8; // the benchmark runs weekly
+const STALE_DAYS = 9; // weekly benchmark (Sun) + dashboard rebuild the next day (Mon)
 const OLD_DAYS = 15;
 const SVGNS = "http://www.w3.org/2000/svg";
 const ALL = "*";
