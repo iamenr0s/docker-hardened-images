@@ -273,7 +273,8 @@ This audit's changes reviewed and merged to `main` via a PR with green `lint`, `
 | Raw evidence (228 MB each, local only) | git-ignored `benchmarks/results/audit-p5b/`, `audit-full2/` |
 | First Phase 5 audit and its evidence | `6fca6df:docs/RELEASE-READINESS.md`, `docs/evidence/phase5/` |
 | Phases 1-4 | [ENGINEERING-EVIDENCE.md](ENGINEERING-EVIDENCE.md), `docs/evidence/phase4/` |
-| Regression test added | `test_grype_cve_id_counts_even_when_related_lists_another_cve` |
+| Regression tests added | `test_grype_cve_id_counts_even_when_related_lists_another_cve`, `test_single_shard_extracted_without_artifact_dir_merges` |
+| Deployment (PRs, Actions runs, published data, live checks) | [DEPLOYMENT-REPORT.md](DEPLOYMENT-REPORT.md), `docs/evidence/deployment/` |
 
 ## 17. Verdict: GO
 

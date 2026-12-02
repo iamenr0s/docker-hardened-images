@@ -1,0 +1,374 @@
+{
+  "url": "https://iamenr0s.github.io/docker-hardened-images/",
+  "title": "Hardened image benchmarks",
+  "status_text": "fresh: less than a day oldViewing run20261202",
+  "initial": {
+    "summary": null,
+    "compare": {
+      "svg": 0,
+      "rows": 84,
+      "text": 6681
+    },
+    "vulns": {
+      "svg": 4,
+      "rows": 34,
+      "text": 6316
+    },
+    "trends": {
+      "svg": 24,
+      "rows": 114,
+      "text": 11629
+    },
+    "distros": [
+      "almalinux",
+      "debian",
+      "fedora",
+      "ubuntu"
+    ],
+    "arches": [
+      "linux/amd64",
+      "linux/arm64"
+    ],
+    "scannerTitle": "grype (raw)",
+    "banner": null
+  },
+  "selects": {
+    "f-run": {
+      "20261202T003803Z": {
+        "distros": [
+          "almalinux",
+          "debian",
+          "fedora",
+          "ubuntu"
+        ],
+        "arches": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "scannerTitle": "grype (raw)",
+        "vuln_svgs": 4
+      }
+    },
+    "f-distro": {
+      "*": {
+        "distros": [
+          "almalinux",
+          "debian",
+          "fedora",
+          "ubuntu"
+        ],
+        "arches": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "scannerTitle": "grype (raw)",
+        "vuln_svgs": 4
+      },
+      "almalinux": {
+        "distros": [
+          "almalinux"
+        ],
+        "arches": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "scannerTitle": "grype (raw)",
+        "vuln_svgs": 4
+      },
+      "debian": {
+        "distros": [
+          "debian"
+        ],
+        "arches": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "scannerTitle": "grype (raw)",
+        "vuln_svgs": 4
+      },
+      "fedora": {
+        "distros": [
+          "fedora"
+        ],
+        "arches": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "scannerTitle": "grype (raw)",
+        "vuln_svgs": 4
+      },
+      "ubuntu": {
+        "distros": [
+          "ubuntu"
+        ],
+        "arches": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "scannerTitle": "grype (raw)",
+        "vuln_svgs": 4
+      }
+    },
+    "f-version": {
+      "9": {
+        "distros": [
+          "almalinux",
+          "debian",
+          "fedora",
+          "ubuntu"
+        ],
+        "arches": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "scannerTitle": "grype (raw)",
+        "vuln_svgs": 4
+      },
+      "12": {
+        "distros": [
+          "almalinux",
+          "debian",
+          "fedora",
+          "ubuntu"
+        ],
+        "arches": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "scannerTitle": "grype (raw)",
+        "vuln_svgs": 4
+      },
+      "44": {
+        "distros": [
+          "almalinux",
+          "debian",
+          "fedora",
+          "ubuntu"
+        ],
+        "arches": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "scannerTitle": "grype (raw)",
+        "vuln_svgs": 4
+      },
+      "*": {
+        "distros": [
+          "almalinux",
+          "debian",
+          "fedora",
+          "ubuntu"
+        ],
+        "arches": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "scannerTitle": "grype (raw)",
+        "vuln_svgs": 4
+      },
+      "24.04": {
+        "distros": [
+          "almalinux",
+          "debian",
+          "fedora",
+          "ubuntu"
+        ],
+        "arches": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "scannerTitle": "grype (raw)",
+        "vuln_svgs": 4
+      }
+    },
+    "f-arch": {
+      "*": {
+        "distros": [
+          "almalinux",
+          "debian",
+          "fedora",
+          "ubuntu"
+        ],
+        "arches": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "scannerTitle": "grype (raw)",
+        "vuln_svgs": 4
+      },
+      "amd64": {
+        "distros": [
+          "almalinux",
+          "debian",
+          "fedora",
+          "ubuntu"
+        ],
+        "arches": [
+          "linux/amd64"
+        ],
+        "scannerTitle": "grype (raw)",
+        "vuln_svgs": 2
+      },
+      "arm64": {
+        "distros": [
+          "almalinux",
+          "debian",
+          "fedora",
+          "ubuntu"
+        ],
+        "arches": [
+          "linux/arm64"
+        ],
+        "scannerTitle": "grype (raw)",
+        "vuln_svgs": 2
+      }
+    },
+    "f-scanner": {
+      "grype": {
+        "distros": [
+          "almalinux",
+          "debian",
+          "fedora",
+          "ubuntu"
+        ],
+        "arches": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "scannerTitle": "grype (raw)",
+        "vuln_svgs": 4
+      },
+      "grype_policy": {
+        "distros": [
+          "almalinux",
+          "debian",
+          "fedora",
+          "ubuntu"
+        ],
+        "arches": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "scannerTitle": "grype (release-policy view)",
+        "vuln_svgs": 4
+      },
+      "trivy": {
+        "distros": [
+          "almalinux",
+          "debian",
+          "fedora",
+          "ubuntu"
+        ],
+        "arches": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "scannerTitle": "trivy",
+        "vuln_svgs": 4
+      }
+    }
+  },
+  "version_flow": {
+    "disabled_under_all": true,
+    "almalinux": {
+      "enabled": true,
+      "versions": [
+        "9"
+      ],
+      "shows": {
+        "9": [
+          "almalinux"
+        ]
+      }
+    },
+    "debian": {
+      "enabled": true,
+      "versions": [
+        "12"
+      ],
+      "shows": {
+        "12": [
+          "debian"
+        ]
+      }
+    },
+    "fedora": {
+      "enabled": true,
+      "versions": [
+        "44"
+      ],
+      "shows": {
+        "44": [
+          "fedora"
+        ]
+      }
+    },
+    "ubuntu": {
+      "enabled": true,
+      "versions": [
+        "24.04"
+      ],
+      "shows": {
+        "24.04": [
+          "ubuntu"
+        ]
+      }
+    }
+  },
+  "checks": {
+    "upstream-standard": {
+      "changed": true,
+      "restored": true
+    },
+    "upstream-minimal": {
+      "changed": true,
+      "restored": true
+    },
+    "hardened-full": {
+      "changed": true,
+      "restored": true
+    },
+    "hardened-micro": {
+      "changed": true,
+      "restored": true
+    },
+    "critical": {
+      "changed": true,
+      "restored": true
+    },
+    "high": {
+      "changed": true,
+      "restored": true
+    },
+    "medium": {
+      "changed": true,
+      "restored": true
+    },
+    "low": {
+      "changed": true,
+      "restored": true
+    },
+    "negligible": {
+      "changed": true,
+      "restored": true
+    },
+    "unknown": {
+      "changed": true,
+      "restored": true
+    }
+  },
+  "links": [
+    "https://iamenr0s.github.io/docker-hardened-images/#main",
+    "https://github.com/iamenr0s/docker-hardened-images/blob/main/docs/METHODOLOGY.md",
+    "https://github.com/iamenr0s/docker-hardened-images/blob/main/docs/BENCHMARKS.md",
+    "https://github.com/iamenr0s/docker-hardened-images/actions/runs/46780491664",
+    "https://github.com/iamenr0s/docker-hardened-images/actions/workflows/benchmark.yml",
+    "https://iamenr0s.github.io/docker-hardened-images/data/latest.json",
+    "https://iamenr0s.github.io/docker-hardened-images/data/latest.csv",
+    "https://iamenr0s.github.io/docker-hardened-images/data/summary.md",
+    "https://iamenr0s.github.io/docker-hardened-images/data/history.jsonl",
+    "https://iamenr0s.github.io/docker-hardened-images/charts/report.md",
+    "https://github.com/iamenr0s/docker-hardened-images"
+  ],
+  "problems": []
+}

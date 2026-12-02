@@ -1,0 +1,38 @@
+# Post-deployment checks of https://iamenr0s.github.io/docker-hardened-images/ (2026-12-02T01:41Z)
+## links on the live page (curl -L status)
+200 https://iamenr0s.github.io/docker-hardened-images/#main
+503 https://github.com/iamenr0s/docker-hardened-images/blob/main/docs/METHODOLOGY.md
+503 https://github.com/iamenr0s/docker-hardened-images/blob/main/docs/BENCHMARKS.md
+200 https://github.com/iamenr0s/docker-hardened-images/actions/runs/46780491664
+200 https://github.com/iamenr0s/docker-hardened-images/actions/workflows/benchmark.yml
+200 https://iamenr0s.github.io/docker-hardened-images/data/latest.json
+200 https://iamenr0s.github.io/docker-hardened-images/data/latest.csv
+200 https://iamenr0s.github.io/docker-hardened-images/data/summary.md
+200 https://iamenr0s.github.io/docker-hardened-images/data/history.jsonl
+200 https://iamenr0s.github.io/docker-hardened-images/charts/report.md
+200 https://github.com/iamenr0s/docker-hardened-images
+retry of the two 503s (github.com file views), 3 attempts 20 s apart: 200/200/200 for both;
+both files exist on main (contents API: docs/METHODOLOGY.md 12847 bytes, docs/BENCHMARKS.md 15258 bytes).
+The 503s were transient github.com errors; an earlier pass the same hour returned 200 for all 11 links.
+## README dashboard link
+200 https://iamenr0s.github.io/docker-hardened-images/
+## site assets and data
+200 /
+200 /app.js
+200 /style.css
+200 /favicon.svg
+200 /data/index.json
+200 /data/latest.json
+200 /data/latest.csv
+200 /data/metadata.json
+200 /data/summary.md
+200 /data/history.jsonl
+200 /charts/report.md
+## live data vs benchmark-data
+live data/latest.json sha256 8cf9be6fa3c1d367584322d0b072813e94d973ff1de6e31a7585b7678478270a
+benchmark-data latest/latest.json sha256 8cf9be6fa3c1d367584322d0b072813e94d973ff1de6e31a7585b7678478270a
+## Lighthouse 12.8.2 on the live URL (Chrome for Testing 159)
+desktop: accessibility=100 best-practices=100 console-errors=0
+mobile: accessibility=100 best-practices=100 console-errors=0
+## filters (live_check.mjs -> live-dashboard-check.json)
+console errors/exceptions: 0; checkboxes changed+restored: 10/10; version select disabled under All: true
