@@ -69,6 +69,20 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -y shellcheck
           shellcheck scripts/*.sh images/common/*.sh benchmarks/*.sh examples/*/*.sh docs/architecture/*.sh
+      - name: ruff (pinned, checksum-verified)
+        env:
+          RUFF_VERSION: 0.14.0
+          # from the release's ruff-x86_64-unknown-linux-gnu.tar.gz.sha256
+          RUFF_SHA256: 28fe06f700caf99eee235f90e6e349f48b7f9a4b0d42e3ee5b3686f9259649a3
+        run: |
+          tgz="${RUNNER_TEMP}/ruff.tar.gz"
+          curl -sSfL --retry 4 --retry-all-errors -o "${tgz}" \
+            "https://github.com/astral-sh/ruff/releases/download/${RUFF_VERSION}/ruff-x86_64-unknown-linux-gnu.tar.gz"
+          echo "${RUFF_SHA256}  ${tgz}" | sha256sum -c -
+          tar -xzf "${tgz}" -C "${RUNNER_TEMP}" --strip-components=1 ruff-x86_64-unknown-linux-gnu/ruff
+          # Python under benchmarks/, site/ and docs/architecture/ (benchmarks/ruff.toml applies to benchmarks/)
+          "${RUNNER_TEMP}/ruff" check --output-format=github benchmarks site docs/architecture
+          "${RUNNER_TEMP}/ruff" format --check benchmarks site docs/architecture
 
   # Benchmark framework: matrix validation, unit + offline integration tests (fake scanners,
   # no network) and a workflow lint. Independent of the image build; not a release gate.
