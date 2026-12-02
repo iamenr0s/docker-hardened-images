@@ -21,8 +21,10 @@ deterministic. No critical or high findings. One medium finding (a README securi
 the project's own benchmark contradicts) and five low findings were fixed. None of the fixes
 touches the image build, signing, release gate or CVE-exception paths.
 
-**Verdict: CONDITIONAL GO.** The remaining condition is the first GitHub-hosted run of
-`benchmark.yml` and of the Pages deployment, which this environment cannot perform (section 17).
+**Verdict: GO** (updated 2026-12-02). The audit's CONDITIONAL GO depended on the first
+GitHub-hosted runs. The first one exposed two CI bugs (M2, M3, fixed in #310); afterwards the full
+benchmark ran green from `main`, published the first run to `benchmark-data`, and the dashboard was
+reviewed and deployed (section 17).
 
 ## 2. Final architecture
 
@@ -66,7 +68,7 @@ static dashboard with freshness badge; verification and runtime examples; reprod
 | Failed/partial/missing results explicit | status model, `merge` | verified: unit + integration tests (88) |
 | Unsupported scanner coverage explicit | `trivy_os_coverage` | verified: Fedora trivy `unsupported`, comparisons `incomplete` |
 | Signature/attestation policy | exact identity for hardened, `any` for upstream | verified: real run + `verify-image.sh` 13/13 ×2 |
-| Historical data, stale data | `publish` (complete, newer, broad, bounded 52); freshness badge | verified: unit tests; not tested on GitHub |
+| Historical data, stale data | `publish` (complete, newer, broad, bounded 52); freshness badge | verified: unit tests; first publish on GitHub (run 46780491664); multi-run history by tests only |
 | Dashboard safety + accessibility | CSP, textContent, link allow-list, a11y | verified: 37/37 ×3; Lighthouse a11y 100 / best practices 100, 3 states × desktop/mobile |
 | No regressions in build/release | `paths-ignore` only; Makefile recipes unchanged | verified: diff review; pre-existing recipes identical; `make -n` of every existing target |
 | No release gating by benchmarks | separate workflow | verified: workflow review |
@@ -192,7 +194,10 @@ not mean an image has no vulnerabilities.
 | existing Makefile targets | pre-existing recipes identical; `make -n` lint/build/test/sbom/scan/push as before |
 | GitHub-hosted `pr.yml` `benchmark` job | green on PR runs 46757282500, 46757258920, 46704948309 |
 | GitHub-hosted `benchmark.yml` debian 12 amd64 (run 46773583732) | prepare and scan green; report **failed** → M2, M3 fixed |
-| GitHub-hosted `publish`, Pages deployment | **not tested** |
+| GitHub-hosted `benchmark.yml` debian 12 amd64 on the #310 branch (run 46776434985) | green; report `complete`, counts equal the local run |
+| GitHub-hosted full enabled matrix on the #310 branch (run 46778627415) | green in 9 min 15 s; `complete`, 32 images; counts equal the local run for all 32 |
+| GitHub-hosted full enabled matrix from `main` with `publish` (run 46780491664) | green; first commit on `benchmark-data` (section 17) |
+| GitHub-hosted Pages build + deploy (run 46782101949) | green; live site verified (section 17) |
 
 ## 9. Operational cost assessment
 
@@ -214,8 +219,11 @@ image changes. Raw evidence for local runs is not committed (sha256 manifests ar
 
 ## 11. Outstanding risks
 
-- `benchmark.yml` (including the L1/L2 changes), `publish` and the Pages deployment have never run
-  on GitHub.
+- The scheduled path (weekly cron, then the Pages cron 2 h later) has not fired yet; only
+  dispatched runs have been observed. The first scheduled run is 2026-12-06.
+- Trend charts and history handling with more than one published run are verified by tests only.
+- `BENCHMARK_PAGES` was enabled before the first published run existed; it was reviewed before the
+  first deployment (section 17), but future data has no human review gate beyond the validation.
 - `benchmark-data` is protected only by repository write access (I4).
 - ruff is not enforced in CI (L5); style drift can recur.
 - Pre-existing `pr.yml` credential persistence (I5) remains, by scope decision.
@@ -267,13 +275,26 @@ This audit's changes reviewed and merged to `main` via a PR with green `lint`, `
 | Phases 1-4 | [ENGINEERING-EVIDENCE.md](ENGINEERING-EVIDENCE.md), `docs/evidence/phase4/` |
 | Regression test added | `test_grype_cve_id_counts_even_when_related_lists_another_cve` |
 
-## 17. Verdict: CONDITIONAL GO
+## 17. Verdict: GO
 
-No critical or high findings are open; M1-M3 and L1-L5 are fixed and re-tested. M2 and M3 were found
-by the first hosted run, which is what condition 1 is for. Validated here:
-everything in section 8 except the last row. **Not tested:** `benchmark.yml` on GitHub-hosted
-runners, publishing to `benchmark-data`, and the Pages deployment. Conditions:
+No critical or high findings are open; M1-M3 and L1-L5 are fixed and re-tested. The audit was first
+issued as CONDITIONAL GO with two conditions; both are now met:
 
-1. A dispatched `benchmark.yml` run (procedure steps 2-3) is green on GitHub before
-   `BENCHMARK_PUBLISH` is enabled.
-2. The first published run and Pages build are reviewed before `BENCHMARK_PAGES` stays on.
+1. **A dispatched `benchmark.yml` run is green on GitHub.** The first hosted run (46773583732)
+   failed in `report` and exposed M2 and M3, which is what this condition was for. With the fix
+   (#310): debian 12 amd64 (46776434985) and the full enabled matrix (46778627415) were green and
+   `complete`, with counts equal to the local pinned-tool run for every image.
+2. **The first published run and Pages build are reviewed.** Run 46780491664 from `main`
+   (`05a2517`) published commit `0041ce6` on `benchmark-data` (author `github-actions[bot]`;
+   `history/runs.jsonl`, `latest/{latest.json,latest.csv,metadata.json,summary.md}`): run
+   `20261202T003803Z`, `complete`, 32 images (30 ok, 2 unavailable by declaration),
+   `databases_consistent: true`, selection enabled/all. Reviewed before deployment: schema-valid,
+   a local `bench.py site` build is `ok` (1 run, 43 charts, no errors), no CSV cell starts with a
+   formula character, 0 fixable High/Critical in the hardened images. Pages run 46782101949 built
+   (`state=ok runs=1 latest=20261202T003803Z`) and deployed
+   <https://iamenr0s.github.io/docker-hardened-images/>. Live checks: every page asset and data file
+   returns 200; the CSP is served; the live `latest.json` is byte-identical to the published one;
+   Lighthouse 12.8.2 accessibility 100 and best practices 100 on desktop and mobile with 0 console
+   errors; the rendered page shows run `20261202T003803Z`.
+
+Remaining risks are in section 11; none is release-blocking.
