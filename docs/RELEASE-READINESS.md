@@ -84,7 +84,7 @@ No critical or high findings. All fixed items were re-tested.
 | L2 | Low | With `BENCHMARK_PUBLISH=true`, a narrow manual dispatch reaches `publish`, where `bench.py` refuses it with exit 2: a deliberate debug run turns red | `.github/workflows/benchmark.yml` | code review (`cmd_publish`) | false alarms; trains operators to ignore red runs | **fixed**: job-level condition skips narrow selections; `bench.py` refusal kept as backstop | actionlint, zizmor; not tested on GitHub |
 | L3 | Low | README and dashboard said each hardened image is compared with "the official image it is built from"; hardened images are `FROM scratch` and Debian bootstraps from `-slim` | `README.md`, `site/index.html` | README's own "Built `FROM scratch`"; METHODOLOGY (L7 of the first audit) | inaccurate fairness description | **fixed**: "official standard and minimal images of the same distribution release" | browser tests 37/37 |
 | L4 | Low | The four scripts added in #292 are committed `100644`; the docs tell users to run them directly, which fails with "Permission denied" (unnoticed because `core.fileMode=false` locally) | `examples/verify/verify-image.sh`, `examples/hardened-runtime/test.sh`, `benchmarks/repro.sh`, `docs/architecture/render.sh` | `git ls-files -s`; exit 126 reproduced | documented commands fail on a fresh clone | **fixed**: mode `100755` staged in the index | scripts executed as documented |
-| L5 | Low | ruff is not run in CI; 2 files from #292 failed `ruff format`, and the first audit reported "ruff check + format: clean" | `site/tests/make_fixture_sites.py`, `docs/architecture/extract.py`, `pr.yml` | `ruff format --check` | style drift, inaccurate evidence | **fixed** formatting (fixture output proven identical); CI enforcement **recommended**, not done (adds a tool install to `pr.yml`) | ruff 0.14.0 clean |
+| L5 | Low | ruff is not run in CI; 2 files from #292 failed `ruff format`, and the first audit reported "ruff check + format: clean" | `site/tests/make_fixture_sites.py`, `docs/architecture/extract.py`, `pr.yml` | `ruff format --check` | style drift, inaccurate evidence | **fixed** formatting (fixture output proven identical); CI enforcement added later: `pr.yml` `lint` runs pinned, checksum-verified ruff 0.14.0 `check` + `format --check` | ruff 0.14.0 clean |
 | M2 | Medium | Found by the first hosted run (46773583732, after this report was written): `download-artifact` extracts a lone matching `bench-shard-*` artifact straight into `shards/`, but `merge` looked only two levels deep, so every one-shard run merged to `failed` ("no image produced usable measurements") | `benchmarks/bench.py` (`cmd_merge`) | run 46773583732; reproduced locally from its artifacts | every narrow manual run fails; the 8-shard weekly run was unaffected | **fixed**: shard run dirs found at depth 1 or 2, shard id taken from the run-dir name + regression test | real CI artifacts merge `complete` in both layouts; re-dispatched run |
 | M3 | Medium | Same run: GitHub runs `run:` steps with `bash -e`, so `set -uo pipefail` did not disable exit-on-error. A non-zero `merge` (any `partial`/`failed` run) aborted the report step before its status output, schema check, summary and `benchmark-report` upload; a `partial` shard (exit 3) failed its job instead of warning | `.github/workflows/benchmark.yml` | report step log (`shell: /usr/bin/bash -e {0}`), no `benchmark-report` artifact | incomplete runs were not reported as designed | **fixed**: `set +e` in both steps | `bash -e -c 'set +e …'`; actionlint, zizmor; re-dispatched run |
 | I1 | Info | `grype_findings` built CVE aliases only from related vulnerabilities, so a CVE-id match whose related list names another CVE dropped its own id from `unique_ids` | `benchmarks/metrics.py` | 0 affected matches in all 32 real images | none observed; theoretical undercount | **fixed** (CVE id is its own alias, as for trivy) + regression test | 88 tests |
@@ -225,7 +225,6 @@ image changes. Raw evidence for local runs is not committed (sha256 manifests ar
 - `BENCHMARK_PAGES` was enabled before the first published run existed; it was reviewed before the
   first deployment (section 17), but future data has no human review gate beyond the validation.
 - `benchmark-data` is protected only by repository write access (I4).
-- ruff is not enforced in CI (L5); style drift can recur.
 - Pre-existing `pr.yml` credential persistence (I5) remains, by scope decision.
 
 ## 12. Deployment prerequisites
@@ -260,7 +259,8 @@ This audit's changes reviewed and merged to `main` via a PR with green `lint`, `
 - Every new `images/<distro>/<version>/env` needs a matrix target (`validate-matrix` enforces it).
 - Run `make benchmark-check-refs ARCH=all` when upstream tags change; regenerate
   `requirements.txt` with the command in `requirements.in`; run
-  `uvx ruff@0.14.0 format benchmarks site docs/architecture` before committing.
+  `uvx ruff@0.14.0 format benchmarks site docs/architecture` before committing (`pr.yml` `lint`
+  enforces it). Bump `RUFF_VERSION` and `RUFF_SHA256` in `pr.yml` together.
 - A red weekly run is a data-quality signal and never gates releases.
 
 ## 16. Engineering evidence index
