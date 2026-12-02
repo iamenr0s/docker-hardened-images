@@ -122,7 +122,7 @@ workflows. The `pr.yml` drift guard was observed blocking a cosign-only Renovate
   every hardened image was rebuilt (new digests). History therefore mixes DB drift and image
   changes; the dashboard marks DB changes and digest changes on trend charts.
 - **Fairness.** Same distro release, same `linux/<arch>`, same scanner versions and DB snapshot for
-  every image of a run. Upstream images are 8-29 days old, hardened ones under 2 days, so CVE gaps
+  every image of a run. Upstream images are 0.7-29 days old (only Fedora minimal under 8 days), hardened ones under 2 days, so CVE gaps
   are largely freshness (shown beside the counts). Micro counts equal full because package metadata
   is kept (conservative for the hardened side).
 - **Coverage.** trivy does not scan Fedora: recorded as `unsupported`, comparisons `incomplete`.
@@ -219,7 +219,7 @@ image changes. Raw evidence for local runs is not committed (sha256 manifests ar
 
 ## 11. Outstanding risks
 
-- The scheduled path (weekly cron, then the Pages cron 2 h later) has not fired yet; only
+- The scheduled path (weekly cron, then the Pages cron 24 h later, #314) has not fired yet; only
   dispatched runs have been observed. The first scheduled run is 2026-12-06.
 - Trend charts and history handling with more than one published run are verified by tests only.
 - `BENCHMARK_PAGES` was enabled before the first published run existed; it was reviewed before the

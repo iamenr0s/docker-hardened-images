@@ -1,0 +1,75 @@
+# 2026-12-02T09:18:53Z examples/verify/verify-image.sh quay.io/iamenr0s/almalinux-hardened:9-full amd64
+# tools: syft 1.57.2, grype 0.122.1, trivy 0.76.2, cosign v3.1.6, crane 0.22.1 (local, newer than benchmark pins)
+
+== 1. Resolve the tag to immutable digests
+index (multi-arch) : quay.io/iamenr0s/almalinux-hardened@sha256:43691a0659590e636ac824bae7185309aad2050e69d608eb3dee6ca543c45933
+linux/amd64      : quay.io/iamenr0s/almalinux-hardened@sha256:1f28166df60f5d300944cdcd0095f7ea520c29397dddbf3caa1e1c9354722830
+Use these digests from now on; the tag can move, the digest cannot.
+PASS  pulled quay.io/iamenr0s/almalinux-hardened@sha256:43691a0659590e636ac824bae7185309aad2050e69d608eb3dee6ca543c45933 with podman
+
+== 2. Image configuration
+{
+  "architecture": "amd64",
+  "os": "linux",
+  "created": "2026-12-01T23:49:12.108471941Z",
+  "user": null,
+  "entrypoint": null,
+  "cmd": [
+    "/bin/bash"
+  ],
+  "workdir": "/",
+  "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "LANG=C.UTF-8"
+  ]
+}
+note: full images run as root by design (they are build stages)
+
+== 3. Filesystem listing (streamed from the registry, not extracted)
+entries: 7602
+PASS  no setuid/setgid files
+tools present in this full image (expected): usr/bin/sh usr/bin/bash usr/bin/dnf usr/bin/rpm
+PASS  package database kept for scanners
+
+== 4. Package inventory (syft)
+distro: AlmaLinux 9.9 (Chartreuse Bobcat)
+packages: 127
+by type: python=3, rpm=124
+
+== 5. Vulnerability scans (grype, trivy) - counts only, see docs/METHODOLOGY.md
+grype: 298 findings, 3 fixable; by severity: High=5 Low=129 Medium=164
+PASS  release gate (policies/grype.yaml, fixable High/Critical) passes today
+trivy: 0 findings, 0 fixable
+Zero findings would not mean no vulnerabilities: scanners only know published advisories.
+
+== 6. Cosign signature with the exact publisher identity
+PASS  verified for https://github.com/iamenr0s/docker-hardened-images/.github/workflows/release.yml@refs/heads/main
+  enforced: issuer https://token.actions.githubusercontent.com, workflow repository iamenr0s/docker-hardened-images, ref refs/heads/main
+  verified bundles: https://sigstore.dev/cosign/sign/v1
+PASS  an image signature bundle (cosign/sign/v1) is among them
+PASS  a different publisher identity is rejected
+PASS  a different workflow ref is rejected
+
+== 7. SBOM attestation (SPDX) with the same identity
+PASS  SPDX attestation verified
+  predicateType: https://spdx.dev/Document
+  subject: quay.io/iamenr0s/almalinux-hardened@sha256:43691a0659590e636ac824bae7185309aad2050e69d608eb3dee6ca543c45933
+  SPDX packages: 128
+PASS  attestation subject is this image's index digest
+
+== 8. Build provenance (buildx, stored inside the image index)
+PASS  attestation manifest sha256:75e4b0544d1306eeed9b9882eae7ea84835883abf391629d2de28cd657215476 is listed in the signed index
+  predicateType: https://slsa.dev/provenance/v1
+  builder: https://github.com/iamenr0s/docker-hardened-images/actions/runs/46773192291/attempts/1
+  buildType: https://github.com/moby/buildkit/blob/master/docs/attestations/slsa-definitions.md
+  frontend: gateway.v0
+  started / finished: 2026-12-01T23:52:41.767194533Z / 2026-12-01T23:52:43.064924992Z
+  resolved dependencies (first 6):
+    pkg:docker/docker/dockerfile@1.29 572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+    pkg:docker/almalinux@9?platform=linux%2Famd64 02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047
+  Integrity: the provenance is content-addressed and its manifest is listed in the index that the
+  signature in step 6 covers, so it is the provenance published with the signed image. It is not
+  separately signed: it is not an independent statement about how the image was built.
+
+all checks passed
+# exit 0

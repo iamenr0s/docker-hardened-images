@@ -1,0 +1,73 @@
+# 2026-12-02T09:22:54Z examples/verify/verify-image.sh quay.io/iamenr0s/debian-hardened:12-micro amd64
+# tools: syft 1.57.2, grype 0.122.1, trivy 0.76.2, cosign v3.1.6, crane 0.22.1 (local, newer than benchmark pins)
+
+== 1. Resolve the tag to immutable digests
+index (multi-arch) : quay.io/iamenr0s/debian-hardened@sha256:a0436eefa5ef06ded437424cda9eeff91600feb360e5edcaafa63b030910ad08
+linux/amd64      : quay.io/iamenr0s/debian-hardened@sha256:379ab956702c501b562fba815466eacaca202a815b37eac6a682e872f577974f
+Use these digests from now on; the tag can move, the digest cannot.
+PASS  pulled quay.io/iamenr0s/debian-hardened@sha256:a0436eefa5ef06ded437424cda9eeff91600feb360e5edcaafa63b030910ad08 with podman
+
+== 2. Image configuration
+{
+  "architecture": "amd64",
+  "os": "linux",
+  "created": "2026-11-30T00:00:00Z",
+  "user": "65532:65532",
+  "entrypoint": null,
+  "cmd": null,
+  "workdir": "/home/nonroot",
+  "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "LANG=C.UTF-8"
+  ]
+}
+PASS  configured user is 65532:65532 (non-root)
+
+== 3. Filesystem listing (streamed from the registry, not extracted)
+entries: 3553
+PASS  no setuid/setgid files
+PASS  no shells, package managers, login or network tools
+PASS  package database kept for scanners
+
+== 4. Package inventory (syft)
+distro: Debian GNU/Linux 12 (bookworm)
+packages: 92
+by type: deb=92
+
+== 5. Vulnerability scans (grype, trivy) - counts only, see docs/METHODOLOGY.md
+grype: 244 findings, 0 fixable; by severity: Critical=2 High=53 Low=18 Medium=98 Negligible=70 Unknown=3
+PASS  release gate (policies/grype.yaml, fixable High/Critical) passes today
+trivy: 255 findings, 0 fixable
+Zero findings would not mean no vulnerabilities: scanners only know published advisories.
+
+== 6. Cosign signature with the exact publisher identity
+PASS  verified for https://github.com/iamenr0s/docker-hardened-images/.github/workflows/release.yml@refs/heads/main
+  enforced: issuer https://token.actions.githubusercontent.com, workflow repository iamenr0s/docker-hardened-images, ref refs/heads/main
+  verified bundles: https://sigstore.dev/cosign/sign/v1
+PASS  an image signature bundle (cosign/sign/v1) is among them
+PASS  a different publisher identity is rejected
+PASS  a different workflow ref is rejected
+
+== 7. SBOM attestation (SPDX) with the same identity
+PASS  SPDX attestation verified
+  predicateType: https://spdx.dev/Document
+  subject: quay.io/iamenr0s/debian-hardened@sha256:a0436eefa5ef06ded437424cda9eeff91600feb360e5edcaafa63b030910ad08
+  SPDX packages: 93
+PASS  attestation subject is this image's index digest
+
+== 8. Build provenance (buildx, stored inside the image index)
+PASS  attestation manifest sha256:908cc1535a720700d79a864da3a9530d4b498172c144c498681b39a14cc1fb32 is listed in the signed index
+  predicateType: https://slsa.dev/provenance/v1
+  builder: https://github.com/iamenr0s/docker-hardened-images/actions/runs/46773192291/attempts/1
+  buildType: https://github.com/moby/buildkit/blob/master/docs/attestations/slsa-definitions.md
+  frontend: gateway.v0
+  started / finished: 2026-12-01T23:58:12.192191515Z / 2026-12-01T23:58:13.039596215Z
+  resolved dependencies (first 6):
+    pkg:docker/docker/dockerfile@1.29 572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+    pkg:docker/debian@bookworm-slim?platform=linux%2Famd64 e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+  Integrity: the provenance is content-addressed and its manifest is listed in the index that the
+  signature in step 6 covers, so it is the provenance published with the signed image. It is not
+  separately signed: it is not an independent statement about how the image was built.
+
+all checks passed
+# exit 0

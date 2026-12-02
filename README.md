@@ -136,11 +136,12 @@ findings do not mean an image has no vulnerabilities.
 
 ## Reproducible builds
 
-Debian and Ubuntu (the deb-family distros) pin a `SNAPSHOT` timestamp in
-`images/<distro>/<version>/env`. debootstrap and all apt sources resolve
-through the distro's snapshot service (`snapshot.debian.org` /
-`snapshot.ubuntu.com`), and file mtimes plus `SOURCE_DATE_EPOCH` are
-normalised to it. The same commit therefore rebuilds to the same package
+Debian pins a `SNAPSHOT` timestamp in `images/debian/<version>/env`.
+debootstrap and all apt sources resolve through `snapshot.debian.org`, and
+file mtimes plus `SOURCE_DATE_EPOCH` are normalised to it. Ubuntu supports
+the same mechanism but ships `SNAPSHOT=` empty (live mirrors), because
+`snapshot.ubuntu.com` has no `ubuntu-ports` tree and a pin breaks the arm64
+build (#13). The same commit therefore rebuilds to the same package
 set, and package changes only ever enter through an auditable snapshot-bump
 commit — never silently. Measured on Debian 12 micro: identical packages and
 file contents except four build-time files, but not bit-for-bit identical
@@ -187,11 +188,11 @@ Architecture diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 |---|---|---|
 | `pr.yml` | pull requests | hadolint + shellcheck, amd64 build, structure tests, SBOM, grype+trivy gate, dockle |
 | `release.yml` | push to `main` / manual | pre-push CVE gate, multi-arch build & push to Docker Hub + Quay, SBOM, cosign sign + attest + verify |
-| `update-snapshot.yml` | daily 01:00 UTC | bumps the pinned deb-family (Debian, Ubuntu) snapshot, opens the patch PR |
+| `update-snapshot.yml` | daily 01:00 UTC | bumps every non-empty deb-family snapshot pin (Debian today; Ubuntu ships empty), opens the patch PR |
 | `nightly.yml` | daily 02:17 UTC | rebuilds and re-signs the pinned images (does not compare builds) |
 | `rescan.yml` | every 6h | grype-scans published tags, opens security issues on findings |
 | `benchmark.yml` | weekly (Sun 05:23 UTC) / manual | read-only benchmark of hardened vs official images; never gates a release |
-| `pages.yml` | weekly / manual (off until enabled) | builds and deploys the benchmark dashboard from the `benchmark-data` branch |
+| `pages.yml` | weekly (Mon 05:47 UTC) / manual, gated by `BENCHMARK_PAGES` | builds and deploys the benchmark dashboard from the `benchmark-data` branch |
 | `dependabot.yml` | weekly | pins/updates GitHub Actions and bootstrap image |
 
 **Patch lifecycle:** upstream fix → snapshot bump PR (01:00) → CI gate →
@@ -294,7 +295,7 @@ time-boxed, and visible in git history.
 ## Adding a distro
 
 See [`docs/ADDING_A_DISTRO.md`](docs/ADDING_A_DISTRO.md) for the full
-contract. Debian and Ubuntu are deb-family (`debootstrap`, snapshot-pinned);
+contract. Debian and Ubuntu are deb-family (`debootstrap`; Debian snapshot-pinned, Ubuntu on live mirrors);
 Fedora, AlmaLinux and RockyLinux are RPM-family (`dnf --installroot`, no
 weak deps, `/var/lib/rpm` kept in micro — the RPM equivalent of the dpkg
 status file). Every distro must satisfy the same invariants: no

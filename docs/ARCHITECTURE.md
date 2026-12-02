@@ -4,8 +4,8 @@ How the hardened images are built, gated, published, signed, monitored and bench
 from the code in this repository (the source of each diagram is listed below). Diagrams are
 Mermaid (GitHub renders them in place); the editable sources are also kept as `.mmd` files in
 [`docs/architecture/`](architecture/), and `render.sh` there exports them to SVG and PNG
-([regenerating](#regenerating-the-diagrams)). The exports are not committed yet: rendering needs a
-mermaid-cli download and a Chromium, which were not run in the environment these docs were written in.
+([regenerating](#regenerating-the-diagrams)). The exports are not committed, by choice: all 17
+diagrams render with mermaid-cli 12.2.0 (verified in the Phase 5 re-audit, RELEASE-READINESS.md).
 
 Conventions:
 

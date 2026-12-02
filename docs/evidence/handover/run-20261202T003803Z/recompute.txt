@@ -1,0 +1,2 @@
+# 2026-12-02T09:20:16Z python3 -I recompute.py <8 downloaded bench-shard-* artifacts of run 46780491664> latest.csv
+424 checks, 0 mismatches over 30 images with raw evidence

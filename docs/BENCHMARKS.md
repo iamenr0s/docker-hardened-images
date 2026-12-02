@@ -159,7 +159,8 @@ arches, 8 images; ENGINEERING-EVIDENCE.md): DB download + packing 3 min 47 s, bu
 each 4-image shard 2 min 41 s including DB restore (about 35 s per image); raw evidence about 7.8 MB
 per image; `latest.json` about 7.5 KB and one history row about 2 KB per image. Runner figures
 below add an estimated 2 min per job for tool installation and the 1.6 GB artifact download
-(not yet measured on GitHub).
+(measured later on GitHub: the weekly-scope run 46780491664 took 23.1 runner-minutes of job time
+and 10.1 min wall clock; [ENGINEERING-EVIDENCE.md](ENGINEERING-EVIDENCE.md#operational-cost-considerations)).
 
 | | Weekly (`enabled`, both arches) | Full matrix (`all`, both arches) |
 |---|---|---|
