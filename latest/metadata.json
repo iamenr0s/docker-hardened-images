@@ -1,10 +1,10 @@
 {
   "ci": {
-    "event": "workflow_dispatch",
+    "event": "schedule",
     "ref": "refs/heads/main",
     "run_attempt": "1",
-    "run_url": "https://github.com/iamenr0s/docker-hardened-images/actions/runs/46780491664",
-    "sha": "05a2517afd7176accee69f416097b79d491a386c",
+    "run_url": "https://github.com/iamenr0s/docker-hardened-images/actions/runs/47661252689",
+    "sha": "fbb6fc45192f9729079b00613d68fa47faf41858",
     "workflow": "benchmark"
   },
   "config": {
@@ -31,33 +31,33 @@
   },
   "databases": {
     "grype": {
-      "archive_checksum": "sha256:5d7de3a261b5fe0c6d777dcdc669e72911b6fa37873d04aacdd3350d6f3abe7e",
-      "built": "2026-12-01T06:28:10Z",
-      "db_sha256": "sha256:f8eda80a3626770d3919dd8a67c1db2fbca32f78457ed794e417fb031ee16b9f",
+      "archive_checksum": "sha256:0a1374c49ff7d19ba620501b73b6316fcac293a89651ed2dd2bd01dcf15c7e3c",
+      "built": "2026-12-06T06:20:04Z",
+      "db_sha256": "sha256:e29bc757828ef6c86032869066acd94095a344d949f700433ab10b6af85d47e3",
       "schema_version": "v6.1.10",
-      "source": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-01T00:28:55Z_1796106490.tar.zst",
+      "source": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-06T00:22:39Z_1796538004.tar.zst",
       "valid": true
     },
     "trivy": {
-      "db_sha256": "sha256:88261e88fdd08666437c9359a69f9acd7d8e4483e8ae796037fc31de62541b7c",
-      "downloaded_at": "2026-12-02T00:40:00.78413041Z",
-      "updated_at": "2026-12-01T19:01:25.410722442Z",
+      "db_sha256": "sha256:076099e670fcb6de933b338693f1aab2d2ea650044e17ebb32b669a899a8acdf",
+      "downloaded_at": "2026-12-06T14:32:34.060104519Z",
+      "updated_at": "2026-12-06T13:05:18.395091984Z",
       "version": 2
     },
     "trivy_java": {
-      "updated_at": "2026-12-01T01:00:47.870391684Z",
+      "updated_at": "2026-12-06T00:58:10.027673639Z",
       "version": 1
     }
   },
   "databases_consistent": true,
-  "finished_at": "2026-12-02T00:47:38Z",
+  "finished_at": "2026-12-06T14:39:28Z",
   "git": {
     "branch": "main",
-    "commit": "05a2517afd7176accee69f416097b79d491a386c",
+    "commit": "fbb6fc45192f9729079b00613d68fa47faf41858",
     "dirty": false
   },
   "merge_notes": [],
-  "run_id": "20261202T003803Z",
+  "run_id": "20261206T143047Z",
   "schema_version": "1.0.0",
   "shards": [
     {
@@ -93,7 +93,7 @@
       "status": "reported"
     }
   ],
-  "started_at": "2026-12-02T00:42:03Z",
+  "started_at": "2026-12-06T14:34:10Z",
   "status": "complete",
   "status_reasons": [],
   "tool_version_mismatch": false,

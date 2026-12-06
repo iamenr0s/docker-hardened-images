@@ -9,7 +9,7 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": 71694146,
-          "candidate": 52637632,
+          "candidate": 52634727,
           "reduction_pct": 26.58
         },
         "grype_critical": {
@@ -18,29 +18,29 @@
           "reduction_pct": null
         },
         "grype_findings": {
-          "baseline": 597,
-          "candidate": 303,
-          "reduction_pct": 49.25
+          "baseline": 632,
+          "candidate": 319,
+          "reduction_pct": 49.53
         },
         "grype_fixable": {
-          "baseline": 43,
+          "baseline": 48,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_high": {
-          "baseline": 24,
-          "candidate": 5,
-          "reduction_pct": 79.17
+          "baseline": 32,
+          "candidate": 11,
+          "reduction_pct": 65.62
         },
         "grype_policy_findings": {
-          "baseline": 26,
+          "baseline": 31,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_unique_ids": {
-          "baseline": 394,
-          "candidate": 179,
-          "reduction_pct": 54.57
+          "baseline": 410,
+          "candidate": 188,
+          "reduction_pct": 54.15
         },
         "layer_count": {
           "baseline": 1,
@@ -68,29 +68,29 @@
           "reduction_pct": null
         },
         "trivy_findings": {
-          "baseline": 34,
+          "baseline": 48,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_fixable": {
-          "baseline": 34,
+          "baseline": 48,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_high": {
-          "baseline": 34,
+          "baseline": 43,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_unique_ids": {
-          "baseline": 29,
+          "baseline": 42,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "uncompressed_size_bytes": {
           "baseline": 193624296,
-          "candidate": 144886657,
-          "reduction_pct": 25.17
+          "candidate": 144872529,
+          "reduction_pct": 25.18
         }
       },
       "status": "ok",
@@ -106,7 +106,7 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": 36247391,
-          "candidate": 51304838,
+          "candidate": 51303150,
           "reduction_pct": -41.54
         },
         "grype_critical": {
@@ -115,29 +115,29 @@
           "reduction_pct": null
         },
         "grype_findings": {
-          "baseline": 215,
-          "candidate": 303,
-          "reduction_pct": -40.93
+          "baseline": 233,
+          "candidate": 319,
+          "reduction_pct": -36.91
         },
         "grype_fixable": {
-          "baseline": 38,
+          "baseline": 41,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_high": {
-          "baseline": 18,
-          "candidate": 5,
-          "reduction_pct": 72.22
+          "baseline": 22,
+          "candidate": 11,
+          "reduction_pct": 50.0
         },
         "grype_policy_findings": {
-          "baseline": 21,
+          "baseline": 24,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_unique_ids": {
-          "baseline": 148,
-          "candidate": 179,
-          "reduction_pct": -20.95
+          "baseline": 158,
+          "candidate": 188,
+          "reduction_pct": -18.99
         },
         "layer_count": {
           "baseline": 1,
@@ -165,29 +165,29 @@
           "reduction_pct": null
         },
         "trivy_findings": {
-          "baseline": 29,
+          "baseline": 41,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_fixable": {
-          "baseline": 29,
+          "baseline": 41,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_high": {
-          "baseline": 29,
+          "baseline": 38,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_unique_ids": {
-          "baseline": 24,
+          "baseline": 36,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "uncompressed_size_bytes": {
           "baseline": 94218214,
-          "candidate": 141167657,
-          "reduction_pct": -49.83
+          "candidate": 141153529,
+          "reduction_pct": -49.82
         }
       },
       "status": "ok",
@@ -203,7 +203,7 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": 71694146,
-          "candidate": 51304838,
+          "candidate": 51303150,
           "reduction_pct": 28.44
         },
         "grype_critical": {
@@ -212,29 +212,29 @@
           "reduction_pct": null
         },
         "grype_findings": {
-          "baseline": 597,
-          "candidate": 303,
-          "reduction_pct": 49.25
+          "baseline": 632,
+          "candidate": 319,
+          "reduction_pct": 49.53
         },
         "grype_fixable": {
-          "baseline": 43,
+          "baseline": 48,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_high": {
-          "baseline": 24,
-          "candidate": 5,
-          "reduction_pct": 79.17
+          "baseline": 32,
+          "candidate": 11,
+          "reduction_pct": 65.62
         },
         "grype_policy_findings": {
-          "baseline": 26,
+          "baseline": 31,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_unique_ids": {
-          "baseline": 394,
-          "candidate": 179,
-          "reduction_pct": 54.57
+          "baseline": 410,
+          "candidate": 188,
+          "reduction_pct": 54.15
         },
         "layer_count": {
           "baseline": 1,
@@ -262,29 +262,29 @@
           "reduction_pct": null
         },
         "trivy_findings": {
-          "baseline": 34,
+          "baseline": 48,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_fixable": {
-          "baseline": 34,
+          "baseline": 48,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_high": {
-          "baseline": 34,
+          "baseline": 43,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_unique_ids": {
-          "baseline": 29,
+          "baseline": 42,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "uncompressed_size_bytes": {
           "baseline": 193624296,
-          "candidate": 141167657,
-          "reduction_pct": 27.09
+          "candidate": 141153529,
+          "reduction_pct": 27.1
         }
       },
       "status": "ok",
@@ -299,7 +299,7 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": 70521475,
-          "candidate": 51062433,
+          "candidate": 51064147,
           "reduction_pct": 27.59
         },
         "grype_critical": {
@@ -308,29 +308,29 @@
           "reduction_pct": null
         },
         "grype_findings": {
-          "baseline": 597,
-          "candidate": 303,
-          "reduction_pct": 49.25
+          "baseline": 632,
+          "candidate": 319,
+          "reduction_pct": 49.53
         },
         "grype_fixable": {
-          "baseline": 43,
+          "baseline": 48,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_high": {
-          "baseline": 24,
-          "candidate": 5,
-          "reduction_pct": 79.17
+          "baseline": 32,
+          "candidate": 11,
+          "reduction_pct": 65.62
         },
         "grype_policy_findings": {
-          "baseline": 26,
+          "baseline": 31,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_unique_ids": {
-          "baseline": 394,
-          "candidate": 179,
-          "reduction_pct": 54.57
+          "baseline": 410,
+          "candidate": 188,
+          "reduction_pct": 54.15
         },
         "layer_count": {
           "baseline": 1,
@@ -358,28 +358,28 @@
           "reduction_pct": null
         },
         "trivy_findings": {
-          "baseline": 34,
+          "baseline": 48,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_fixable": {
-          "baseline": 34,
+          "baseline": 48,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_high": {
-          "baseline": 34,
+          "baseline": 43,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_unique_ids": {
-          "baseline": 29,
+          "baseline": 42,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "uncompressed_size_bytes": {
           "baseline": 210658916,
-          "candidate": 149921900,
+          "candidate": 149915916,
           "reduction_pct": 28.83
         }
       },
@@ -396,8 +396,8 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": 34691843,
-          "candidate": 49749646,
-          "reduction_pct": -43.4
+          "candidate": 49751945,
+          "reduction_pct": -43.41
         },
         "grype_critical": {
           "baseline": 0,
@@ -405,29 +405,29 @@
           "reduction_pct": null
         },
         "grype_findings": {
-          "baseline": 215,
-          "candidate": 303,
-          "reduction_pct": -40.93
+          "baseline": 233,
+          "candidate": 319,
+          "reduction_pct": -36.91
         },
         "grype_fixable": {
-          "baseline": 38,
+          "baseline": 41,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_high": {
-          "baseline": 18,
-          "candidate": 5,
-          "reduction_pct": 72.22
+          "baseline": 22,
+          "candidate": 11,
+          "reduction_pct": 50.0
         },
         "grype_policy_findings": {
-          "baseline": 21,
+          "baseline": 24,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_unique_ids": {
-          "baseline": 148,
-          "candidate": 179,
-          "reduction_pct": -20.95
+          "baseline": 158,
+          "candidate": 188,
+          "reduction_pct": -18.99
         },
         "layer_count": {
           "baseline": 1,
@@ -455,28 +455,28 @@
           "reduction_pct": null
         },
         "trivy_findings": {
-          "baseline": 29,
+          "baseline": 41,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_fixable": {
-          "baseline": 29,
+          "baseline": 41,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_high": {
-          "baseline": 29,
+          "baseline": 38,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_unique_ids": {
-          "baseline": 24,
+          "baseline": 36,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "uncompressed_size_bytes": {
           "baseline": 96570933,
-          "candidate": 146182068,
+          "candidate": 146176187,
           "reduction_pct": -51.37
         }
       },
@@ -493,7 +493,7 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": 70521475,
-          "candidate": 49749646,
+          "candidate": 49751945,
           "reduction_pct": 29.45
         },
         "grype_critical": {
@@ -502,29 +502,29 @@
           "reduction_pct": null
         },
         "grype_findings": {
-          "baseline": 597,
-          "candidate": 303,
-          "reduction_pct": 49.25
+          "baseline": 632,
+          "candidate": 319,
+          "reduction_pct": 49.53
         },
         "grype_fixable": {
-          "baseline": 43,
+          "baseline": 48,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_high": {
-          "baseline": 24,
-          "candidate": 5,
-          "reduction_pct": 79.17
+          "baseline": 32,
+          "candidate": 11,
+          "reduction_pct": 65.62
         },
         "grype_policy_findings": {
-          "baseline": 26,
+          "baseline": 31,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_unique_ids": {
-          "baseline": 394,
-          "candidate": 179,
-          "reduction_pct": 54.57
+          "baseline": 410,
+          "candidate": 188,
+          "reduction_pct": 54.15
         },
         "layer_count": {
           "baseline": 1,
@@ -552,28 +552,28 @@
           "reduction_pct": null
         },
         "trivy_findings": {
-          "baseline": 34,
+          "baseline": 48,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_fixable": {
-          "baseline": 34,
+          "baseline": 48,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_high": {
-          "baseline": 34,
+          "baseline": 43,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "trivy_unique_ids": {
-          "baseline": 29,
+          "baseline": 42,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "uncompressed_size_bytes": {
           "baseline": 210658916,
-          "candidate": 146182068,
+          "candidate": 146176187,
           "reduction_pct": 30.61
         }
       },
@@ -589,7 +589,7 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": 48526379,
-          "candidate": 32091436,
+          "candidate": 32091525,
           "reduction_pct": 33.87
         },
         "grype_critical": {
@@ -598,9 +598,9 @@
           "reduction_pct": 0.0
         },
         "grype_findings": {
-          "baseline": 241,
-          "candidate": 242,
-          "reduction_pct": -0.41
+          "baseline": 231,
+          "candidate": 234,
+          "reduction_pct": -1.3
         },
         "grype_fixable": {
           "baseline": 11,
@@ -608,9 +608,9 @@
           "reduction_pct": 100.0
         },
         "grype_high": {
-          "baseline": 52,
-          "candidate": 53,
-          "reduction_pct": -1.92
+          "baseline": 44,
+          "candidate": 45,
+          "reduction_pct": -2.27
         },
         "grype_policy_findings": {
           "baseline": 11,
@@ -618,9 +618,9 @@
           "reduction_pct": 100.0
         },
         "grype_unique_ids": {
-          "baseline": 110,
-          "candidate": 111,
-          "reduction_pct": -0.91
+          "baseline": 108,
+          "candidate": 110,
+          "reduction_pct": -1.85
         },
         "layer_count": {
           "baseline": 1,
@@ -648,9 +648,9 @@
           "reduction_pct": 0.0
         },
         "trivy_findings": {
-          "baseline": 254,
-          "candidate": 255,
-          "reduction_pct": -0.39
+          "baseline": 247,
+          "candidate": 250,
+          "reduction_pct": -1.21
         },
         "trivy_fixable": {
           "baseline": 11,
@@ -658,18 +658,18 @@
           "reduction_pct": 100.0
         },
         "trivy_high": {
-          "baseline": 38,
-          "candidate": 32,
-          "reduction_pct": 15.79
+          "baseline": 22,
+          "candidate": 16,
+          "reduction_pct": 27.27
         },
         "trivy_unique_ids": {
-          "baseline": 122,
-          "candidate": 123,
-          "reduction_pct": -0.82
+          "baseline": 123,
+          "candidate": 125,
+          "reduction_pct": -1.63
         },
         "uncompressed_size_bytes": {
           "baseline": 116607244,
-          "candidate": 81661536,
+          "candidate": 81661532,
           "reduction_pct": 29.97
         }
       },
@@ -686,7 +686,7 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": 28247960,
-          "candidate": 28835385,
+          "candidate": 28835299,
           "reduction_pct": -2.08
         },
         "grype_critical": {
@@ -695,9 +695,9 @@
           "reduction_pct": 0.0
         },
         "grype_findings": {
-          "baseline": 241,
-          "candidate": 242,
-          "reduction_pct": -0.41
+          "baseline": 231,
+          "candidate": 234,
+          "reduction_pct": -1.3
         },
         "grype_fixable": {
           "baseline": 11,
@@ -705,9 +705,9 @@
           "reduction_pct": 100.0
         },
         "grype_high": {
-          "baseline": 52,
-          "candidate": 53,
-          "reduction_pct": -1.92
+          "baseline": 44,
+          "candidate": 45,
+          "reduction_pct": -2.27
         },
         "grype_policy_findings": {
           "baseline": 11,
@@ -715,9 +715,9 @@
           "reduction_pct": 100.0
         },
         "grype_unique_ids": {
-          "baseline": 110,
-          "candidate": 111,
-          "reduction_pct": -0.91
+          "baseline": 108,
+          "candidate": 110,
+          "reduction_pct": -1.85
         },
         "layer_count": {
           "baseline": 1,
@@ -745,9 +745,9 @@
           "reduction_pct": 0.0
         },
         "trivy_findings": {
-          "baseline": 254,
-          "candidate": 255,
-          "reduction_pct": -0.39
+          "baseline": 247,
+          "candidate": 250,
+          "reduction_pct": -1.21
         },
         "trivy_fixable": {
           "baseline": 11,
@@ -755,18 +755,18 @@
           "reduction_pct": 100.0
         },
         "trivy_high": {
-          "baseline": 38,
-          "candidate": 32,
-          "reduction_pct": 15.79
+          "baseline": 22,
+          "candidate": 16,
+          "reduction_pct": 27.27
         },
         "trivy_unique_ids": {
-          "baseline": 122,
-          "candidate": 123,
-          "reduction_pct": -0.82
+          "baseline": 123,
+          "candidate": 125,
+          "reduction_pct": -1.63
         },
         "uncompressed_size_bytes": {
           "baseline": 74867382,
-          "candidate": 71732187,
+          "candidate": 71732183,
           "reduction_pct": 4.19
         }
       },
@@ -783,7 +783,7 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": 48526379,
-          "candidate": 28835385,
+          "candidate": 28835299,
           "reduction_pct": 40.58
         },
         "grype_critical": {
@@ -792,9 +792,9 @@
           "reduction_pct": 0.0
         },
         "grype_findings": {
-          "baseline": 241,
-          "candidate": 242,
-          "reduction_pct": -0.41
+          "baseline": 231,
+          "candidate": 234,
+          "reduction_pct": -1.3
         },
         "grype_fixable": {
           "baseline": 11,
@@ -802,9 +802,9 @@
           "reduction_pct": 100.0
         },
         "grype_high": {
-          "baseline": 52,
-          "candidate": 53,
-          "reduction_pct": -1.92
+          "baseline": 44,
+          "candidate": 45,
+          "reduction_pct": -2.27
         },
         "grype_policy_findings": {
           "baseline": 11,
@@ -812,9 +812,9 @@
           "reduction_pct": 100.0
         },
         "grype_unique_ids": {
-          "baseline": 110,
-          "candidate": 111,
-          "reduction_pct": -0.91
+          "baseline": 108,
+          "candidate": 110,
+          "reduction_pct": -1.85
         },
         "layer_count": {
           "baseline": 1,
@@ -842,9 +842,9 @@
           "reduction_pct": 0.0
         },
         "trivy_findings": {
-          "baseline": 254,
-          "candidate": 255,
-          "reduction_pct": -0.39
+          "baseline": 247,
+          "candidate": 250,
+          "reduction_pct": -1.21
         },
         "trivy_fixable": {
           "baseline": 11,
@@ -852,18 +852,18 @@
           "reduction_pct": 100.0
         },
         "trivy_high": {
-          "baseline": 38,
-          "candidate": 32,
-          "reduction_pct": 15.79
+          "baseline": 22,
+          "candidate": 16,
+          "reduction_pct": 27.27
         },
         "trivy_unique_ids": {
-          "baseline": 122,
-          "candidate": 123,
-          "reduction_pct": -0.82
+          "baseline": 123,
+          "candidate": 125,
+          "reduction_pct": -1.63
         },
         "uncompressed_size_bytes": {
           "baseline": 116607244,
-          "candidate": 71732187,
+          "candidate": 71732183,
           "reduction_pct": 38.48
         }
       },
@@ -879,7 +879,7 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": 48412261,
-          "candidate": 32008029,
+          "candidate": 32008307,
           "reduction_pct": 33.88
         },
         "grype_critical": {
@@ -888,9 +888,9 @@
           "reduction_pct": 0.0
         },
         "grype_findings": {
-          "baseline": 241,
-          "candidate": 242,
-          "reduction_pct": -0.41
+          "baseline": 231,
+          "candidate": 234,
+          "reduction_pct": -1.3
         },
         "grype_fixable": {
           "baseline": 11,
@@ -898,9 +898,9 @@
           "reduction_pct": 100.0
         },
         "grype_high": {
-          "baseline": 52,
-          "candidate": 53,
-          "reduction_pct": -1.92
+          "baseline": 44,
+          "candidate": 45,
+          "reduction_pct": -2.27
         },
         "grype_policy_findings": {
           "baseline": 11,
@@ -908,9 +908,9 @@
           "reduction_pct": 100.0
         },
         "grype_unique_ids": {
-          "baseline": 110,
-          "candidate": 111,
-          "reduction_pct": -0.91
+          "baseline": 108,
+          "candidate": 110,
+          "reduction_pct": -1.85
         },
         "layer_count": {
           "baseline": 1,
@@ -938,9 +938,9 @@
           "reduction_pct": 0.0
         },
         "trivy_findings": {
-          "baseline": 254,
-          "candidate": 255,
-          "reduction_pct": -0.39
+          "baseline": 247,
+          "candidate": 250,
+          "reduction_pct": -1.21
         },
         "trivy_fixable": {
           "baseline": 11,
@@ -948,18 +948,18 @@
           "reduction_pct": 100.0
         },
         "trivy_high": {
-          "baseline": 38,
-          "candidate": 32,
-          "reduction_pct": 15.79
+          "baseline": 22,
+          "candidate": 16,
+          "reduction_pct": 27.27
         },
         "trivy_unique_ids": {
-          "baseline": 122,
-          "candidate": 123,
-          "reduction_pct": -0.82
+          "baseline": 123,
+          "candidate": 125,
+          "reduction_pct": -1.63
         },
         "uncompressed_size_bytes": {
           "baseline": 138981529,
-          "candidate": 104025082,
+          "candidate": 104025086,
           "reduction_pct": 25.15
         }
       },
@@ -976,7 +976,7 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": 28144305,
-          "candidate": 28785984,
+          "candidate": 28786117,
           "reduction_pct": -2.28
         },
         "grype_critical": {
@@ -985,9 +985,9 @@
           "reduction_pct": 0.0
         },
         "grype_findings": {
-          "baseline": 241,
-          "candidate": 242,
-          "reduction_pct": -0.41
+          "baseline": 231,
+          "candidate": 234,
+          "reduction_pct": -1.3
         },
         "grype_fixable": {
           "baseline": 11,
@@ -995,9 +995,9 @@
           "reduction_pct": 100.0
         },
         "grype_high": {
-          "baseline": 52,
-          "candidate": 53,
-          "reduction_pct": -1.92
+          "baseline": 44,
+          "candidate": 45,
+          "reduction_pct": -2.27
         },
         "grype_policy_findings": {
           "baseline": 11,
@@ -1005,9 +1005,9 @@
           "reduction_pct": 100.0
         },
         "grype_unique_ids": {
-          "baseline": 110,
-          "candidate": 111,
-          "reduction_pct": -0.91
+          "baseline": 108,
+          "candidate": 110,
+          "reduction_pct": -1.85
         },
         "layer_count": {
           "baseline": 1,
@@ -1035,9 +1035,9 @@
           "reduction_pct": 0.0
         },
         "trivy_findings": {
-          "baseline": 254,
-          "candidate": 255,
-          "reduction_pct": -0.39
+          "baseline": 247,
+          "candidate": 250,
+          "reduction_pct": -1.21
         },
         "trivy_fixable": {
           "baseline": 11,
@@ -1045,18 +1045,18 @@
           "reduction_pct": 100.0
         },
         "trivy_high": {
-          "baseline": 38,
-          "candidate": 32,
-          "reduction_pct": 15.79
+          "baseline": 22,
+          "candidate": 16,
+          "reduction_pct": 27.27
         },
         "trivy_unique_ids": {
-          "baseline": 122,
-          "candidate": 123,
-          "reduction_pct": -0.82
+          "baseline": 123,
+          "candidate": 125,
+          "reduction_pct": -1.63
         },
         "uncompressed_size_bytes": {
           "baseline": 97241705,
-          "candidate": 92974044,
+          "candidate": 92974048,
           "reduction_pct": 4.39
         }
       },
@@ -1073,7 +1073,7 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": 48412261,
-          "candidate": 28785984,
+          "candidate": 28786117,
           "reduction_pct": 40.54
         },
         "grype_critical": {
@@ -1082,9 +1082,9 @@
           "reduction_pct": 0.0
         },
         "grype_findings": {
-          "baseline": 241,
-          "candidate": 242,
-          "reduction_pct": -0.41
+          "baseline": 231,
+          "candidate": 234,
+          "reduction_pct": -1.3
         },
         "grype_fixable": {
           "baseline": 11,
@@ -1092,9 +1092,9 @@
           "reduction_pct": 100.0
         },
         "grype_high": {
-          "baseline": 52,
-          "candidate": 53,
-          "reduction_pct": -1.92
+          "baseline": 44,
+          "candidate": 45,
+          "reduction_pct": -2.27
         },
         "grype_policy_findings": {
           "baseline": 11,
@@ -1102,9 +1102,9 @@
           "reduction_pct": 100.0
         },
         "grype_unique_ids": {
-          "baseline": 110,
-          "candidate": 111,
-          "reduction_pct": -0.91
+          "baseline": 108,
+          "candidate": 110,
+          "reduction_pct": -1.85
         },
         "layer_count": {
           "baseline": 1,
@@ -1132,9 +1132,9 @@
           "reduction_pct": 0.0
         },
         "trivy_findings": {
-          "baseline": 254,
-          "candidate": 255,
-          "reduction_pct": -0.39
+          "baseline": 247,
+          "candidate": 250,
+          "reduction_pct": -1.21
         },
         "trivy_fixable": {
           "baseline": 11,
@@ -1142,18 +1142,18 @@
           "reduction_pct": 100.0
         },
         "trivy_high": {
-          "baseline": 38,
-          "candidate": 32,
-          "reduction_pct": 15.79
+          "baseline": 22,
+          "candidate": 16,
+          "reduction_pct": 27.27
         },
         "trivy_unique_ids": {
-          "baseline": 122,
-          "candidate": 123,
-          "reduction_pct": -0.82
+          "baseline": 123,
+          "candidate": 125,
+          "reduction_pct": -1.63
         },
         "uncompressed_size_bytes": {
           "baseline": 138981529,
-          "candidate": 92974044,
+          "candidate": 92974048,
           "reduction_pct": 33.1
         }
       },
@@ -1169,8 +1169,8 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": 69801374,
-          "candidate": 38469803,
-          "reduction_pct": 44.89
+          "candidate": 38481011,
+          "reduction_pct": 44.87
         },
         "grype_critical": {
           "baseline": 0,
@@ -1178,27 +1178,27 @@
           "reduction_pct": null
         },
         "grype_findings": {
-          "baseline": 40,
+          "baseline": 64,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_fixable": {
-          "baseline": 40,
+          "baseline": 64,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_high": {
-          "baseline": 31,
+          "baseline": 51,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_policy_findings": {
-          "baseline": 40,
+          "baseline": 50,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_unique_ids": {
-          "baseline": 25,
+          "baseline": 47,
           "candidate": 0,
           "reduction_pct": 100.0
         },
@@ -1249,8 +1249,8 @@
         },
         "uncompressed_size_bytes": {
           "baseline": 185490576,
-          "candidate": 90322875,
-          "reduction_pct": 51.31
+          "candidate": 90299873,
+          "reduction_pct": 51.32
         }
       },
       "status": "incomplete",
@@ -1265,9 +1265,9 @@
       "label": "Official minimal vs hardened micro (runtime bases)",
       "metrics": {
         "compressed_size_bytes": {
-          "baseline": 56750819,
-          "candidate": 36880135,
-          "reduction_pct": 35.01
+          "baseline": 56826123,
+          "candidate": 36893764,
+          "reduction_pct": 35.08
         },
         "grype_critical": {
           "baseline": 0,
@@ -1345,9 +1345,9 @@
           "reduction_pct": null
         },
         "uncompressed_size_bytes": {
-          "baseline": 137828268,
-          "candidate": 86689529,
-          "reduction_pct": 37.1
+          "baseline": 137985723,
+          "candidate": 86664475,
+          "reduction_pct": 37.19
         }
       },
       "status": "incomplete",
@@ -1363,8 +1363,8 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": 69801374,
-          "candidate": 36880135,
-          "reduction_pct": 47.16
+          "candidate": 36893764,
+          "reduction_pct": 47.14
         },
         "grype_critical": {
           "baseline": 0,
@@ -1372,27 +1372,27 @@
           "reduction_pct": null
         },
         "grype_findings": {
-          "baseline": 40,
+          "baseline": 64,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_fixable": {
-          "baseline": 40,
+          "baseline": 64,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_high": {
-          "baseline": 31,
+          "baseline": 51,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_policy_findings": {
-          "baseline": 40,
+          "baseline": 50,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_unique_ids": {
-          "baseline": 25,
+          "baseline": 47,
           "candidate": 0,
           "reduction_pct": 100.0
         },
@@ -1443,8 +1443,8 @@
         },
         "uncompressed_size_bytes": {
           "baseline": 185490576,
-          "candidate": 86689529,
-          "reduction_pct": 53.26
+          "candidate": 86664475,
+          "reduction_pct": 53.28
         }
       },
       "status": "incomplete",
@@ -1459,8 +1459,8 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": 66179866,
-          "candidate": 35412253,
-          "reduction_pct": 46.49
+          "candidate": 35420204,
+          "reduction_pct": 46.48
         },
         "grype_critical": {
           "baseline": 0,
@@ -1468,27 +1468,27 @@
           "reduction_pct": null
         },
         "grype_findings": {
-          "baseline": 40,
+          "baseline": 64,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_fixable": {
-          "baseline": 40,
+          "baseline": 64,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_high": {
-          "baseline": 31,
+          "baseline": 51,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_policy_findings": {
-          "baseline": 40,
+          "baseline": 50,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_unique_ids": {
-          "baseline": 25,
+          "baseline": 47,
           "candidate": 0,
           "reduction_pct": 100.0
         },
@@ -1539,7 +1539,7 @@
         },
         "uncompressed_size_bytes": {
           "baseline": 194995900,
-          "candidate": 90367613,
+          "candidate": 90358709,
           "reduction_pct": 53.66
         }
       },
@@ -1555,9 +1555,9 @@
       "label": "Official minimal vs hardened micro (runtime bases)",
       "metrics": {
         "compressed_size_bytes": {
-          "baseline": 53116521,
-          "candidate": 33972993,
-          "reduction_pct": 36.04
+          "baseline": 53216709,
+          "candidate": 33979980,
+          "reduction_pct": 36.15
         },
         "grype_critical": {
           "baseline": 0,
@@ -1635,9 +1635,9 @@
           "reduction_pct": null
         },
         "uncompressed_size_bytes": {
-          "baseline": 142820696,
-          "candidate": 86962983,
-          "reduction_pct": 39.11
+          "baseline": 142986978,
+          "candidate": 86954122,
+          "reduction_pct": 39.19
         }
       },
       "status": "incomplete",
@@ -1653,8 +1653,8 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": 66179866,
-          "candidate": 33972993,
-          "reduction_pct": 48.67
+          "candidate": 33979980,
+          "reduction_pct": 48.66
         },
         "grype_critical": {
           "baseline": 0,
@@ -1662,27 +1662,27 @@
           "reduction_pct": null
         },
         "grype_findings": {
-          "baseline": 40,
+          "baseline": 64,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_fixable": {
-          "baseline": 40,
+          "baseline": 64,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_high": {
-          "baseline": 31,
+          "baseline": 51,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_policy_findings": {
-          "baseline": 40,
+          "baseline": 50,
           "candidate": 0,
           "reduction_pct": 100.0
         },
         "grype_unique_ids": {
-          "baseline": 25,
+          "baseline": 47,
           "candidate": 0,
           "reduction_pct": 100.0
         },
@@ -1733,8 +1733,8 @@
         },
         "uncompressed_size_bytes": {
           "baseline": 194995900,
-          "candidate": 86962983,
-          "reduction_pct": 55.4
+          "candidate": 86954122,
+          "reduction_pct": 55.41
         }
       },
       "status": "incomplete",
@@ -1748,8 +1748,8 @@
       "label": "Official standard vs hardened full (build-stage equivalents)",
       "metrics": {
         "compressed_size_bytes": {
-          "baseline": 29793297,
-          "candidate": 29762287,
+          "baseline": 29793821,
+          "candidate": 29762732,
           "reduction_pct": 0.1
         },
         "grype_critical": {
@@ -1758,14 +1758,14 @@
           "reduction_pct": null
         },
         "grype_findings": {
-          "baseline": 90,
-          "candidate": 98,
-          "reduction_pct": -8.89
+          "baseline": 69,
+          "candidate": 71,
+          "reduction_pct": -2.9
         },
         "grype_fixable": {
-          "baseline": 12,
+          "baseline": 11,
           "candidate": 6,
-          "reduction_pct": 50.0
+          "reduction_pct": 45.45
         },
         "grype_high": {
           "baseline": 0,
@@ -1773,14 +1773,14 @@
           "reduction_pct": null
         },
         "grype_policy_findings": {
-          "baseline": 12,
+          "baseline": 11,
           "candidate": 6,
-          "reduction_pct": 50.0
+          "reduction_pct": 45.45
         },
         "grype_unique_ids": {
-          "baseline": 55,
-          "candidate": 52,
-          "reduction_pct": 5.45
+          "baseline": 44,
+          "candidate": 42,
+          "reduction_pct": 4.55
         },
         "layer_count": {
           "baseline": 1,
@@ -1808,14 +1808,14 @@
           "reduction_pct": null
         },
         "trivy_findings": {
-          "baseline": 50,
-          "candidate": 45,
-          "reduction_pct": 10.0
+          "baseline": 64,
+          "candidate": 61,
+          "reduction_pct": 4.69
         },
         "trivy_fixable": {
-          "baseline": 12,
+          "baseline": 11,
           "candidate": 6,
-          "reduction_pct": 50.0
+          "reduction_pct": 45.45
         },
         "trivy_high": {
           "baseline": 0,
@@ -1823,14 +1823,14 @@
           "reduction_pct": null
         },
         "trivy_unique_ids": {
-          "baseline": 29,
-          "candidate": 26,
-          "reduction_pct": 10.34
+          "baseline": 37,
+          "candidate": 35,
+          "reduction_pct": 5.41
         },
         "uncompressed_size_bytes": {
-          "baseline": 78201283,
-          "candidate": 78613317,
-          "reduction_pct": -0.53
+          "baseline": 78202872,
+          "candidate": 78613289,
+          "reduction_pct": -0.52
         }
       },
       "status": "ok",
@@ -1846,7 +1846,7 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": null,
-          "candidate": 26554930,
+          "candidate": 26553437,
           "reduction_pct": null
         },
         "grype_critical": {
@@ -1856,7 +1856,7 @@
         },
         "grype_findings": {
           "baseline": null,
-          "candidate": 98,
+          "candidate": 71,
           "reduction_pct": null
         },
         "grype_fixable": {
@@ -1876,7 +1876,7 @@
         },
         "grype_unique_ids": {
           "baseline": null,
-          "candidate": 52,
+          "candidate": 42,
           "reduction_pct": null
         },
         "layer_count": {
@@ -1906,7 +1906,7 @@
         },
         "trivy_findings": {
           "baseline": null,
-          "candidate": 45,
+          "candidate": 61,
           "reduction_pct": null
         },
         "trivy_fixable": {
@@ -1921,12 +1921,12 @@
         },
         "trivy_unique_ids": {
           "baseline": null,
-          "candidate": 26,
+          "candidate": 35,
           "reduction_pct": null
         },
         "uncompressed_size_bytes": {
           "baseline": null,
-          "candidate": 68697588,
+          "candidate": 68697560,
           "reduction_pct": null
         }
       },
@@ -1942,9 +1942,9 @@
       "label": "Official standard vs hardened micro (additional: default upstream pull vs smallest hardened)",
       "metrics": {
         "compressed_size_bytes": {
-          "baseline": 29793297,
-          "candidate": 26554930,
-          "reduction_pct": 10.87
+          "baseline": 29793821,
+          "candidate": 26553437,
+          "reduction_pct": 10.88
         },
         "grype_critical": {
           "baseline": 0,
@@ -1952,14 +1952,14 @@
           "reduction_pct": null
         },
         "grype_findings": {
-          "baseline": 90,
-          "candidate": 98,
-          "reduction_pct": -8.89
+          "baseline": 69,
+          "candidate": 71,
+          "reduction_pct": -2.9
         },
         "grype_fixable": {
-          "baseline": 12,
+          "baseline": 11,
           "candidate": 6,
-          "reduction_pct": 50.0
+          "reduction_pct": 45.45
         },
         "grype_high": {
           "baseline": 0,
@@ -1967,14 +1967,14 @@
           "reduction_pct": null
         },
         "grype_policy_findings": {
-          "baseline": 12,
+          "baseline": 11,
           "candidate": 6,
-          "reduction_pct": 50.0
+          "reduction_pct": 45.45
         },
         "grype_unique_ids": {
-          "baseline": 55,
-          "candidate": 52,
-          "reduction_pct": 5.45
+          "baseline": 44,
+          "candidate": 42,
+          "reduction_pct": 4.55
         },
         "layer_count": {
           "baseline": 1,
@@ -2002,14 +2002,14 @@
           "reduction_pct": null
         },
         "trivy_findings": {
-          "baseline": 50,
-          "candidate": 45,
-          "reduction_pct": 10.0
+          "baseline": 64,
+          "candidate": 61,
+          "reduction_pct": 4.69
         },
         "trivy_fixable": {
-          "baseline": 12,
+          "baseline": 11,
           "candidate": 6,
-          "reduction_pct": 50.0
+          "reduction_pct": 45.45
         },
         "trivy_high": {
           "baseline": 0,
@@ -2017,13 +2017,13 @@
           "reduction_pct": null
         },
         "trivy_unique_ids": {
-          "baseline": 29,
-          "candidate": 26,
-          "reduction_pct": 10.34
+          "baseline": 37,
+          "candidate": 35,
+          "reduction_pct": 5.41
         },
         "uncompressed_size_bytes": {
-          "baseline": 78201283,
-          "candidate": 68697588,
+          "baseline": 78202872,
+          "candidate": 68697560,
           "reduction_pct": 12.15
         }
       },
@@ -2038,8 +2038,8 @@
       "label": "Official standard vs hardened full (build-stage equivalents)",
       "metrics": {
         "compressed_size_bytes": {
-          "baseline": 28965318,
-          "candidate": 29137808,
+          "baseline": 28964379,
+          "candidate": 29138865,
           "reduction_pct": -0.6
         },
         "grype_critical": {
@@ -2048,14 +2048,14 @@
           "reduction_pct": null
         },
         "grype_findings": {
-          "baseline": 90,
-          "candidate": 98,
-          "reduction_pct": -8.89
+          "baseline": 69,
+          "candidate": 71,
+          "reduction_pct": -2.9
         },
         "grype_fixable": {
-          "baseline": 12,
+          "baseline": 11,
           "candidate": 6,
-          "reduction_pct": 50.0
+          "reduction_pct": 45.45
         },
         "grype_high": {
           "baseline": 0,
@@ -2063,14 +2063,14 @@
           "reduction_pct": null
         },
         "grype_policy_findings": {
-          "baseline": 12,
+          "baseline": 11,
           "candidate": 6,
-          "reduction_pct": 50.0
+          "reduction_pct": 45.45
         },
         "grype_unique_ids": {
-          "baseline": 55,
-          "candidate": 52,
-          "reduction_pct": 5.45
+          "baseline": 44,
+          "candidate": 42,
+          "reduction_pct": 4.55
         },
         "layer_count": {
           "baseline": 1,
@@ -2098,14 +2098,14 @@
           "reduction_pct": null
         },
         "trivy_findings": {
-          "baseline": 50,
-          "candidate": 45,
-          "reduction_pct": 10.0
+          "baseline": 64,
+          "candidate": 61,
+          "reduction_pct": 4.69
         },
         "trivy_fixable": {
-          "baseline": 12,
+          "baseline": 11,
           "candidate": 6,
-          "reduction_pct": 50.0
+          "reduction_pct": 45.45
         },
         "trivy_high": {
           "baseline": 0,
@@ -2113,13 +2113,13 @@
           "reduction_pct": null
         },
         "trivy_unique_ids": {
-          "baseline": 29,
-          "candidate": 26,
-          "reduction_pct": 10.34
+          "baseline": 37,
+          "candidate": 35,
+          "reduction_pct": 5.41
         },
         "uncompressed_size_bytes": {
-          "baseline": 100826048,
-          "candidate": 101270983,
+          "baseline": 100827637,
+          "candidate": 101270971,
           "reduction_pct": -0.44
         }
       },
@@ -2136,7 +2136,7 @@
       "metrics": {
         "compressed_size_bytes": {
           "baseline": null,
-          "candidate": 25973608,
+          "candidate": 25973695,
           "reduction_pct": null
         },
         "grype_critical": {
@@ -2146,7 +2146,7 @@
         },
         "grype_findings": {
           "baseline": null,
-          "candidate": 98,
+          "candidate": 71,
           "reduction_pct": null
         },
         "grype_fixable": {
@@ -2166,7 +2166,7 @@
         },
         "grype_unique_ids": {
           "baseline": null,
-          "candidate": 52,
+          "candidate": 42,
           "reduction_pct": null
         },
         "layer_count": {
@@ -2196,7 +2196,7 @@
         },
         "trivy_findings": {
           "baseline": null,
-          "candidate": 45,
+          "candidate": 61,
           "reduction_pct": null
         },
         "trivy_fixable": {
@@ -2211,12 +2211,12 @@
         },
         "trivy_unique_ids": {
           "baseline": null,
-          "candidate": 26,
+          "candidate": 35,
           "reduction_pct": null
         },
         "uncompressed_size_bytes": {
           "baseline": null,
-          "candidate": 90209879,
+          "candidate": 90209867,
           "reduction_pct": null
         }
       },
@@ -2232,8 +2232,8 @@
       "label": "Official standard vs hardened micro (additional: default upstream pull vs smallest hardened)",
       "metrics": {
         "compressed_size_bytes": {
-          "baseline": 28965318,
-          "candidate": 25973608,
+          "baseline": 28964379,
+          "candidate": 25973695,
           "reduction_pct": 10.33
         },
         "grype_critical": {
@@ -2242,14 +2242,14 @@
           "reduction_pct": null
         },
         "grype_findings": {
-          "baseline": 90,
-          "candidate": 98,
-          "reduction_pct": -8.89
+          "baseline": 69,
+          "candidate": 71,
+          "reduction_pct": -2.9
         },
         "grype_fixable": {
-          "baseline": 12,
+          "baseline": 11,
           "candidate": 6,
-          "reduction_pct": 50.0
+          "reduction_pct": 45.45
         },
         "grype_high": {
           "baseline": 0,
@@ -2257,14 +2257,14 @@
           "reduction_pct": null
         },
         "grype_policy_findings": {
-          "baseline": 12,
+          "baseline": 11,
           "candidate": 6,
-          "reduction_pct": 50.0
+          "reduction_pct": 45.45
         },
         "grype_unique_ids": {
-          "baseline": 55,
-          "candidate": 52,
-          "reduction_pct": 5.45
+          "baseline": 44,
+          "candidate": 42,
+          "reduction_pct": 4.55
         },
         "layer_count": {
           "baseline": 1,
@@ -2292,14 +2292,14 @@
           "reduction_pct": null
         },
         "trivy_findings": {
-          "baseline": 50,
-          "candidate": 45,
-          "reduction_pct": 10.0
+          "baseline": 64,
+          "candidate": 61,
+          "reduction_pct": 4.69
         },
         "trivy_fixable": {
-          "baseline": 12,
+          "baseline": 11,
           "candidate": 6,
-          "reduction_pct": 50.0
+          "reduction_pct": 45.45
         },
         "trivy_high": {
           "baseline": 0,
@@ -2307,13 +2307,13 @@
           "reduction_pct": null
         },
         "trivy_unique_ids": {
-          "baseline": 29,
-          "candidate": 26,
-          "reduction_pct": 10.34
+          "baseline": 37,
+          "candidate": 35,
+          "reduction_pct": 5.41
         },
         "uncompressed_size_bytes": {
-          "baseline": 100826048,
-          "candidate": 90209879,
+          "baseline": 100827637,
+          "candidate": 90209867,
           "reduction_pct": 10.53
         }
       },
@@ -2331,13 +2331,13 @@
         "files": {
           "attestation-manifests.json": "sha256:a1d9f43d828481c39d7e64a6aaf5b490d707b65e0a090b2cf89908530cc600af",
           "attestation-verification.json": "sha256:3ff422788f75a95b96df1aea4772e1dbf00a0b16c7809e027ec8bbf477cbeabe",
-          "grype-policy.json": "sha256:a8a8b41e637b6f8414b9ac9efc7842662e28016828d206293b55f625ec678988",
-          "grype.json": "sha256:63e9c6833f5cebd3102ea0d99d9214c17f512ec03bffa11e1481b30e0c68b5f5",
+          "grype-policy.json": "sha256:926fd55f346eaa4882f68a3276062e9df61e24cc31ed3ec174d619cc1049bb4a",
+          "grype.json": "sha256:938dad6daad1ab0d857e483b72312bbe88be18eb909ca1321fc68a9ebb45ed12",
           "index-manifest.json": "sha256:b3c8c778a3eb8b96a50547183823da3b7bd26c712f53091822e66263a1a68e2e",
           "resolve.json": "sha256:86ab63b466ecabef912baebe8791836aae7c19e0f06bed94a409534b8aabfc48",
           "signature-verification.json": "sha256:e9764b21e75e94bd20b99ff2ef6e4e23e7c9c8ff1f35ba06e5c2e1fe61d4a1da",
           "syft.json": "sha256:2dd2d0a55f76757fe3016db29afe33acc04088cfffed361f250d594f56d49b72",
-          "trivy.json": "sha256:1870ad723a240fc79a8d40bb283c09152a808ac381d99af2026443f453fd96a0"
+          "trivy.json": "sha256:e4b601299f07cf0e78bfd3ae6bb8ad63e68b5dd284bec04fbdb8526ed20245a9"
         }
       },
       "hardening": {
@@ -2377,7 +2377,7 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 15.1,
+        "age_days": 19.7,
         "architecture": "amd64",
         "compressed_size_bytes": 71694146,
         "created": "2026-11-16T21:44:57.882663708Z",
@@ -2405,7 +2405,7 @@
       },
       "ref": "docker.io/library/almalinux:9",
       "role": "upstream",
-      "run_id": "20261202T003803Z-almalinux-amd64",
+      "run_id": "20261206T143047Z-almalinux-amd64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -2436,68 +2436,68 @@
       "version": "9",
       "vulnerabilities": {
         "grype": {
-          "affected_packages": 67,
-          "findings": 597,
+          "affected_packages": 68,
+          "findings": 632,
           "fix_state": {
-            "fixed": 43,
-            "not_fixed": 527,
+            "fixed": 48,
+            "not_fixed": 559,
             "unknown": 0,
-            "wont_fix": 27
+            "wont_fix": 25
           },
-          "fixable": 43,
+          "fixable": 48,
           "severity": {
             "critical": 0,
-            "high": 24,
-            "low": 325,
-            "medium": 244,
+            "high": 32,
+            "low": 338,
+            "medium": 258,
             "negligible": 4,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 394
+          "unique_ids": 410
         },
         "grype_policy": {
-          "affected_packages": 6,
-          "findings": 26,
+          "affected_packages": 9,
+          "findings": 31,
           "fix_state": {
-            "fixed": 26,
+            "fixed": 31,
             "not_fixed": 0,
             "unknown": 0,
             "wont_fix": 0
           },
-          "fixable": 26,
-          "policy_ignored": 571,
+          "fixable": 31,
+          "policy_ignored": 601,
           "severity": {
             "critical": 0,
             "high": 2,
             "low": 0,
-            "medium": 24,
+            "medium": 29,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 21
+          "unique_ids": 25
         },
         "trivy": {
-          "affected_packages": 5,
-          "findings": 34,
+          "affected_packages": 9,
+          "findings": 48,
           "fix_state": {
-            "fixed": 34,
+            "fixed": 48,
             "not_fixed": 0,
             "unknown": 0,
             "wont_fix": 0
           },
-          "fixable": 34,
+          "fixable": 48,
           "severity": {
             "critical": 0,
-            "high": 34,
+            "high": 43,
             "low": 0,
-            "medium": 0,
+            "medium": 5,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 29
+          "unique_ids": 42
         }
       }
     },
@@ -2510,13 +2510,13 @@
         "files": {
           "attestation-manifests.json": "sha256:a8dbebed9a821dfb787aefa07c93daca315c8c225964728f3c9cbe5067324e35",
           "attestation-verification.json": "sha256:c85b7db8e1340ea65e406df12853dd0b3db7a381657faf37874f1416c9f9308b",
-          "grype-policy.json": "sha256:140bf928c5d8f491755b12866a768ee3b77bc66c61bf23e3573d0dfe90d50561",
-          "grype.json": "sha256:c97743148d4e911591a683a3456608643ea3ffb71a2c28496f1a92b2c7f91e64",
+          "grype-policy.json": "sha256:03069f19c2616d151ee52d7f3aa1f8e72ccb23cde4be48796a5f4e74d4d0b97a",
+          "grype.json": "sha256:0f87f4bc7a700edc3c48263bf2158bdbd676810b1e0a0192a536e55b873ab49b",
           "index-manifest.json": "sha256:f2e414661279e2c34714a245bed9686aff2f5c9cb9cf8ac89b1c2fee42552dd7",
           "resolve.json": "sha256:7b5e560fd540e19f3b3f911505c45789a5d3ae91e4cdb1cd7ca7d13b99b5fe96",
           "signature-verification.json": "sha256:34540fbdd334b6a81694006bed68fd487c496f57327362f058b6fd76db6c3480",
           "syft.json": "sha256:290d4bcab1f2d8998e5a45063338447e1f271fff29fcd4d7c45ab9cefd3f1616",
-          "trivy.json": "sha256:9bc138ab8346a5467c31002c7b6787dfd6d3be613a01e64f98a5335cfe73bebd"
+          "trivy.json": "sha256:046c0897a9646504524eb19379bb0cd6f9012b144b66531b8f9ee94184ded43b"
         }
       },
       "hardening": {
@@ -2546,7 +2546,7 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 15.1,
+        "age_days": 19.7,
         "architecture": "amd64",
         "compressed_size_bytes": 36247391,
         "created": "2026-11-16T21:44:54.600142845Z",
@@ -2573,7 +2573,7 @@
       },
       "ref": "docker.io/library/almalinux:9-minimal",
       "role": "upstream",
-      "run_id": "20261202T003803Z-almalinux-amd64",
+      "run_id": "20261206T143047Z-almalinux-amd64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -2604,68 +2604,68 @@
       "version": "9",
       "vulnerabilities": {
         "grype": {
-          "affected_packages": 39,
-          "findings": 215,
+          "affected_packages": 40,
+          "findings": 233,
           "fix_state": {
-            "fixed": 38,
-            "not_fixed": 171,
+            "fixed": 41,
+            "not_fixed": 188,
             "unknown": 0,
-            "wont_fix": 6
+            "wont_fix": 4
           },
-          "fixable": 38,
+          "fixable": 41,
           "severity": {
             "critical": 0,
-            "high": 18,
-            "low": 96,
-            "medium": 101,
+            "high": 22,
+            "low": 104,
+            "medium": 107,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 148
+          "unique_ids": 158
         },
         "grype_policy": {
-          "affected_packages": 4,
-          "findings": 21,
+          "affected_packages": 5,
+          "findings": 24,
           "fix_state": {
-            "fixed": 21,
+            "fixed": 24,
             "not_fixed": 0,
             "unknown": 0,
             "wont_fix": 0
           },
-          "fixable": 21,
-          "policy_ignored": 194,
+          "fixable": 24,
+          "policy_ignored": 209,
           "severity": {
             "critical": 0,
             "high": 0,
             "low": 0,
-            "medium": 21,
+            "medium": 24,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 16
+          "unique_ids": 19
         },
         "trivy": {
-          "affected_packages": 3,
-          "findings": 29,
+          "affected_packages": 5,
+          "findings": 41,
           "fix_state": {
-            "fixed": 29,
+            "fixed": 41,
             "not_fixed": 0,
             "unknown": 0,
             "wont_fix": 0
           },
-          "fixable": 29,
+          "fixable": 41,
           "severity": {
             "critical": 0,
-            "high": 29,
+            "high": 38,
             "low": 0,
-            "medium": 0,
+            "medium": 3,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 24
+          "unique_ids": 36
         }
       }
     },
@@ -2676,15 +2676,15 @@
       "evidence": {
         "dir": "images/almalinux-9/amd64/hardened-full",
         "files": {
-          "attestation-manifests.json": "sha256:86407b17e186f2f6d840641d0d7bb7864bfc53279e89d1b6cdbc509bac4de8fe",
-          "attestation-verification.json": "sha256:07cd4a28d4ead85a015f7973aaeadaa57e1a1fa1fe74cfd8ee3418e3bfce7e87",
-          "grype-policy.json": "sha256:4b55c6c2817322d03eaf966affc70b049124f35458014f14141bebf19e8b2c1e",
-          "grype.json": "sha256:b07272930ef47bb4804302c0005359183c8e8b53ef00b89112b39b8f695e2a9e",
-          "index-manifest.json": "sha256:a132e710285a8c55f8e9600ddaa7c9a7de459dad5007b78ebfbd89028d26c594",
-          "resolve.json": "sha256:853fa7dff291dd5341f1dcb5df583368e6ef3da55807d4b847b6d345c299a889",
-          "signature-verification.json": "sha256:04ca76a8fb7e2141d57173ba5f6a9325effd69cc17b983b8fc043dcf24dd9018",
-          "syft.json": "sha256:89faf779571e9123779dfd5a4fbc5c64178d6c0b91fd7731dcf8a11ceaf0ec85",
-          "trivy.json": "sha256:748d01479c336098402761bae7d3fe91cfb1a425430583caed4562bf46a552ea"
+          "attestation-manifests.json": "sha256:a4e579177a17f7313e3bfdb66d6c31d7ffb3656b957ec93eca9c82b3f72d6591",
+          "attestation-verification.json": "sha256:93c1ae5b4102fa5728ecdd8aaba9cc93554beacfa9811421fe15ee6a2ab55f6d",
+          "grype-policy.json": "sha256:50ab31ffd60d33aa96aaf7d8dc1a750d63b745d22466f414c29453187e5e1849",
+          "grype.json": "sha256:37107573fa37e3144964c86ba2445d2bd351f574f99d7109184c6bacb2ee62c5",
+          "index-manifest.json": "sha256:be18c6f443aebb1285aa20cbf661659599490f34bd64f951d177818fc83e4495",
+          "resolve.json": "sha256:7fd2f39c2ab7bb98edff860751376b538b2fe644c18c8092042d7d2b6c60f2c2",
+          "signature-verification.json": "sha256:a4837f3820544dd74ad36f56c78b7526b02c290d592446630dbb32473c98fc8a",
+          "syft.json": "sha256:8bce05ddd356b2797f2423d1af1acbcf8cea26019e16e81c23857515fb7e6dfd",
+          "trivy.json": "sha256:cc9541f9621467a6a939770785e59548868d2dd260b8e2ec8a5c21c09824222a"
         }
       },
       "hardening": {
@@ -2709,20 +2709,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 0.0,
+        "age_days": 0.2,
         "architecture": "amd64",
-        "compressed_size_bytes": 52637632,
-        "created": "2026-12-01T23:49:12.108471941Z",
+        "compressed_size_bytes": 52634727,
+        "created": "2026-12-06T10:17:36.39015556Z",
         "default_user": "",
         "distro_id": "almalinux",
         "distro_version": "9.9",
-        "index_digest": "sha256:43691a0659590e636ac824bae7185309aad2050e69d608eb3dee6ca543c45933",
+        "index_digest": "sha256:55d8b16b54e20c7a16e5c2dd3307375c43a3ea4955c913b558cdd62083903763",
         "layer_count": 1,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:1f28166df60f5d300944cdcd0095f7ea520c29397dddbf3caa1e1c9354722830",
+        "platform_digest": "sha256:663018f9c6f63b9183b1e51f58ca3d15261107e54753932d1ecf58875d37d186",
         "status": "ok",
-        "uncompressed_size_bytes": 144886657
+        "uncompressed_size_bytes": 144872529
       },
       "packages": {
         "application": 3,
@@ -2737,7 +2737,7 @@
       },
       "ref": "quay.io/iamenr0s/almalinux-hardened:9-full",
       "role": "hardened",
-      "run_id": "20261202T003803Z-almalinux-amd64",
+      "run_id": "20261206T143047Z-almalinux-amd64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -2771,25 +2771,25 @@
       "version": "9",
       "vulnerabilities": {
         "grype": {
-          "affected_packages": 52,
-          "findings": 303,
+          "affected_packages": 53,
+          "findings": 319,
           "fix_state": {
             "fixed": 0,
-            "not_fixed": 295,
+            "not_fixed": 313,
             "unknown": 0,
-            "wont_fix": 8
+            "wont_fix": 6
           },
           "fixable": 0,
           "severity": {
             "critical": 0,
-            "high": 5,
-            "low": 129,
-            "medium": 169,
+            "high": 11,
+            "low": 137,
+            "medium": 171,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 179
+          "unique_ids": 188
         },
         "grype_policy": {
           "affected_packages": 0,
@@ -2801,7 +2801,7 @@
             "wont_fix": 0
           },
           "fixable": 0,
-          "policy_ignored": 303,
+          "policy_ignored": 319,
           "severity": {
             "critical": 0,
             "high": 0,
@@ -2843,15 +2843,15 @@
       "evidence": {
         "dir": "images/almalinux-9/amd64/hardened-micro",
         "files": {
-          "attestation-manifests.json": "sha256:86a4fc12a30b9e06f6bd0d7093d0bac2c941c1f03f68428845a6336dbf446255",
-          "attestation-verification.json": "sha256:2fed203052341270014c1c7ca66341ae75aa4124cb09bbbf98945597cff42d81",
-          "grype-policy.json": "sha256:1b3774ba16a61427390557f210605a0eadef30bcfcc265bfbb8d3a583901d9a2",
-          "grype.json": "sha256:940c8507021205707a5254e44db382a312d0df7fcff4c3ad9e88e22233f70169",
-          "index-manifest.json": "sha256:a2732bac361434b66f6049c1be15e81cb7b70aa1f42344f5797683a323db78d7",
-          "resolve.json": "sha256:9295c0b23be1c6eeb18bcbd2957794192b2d051fccde5562330f4482fb08bd12",
-          "signature-verification.json": "sha256:ad10e23ae12eb5dd66e3a7592f32fc24b54a2b0e03b757ef54311e30140b1ddd",
-          "syft.json": "sha256:359af7086bf9e22111c9a3c4335e2bfaa8525fd079a06b5f26d9b8d23afd316a",
-          "trivy.json": "sha256:5fd77258622554a4734800a8d4937f20cb36f1f3e03f8f052dcd86e37ac1df23"
+          "attestation-manifests.json": "sha256:867bad9fb826d2c7553f252768c5d1e4b727b66c94dbf7a1ac35db85eb9a0610",
+          "attestation-verification.json": "sha256:ee9e52bcd9e5917e89b245b3babfc3ba4fb00f65b4ba5266ebf3a11250b947ec",
+          "grype-policy.json": "sha256:cbd582c860e8e658a5d8c97c624592c0ad2734962c65c60fba67fe2eb32ee7df",
+          "grype.json": "sha256:7a29aaadb3bc116d05887f71a683c1a7b2b8fda69a3e7f2347717d61afa93337",
+          "index-manifest.json": "sha256:e45661aa377958af7be2ac46e04460bce893729b7e6bad4be9c985c2400dde55",
+          "resolve.json": "sha256:a3827a4f0542c78f2e998242da03b8ae6d623cc31d810bbbb857def417d48aa5",
+          "signature-verification.json": "sha256:a053f34dfae7ae4aa04219172428208163531830209c6a3b398cdbca5c951249",
+          "syft.json": "sha256:0f0b99d33c28fda7dc1088d1fe871ba0c58df5f78bfd6503de4efe03d7425f69",
+          "trivy.json": "sha256:c2ee2043c8786d20fe5b119d82c0dea885e9bead97346bd7f1198b3c9a503942"
         }
       },
       "hardening": {
@@ -2869,20 +2869,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 0.0,
+        "age_days": 0.2,
         "architecture": "amd64",
-        "compressed_size_bytes": 51304838,
-        "created": "2026-12-01T23:50:00.490291416Z",
+        "compressed_size_bytes": 51303150,
+        "created": "2026-12-06T10:17:48.066944821Z",
         "default_user": "65532:65532",
         "distro_id": "almalinux",
         "distro_version": "9.9",
-        "index_digest": "sha256:55f7f75b63dd6899ebdfd499890bddb2b66e29e0a5881ad2bf4e873f42a7327f",
+        "index_digest": "sha256:a5e1d452e9b9e58e5ce59fb3fe63f4dc05462c83f08c57163af09be2a5191b06",
         "layer_count": 2,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:b3ea8235476230529b28917996e3b241efbac1395d0c45bb14c02d8363b6fb62",
+        "platform_digest": "sha256:a6969e3e90dfa293ec09021619ad80799fe0d4226c3dc7b70f940e9a96b240b1",
         "status": "ok",
-        "uncompressed_size_bytes": 141167657
+        "uncompressed_size_bytes": 141153529
       },
       "packages": {
         "application": 3,
@@ -2897,7 +2897,7 @@
       },
       "ref": "quay.io/iamenr0s/almalinux-hardened:9-micro",
       "role": "hardened",
-      "run_id": "20261202T003803Z-almalinux-amd64",
+      "run_id": "20261206T143047Z-almalinux-amd64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -2931,25 +2931,25 @@
       "version": "9",
       "vulnerabilities": {
         "grype": {
-          "affected_packages": 52,
-          "findings": 303,
+          "affected_packages": 53,
+          "findings": 319,
           "fix_state": {
             "fixed": 0,
-            "not_fixed": 295,
+            "not_fixed": 313,
             "unknown": 0,
-            "wont_fix": 8
+            "wont_fix": 6
           },
           "fixable": 0,
           "severity": {
             "critical": 0,
-            "high": 5,
-            "low": 129,
-            "medium": 169,
+            "high": 11,
+            "low": 137,
+            "medium": 171,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 179
+          "unique_ids": 188
         },
         "grype_policy": {
           "affected_packages": 0,
@@ -2961,7 +2961,7 @@
             "wont_fix": 0
           },
           "fixable": 0,
-          "policy_ignored": 303,
+          "policy_ignored": 319,
           "severity": {
             "critical": 0,
             "high": 0,
@@ -3005,13 +3005,13 @@
         "files": {
           "attestation-manifests.json": "sha256:493104004c7f9b553c0d4604c222e96a93055de1f8ac173eed1459310acd6524",
           "attestation-verification.json": "sha256:3ff422788f75a95b96df1aea4772e1dbf00a0b16c7809e027ec8bbf477cbeabe",
-          "grype-policy.json": "sha256:6219d7dcb79cddab0bb2ae7580da04a1cdf18806e40f8817d2ae04c10ccd4f27",
-          "grype.json": "sha256:be2d35da8f15a01ef97a7541a4544f0d65a0e8fca31dc0e580e81e7b22e718f0",
+          "grype-policy.json": "sha256:fec3e41187fa774ed524deb5bec6010c556e3f06dd8756f496fc7790f7381a40",
+          "grype.json": "sha256:224a277a0581712f968fabab951ae1b088ebc2e63d3c6884ae56e9a88a6a9f7d",
           "index-manifest.json": "sha256:b3c8c778a3eb8b96a50547183823da3b7bd26c712f53091822e66263a1a68e2e",
           "resolve.json": "sha256:4e38afd598abc455d659f6ee693013dbe20cc37488dc8942b8fdece46b5c7174",
           "signature-verification.json": "sha256:e9764b21e75e94bd20b99ff2ef6e4e23e7c9c8ff1f35ba06e5c2e1fe61d4a1da",
           "syft.json": "sha256:dbcb52c6f36b0caf6cbb955c01981d82ac691c6ab14ed34ae3d64e64b4b2ac5b",
-          "trivy.json": "sha256:e1ad6acd0d777453ee2203b9a29f82dd8d079646b79e46d5e35e383ac550931e"
+          "trivy.json": "sha256:5794df53215474d33175797f1e765ab199c6065e00cfd46f2a40cb2067cf6fd9"
         }
       },
       "hardening": {
@@ -3051,7 +3051,7 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 15.1,
+        "age_days": 19.7,
         "architecture": "arm64",
         "compressed_size_bytes": 70521475,
         "created": "2026-11-16T21:45:16.985987064Z",
@@ -3079,7 +3079,7 @@
       },
       "ref": "docker.io/library/almalinux:9",
       "role": "upstream",
-      "run_id": "20261202T003803Z-almalinux-arm64",
+      "run_id": "20261206T143047Z-almalinux-arm64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -3110,68 +3110,68 @@
       "version": "9",
       "vulnerabilities": {
         "grype": {
-          "affected_packages": 67,
-          "findings": 597,
+          "affected_packages": 68,
+          "findings": 632,
           "fix_state": {
-            "fixed": 43,
-            "not_fixed": 527,
+            "fixed": 48,
+            "not_fixed": 559,
             "unknown": 0,
-            "wont_fix": 27
+            "wont_fix": 25
           },
-          "fixable": 43,
+          "fixable": 48,
           "severity": {
             "critical": 0,
-            "high": 24,
-            "low": 325,
-            "medium": 244,
+            "high": 32,
+            "low": 338,
+            "medium": 258,
             "negligible": 4,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 394
+          "unique_ids": 410
         },
         "grype_policy": {
-          "affected_packages": 6,
-          "findings": 26,
+          "affected_packages": 9,
+          "findings": 31,
           "fix_state": {
-            "fixed": 26,
+            "fixed": 31,
             "not_fixed": 0,
             "unknown": 0,
             "wont_fix": 0
           },
-          "fixable": 26,
-          "policy_ignored": 571,
+          "fixable": 31,
+          "policy_ignored": 601,
           "severity": {
             "critical": 0,
             "high": 2,
             "low": 0,
-            "medium": 24,
+            "medium": 29,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 21
+          "unique_ids": 25
         },
         "trivy": {
-          "affected_packages": 5,
-          "findings": 34,
+          "affected_packages": 9,
+          "findings": 48,
           "fix_state": {
-            "fixed": 34,
+            "fixed": 48,
             "not_fixed": 0,
             "unknown": 0,
             "wont_fix": 0
           },
-          "fixable": 34,
+          "fixable": 48,
           "severity": {
             "critical": 0,
-            "high": 34,
+            "high": 43,
             "low": 0,
-            "medium": 0,
+            "medium": 5,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 29
+          "unique_ids": 42
         }
       }
     },
@@ -3184,13 +3184,13 @@
         "files": {
           "attestation-manifests.json": "sha256:6c71b0d36974e3048e8749f19e8eb02f61087f36c20a37f288073de071848d6b",
           "attestation-verification.json": "sha256:c85b7db8e1340ea65e406df12853dd0b3db7a381657faf37874f1416c9f9308b",
-          "grype-policy.json": "sha256:08211511096f869c0b3376eaefb216afc7d2ebbb7eb3c01ce33ee6124ed3c743",
-          "grype.json": "sha256:6870bbc4129bb1e2455f08906bd045ce4a124338cb33e0a4e20a8798b529c3f2",
+          "grype-policy.json": "sha256:75c9a82d9f88729031606b3ae05cbaddd804b9096c9e8f590c75db66de0ecb28",
+          "grype.json": "sha256:628512ccd9854b108341a9cb1290bd1227fffc6249eb0f210473884f5e225c59",
           "index-manifest.json": "sha256:f2e414661279e2c34714a245bed9686aff2f5c9cb9cf8ac89b1c2fee42552dd7",
           "resolve.json": "sha256:756b59af5c7069265e6f278a97c62823f20692fa20b75d56d35994f7c4b07058",
           "signature-verification.json": "sha256:34540fbdd334b6a81694006bed68fd487c496f57327362f058b6fd76db6c3480",
           "syft.json": "sha256:1440b990e2e7b1d38c1ce1b6481bc58661ab1b315a3a77a48dcb88f99180f3d0",
-          "trivy.json": "sha256:2af4782326c41dbb3a8c4e8b780f172ae1c67715732652484cabef8d1ab80276"
+          "trivy.json": "sha256:831a1051ef80bb361ef45c1d1d26ed906e1e5baeda96138bff6fa316b91f31d1"
         }
       },
       "hardening": {
@@ -3220,7 +3220,7 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 15.1,
+        "age_days": 19.7,
         "architecture": "arm64",
         "compressed_size_bytes": 34691843,
         "created": "2026-11-16T21:45:56.281089692Z",
@@ -3247,7 +3247,7 @@
       },
       "ref": "docker.io/library/almalinux:9-minimal",
       "role": "upstream",
-      "run_id": "20261202T003803Z-almalinux-arm64",
+      "run_id": "20261206T143047Z-almalinux-arm64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -3278,68 +3278,68 @@
       "version": "9",
       "vulnerabilities": {
         "grype": {
-          "affected_packages": 39,
-          "findings": 215,
+          "affected_packages": 40,
+          "findings": 233,
           "fix_state": {
-            "fixed": 38,
-            "not_fixed": 171,
+            "fixed": 41,
+            "not_fixed": 188,
             "unknown": 0,
-            "wont_fix": 6
+            "wont_fix": 4
           },
-          "fixable": 38,
+          "fixable": 41,
           "severity": {
             "critical": 0,
-            "high": 18,
-            "low": 96,
-            "medium": 101,
+            "high": 22,
+            "low": 104,
+            "medium": 107,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 148
+          "unique_ids": 158
         },
         "grype_policy": {
-          "affected_packages": 4,
-          "findings": 21,
+          "affected_packages": 5,
+          "findings": 24,
           "fix_state": {
-            "fixed": 21,
+            "fixed": 24,
             "not_fixed": 0,
             "unknown": 0,
             "wont_fix": 0
           },
-          "fixable": 21,
-          "policy_ignored": 194,
+          "fixable": 24,
+          "policy_ignored": 209,
           "severity": {
             "critical": 0,
             "high": 0,
             "low": 0,
-            "medium": 21,
+            "medium": 24,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 16
+          "unique_ids": 19
         },
         "trivy": {
-          "affected_packages": 3,
-          "findings": 29,
+          "affected_packages": 5,
+          "findings": 41,
           "fix_state": {
-            "fixed": 29,
+            "fixed": 41,
             "not_fixed": 0,
             "unknown": 0,
             "wont_fix": 0
           },
-          "fixable": 29,
+          "fixable": 41,
           "severity": {
             "critical": 0,
-            "high": 29,
+            "high": 38,
             "low": 0,
-            "medium": 0,
+            "medium": 3,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 24
+          "unique_ids": 36
         }
       }
     },
@@ -3350,15 +3350,15 @@
       "evidence": {
         "dir": "images/almalinux-9/arm64/hardened-full",
         "files": {
-          "attestation-manifests.json": "sha256:c09fb4399606e3bb91b3e52afc10347632e1889c94f746310856ad57d5226cd9",
-          "attestation-verification.json": "sha256:07cd4a28d4ead85a015f7973aaeadaa57e1a1fa1fe74cfd8ee3418e3bfce7e87",
-          "grype-policy.json": "sha256:ec109f290ce8abaad36466e13a5245c5a582b7fe9ac733e7a1bdb8d2dc67f5eb",
-          "grype.json": "sha256:acbc54b46d3b80febdfd9a5b20e7af78bfb46126b733b5f2639385554b8b76ca",
-          "index-manifest.json": "sha256:a132e710285a8c55f8e9600ddaa7c9a7de459dad5007b78ebfbd89028d26c594",
-          "resolve.json": "sha256:70f12d9a67a3237a715cbe99cc6fcf6b8f4ecf0c2fed060b0b05d8b1ecd51955",
-          "signature-verification.json": "sha256:04ca76a8fb7e2141d57173ba5f6a9325effd69cc17b983b8fc043dcf24dd9018",
-          "syft.json": "sha256:40ca39951e7710c494244698255e8a6bdf0b4f80cee4b734d5e036d33ea91467",
-          "trivy.json": "sha256:dbb268386537656d6cc1fa5d5f3bdd22409a3ec5dc918b0b983b12bd0080556b"
+          "attestation-manifests.json": "sha256:26a509239e246e3b5d1107b5c0c45f4eeee0d0f6e74c38def17087d767ed31e4",
+          "attestation-verification.json": "sha256:93c1ae5b4102fa5728ecdd8aaba9cc93554beacfa9811421fe15ee6a2ab55f6d",
+          "grype-policy.json": "sha256:1616f7a88b51ade3f017ccb89f0d3488fcef3ee62d58f8c12bd8e3616256f212",
+          "grype.json": "sha256:fb05253d6dfef65d4cd907738d562d7bff46702af9368bd6a227f38f1d30f6d7",
+          "index-manifest.json": "sha256:be18c6f443aebb1285aa20cbf661659599490f34bd64f951d177818fc83e4495",
+          "resolve.json": "sha256:d63fffe02e9f3ba0a7992e464dd5cb8bbf8f56f19a7105c9a5f39fae79c2bff2",
+          "signature-verification.json": "sha256:a4837f3820544dd74ad36f56c78b7526b02c290d592446630dbb32473c98fc8a",
+          "syft.json": "sha256:761f295da155af9d2a00c8991c777d683d9d86934796058aa017753d9f619b44",
+          "trivy.json": "sha256:56e6b365ca41490558c2a80945c6d81a6429002729c29b73d842b934b0648b81"
         }
       },
       "hardening": {
@@ -3383,20 +3383,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 0.0,
+        "age_days": 0.2,
         "architecture": "arm64",
-        "compressed_size_bytes": 51062433,
-        "created": "2026-12-01T23:52:34.017668113Z",
+        "compressed_size_bytes": 51064147,
+        "created": "2026-12-06T10:21:39.47882594Z",
         "default_user": "",
         "distro_id": "almalinux",
         "distro_version": "9.9",
-        "index_digest": "sha256:43691a0659590e636ac824bae7185309aad2050e69d608eb3dee6ca543c45933",
+        "index_digest": "sha256:55d8b16b54e20c7a16e5c2dd3307375c43a3ea4955c913b558cdd62083903763",
         "layer_count": 1,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:b81d6fce9f1734ca353c4b0dee1acfc9ee439926469907ef7d8ee699fcf5019b",
+        "platform_digest": "sha256:3f8fe51e8c07e695a861933a663f955cdf2548b9dad2895fe8deb3a24c14324b",
         "status": "ok",
-        "uncompressed_size_bytes": 149921900
+        "uncompressed_size_bytes": 149915916
       },
       "packages": {
         "application": 3,
@@ -3411,7 +3411,7 @@
       },
       "ref": "quay.io/iamenr0s/almalinux-hardened:9-full",
       "role": "hardened",
-      "run_id": "20261202T003803Z-almalinux-arm64",
+      "run_id": "20261206T143047Z-almalinux-arm64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -3445,25 +3445,25 @@
       "version": "9",
       "vulnerabilities": {
         "grype": {
-          "affected_packages": 52,
-          "findings": 303,
+          "affected_packages": 53,
+          "findings": 319,
           "fix_state": {
             "fixed": 0,
-            "not_fixed": 295,
+            "not_fixed": 313,
             "unknown": 0,
-            "wont_fix": 8
+            "wont_fix": 6
           },
           "fixable": 0,
           "severity": {
             "critical": 0,
-            "high": 5,
-            "low": 129,
-            "medium": 169,
+            "high": 11,
+            "low": 137,
+            "medium": 171,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 179
+          "unique_ids": 188
         },
         "grype_policy": {
           "affected_packages": 0,
@@ -3475,7 +3475,7 @@
             "wont_fix": 0
           },
           "fixable": 0,
-          "policy_ignored": 303,
+          "policy_ignored": 319,
           "severity": {
             "critical": 0,
             "high": 0,
@@ -3517,15 +3517,15 @@
       "evidence": {
         "dir": "images/almalinux-9/arm64/hardened-micro",
         "files": {
-          "attestation-manifests.json": "sha256:102d42e7bffd0f3666879bab1c4ca4692afc7cad4e974c35e1cee7d615a2a4eb",
-          "attestation-verification.json": "sha256:2fed203052341270014c1c7ca66341ae75aa4124cb09bbbf98945597cff42d81",
-          "grype-policy.json": "sha256:ba720a269ed229ef1f7c5caa5d8dd9bfbf70cfc48bc155fe57c2166ff0662ac0",
-          "grype.json": "sha256:c4612df8154168c7bbd87224df2008027b33dd97abeb30fc64260d9ed5ba43d0",
-          "index-manifest.json": "sha256:a2732bac361434b66f6049c1be15e81cb7b70aa1f42344f5797683a323db78d7",
-          "resolve.json": "sha256:21990f01a3316ed24c4c23397125ad0f58f5041c4f55052c9172c47163023c84",
-          "signature-verification.json": "sha256:ad10e23ae12eb5dd66e3a7592f32fc24b54a2b0e03b757ef54311e30140b1ddd",
-          "syft.json": "sha256:3a824292c6eca769beabcc86196a180b6101e11d7a45725a92dec539ffddd624",
-          "trivy.json": "sha256:9d255a59036e543d22c0a7d13981f4a2e6d6528f2a75c40ac39be724aa06b7f3"
+          "attestation-manifests.json": "sha256:7d63208111984c432cad6c78ced613b0771965a7eadae4c6bf70a4b30a36ea26",
+          "attestation-verification.json": "sha256:ee9e52bcd9e5917e89b245b3babfc3ba4fb00f65b4ba5266ebf3a11250b947ec",
+          "grype-policy.json": "sha256:83cb0c7244d71a2234929a5ba9579b43d911cfeffeac845674c49d14c421f8af",
+          "grype.json": "sha256:ae78302c503caab9d1d70901943785429e1a4bb6524165ae017e1e26b57ae65d",
+          "index-manifest.json": "sha256:e45661aa377958af7be2ac46e04460bce893729b7e6bad4be9c985c2400dde55",
+          "resolve.json": "sha256:ae27060b2aa54dc4a8b9196106bf2485c316541008eb5af9caef1eb1ab6275fd",
+          "signature-verification.json": "sha256:a053f34dfae7ae4aa04219172428208163531830209c6a3b398cdbca5c951249",
+          "syft.json": "sha256:539647f66128fabbb02b77898bf9292afe8e88ab239851801b710e7d8628e1a3",
+          "trivy.json": "sha256:8c54e5a46de8e5ce6a55d15c8ffdd0f1c6a294b92ad5d9fbeaa12a615b11a343"
         }
       },
       "hardening": {
@@ -3543,20 +3543,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 0.0,
+        "age_days": 0.2,
         "architecture": "arm64",
-        "compressed_size_bytes": 49749646,
-        "created": "2026-12-01T23:54:48.712342276Z",
+        "compressed_size_bytes": 49751945,
+        "created": "2026-12-06T10:23:11.256988771Z",
         "default_user": "65532:65532",
         "distro_id": "almalinux",
         "distro_version": "9.9",
-        "index_digest": "sha256:55f7f75b63dd6899ebdfd499890bddb2b66e29e0a5881ad2bf4e873f42a7327f",
+        "index_digest": "sha256:a5e1d452e9b9e58e5ce59fb3fe63f4dc05462c83f08c57163af09be2a5191b06",
         "layer_count": 2,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:cb2c13b26d9378fa6f7b832f7ebe9e9ec3288924e16da618268172e5591690cb",
+        "platform_digest": "sha256:e13f488fe1ebc5a6c8503148ddbbf54b442ee3e987e60dc1adc227da40e316cd",
         "status": "ok",
-        "uncompressed_size_bytes": 146182068
+        "uncompressed_size_bytes": 146176187
       },
       "packages": {
         "application": 3,
@@ -3571,7 +3571,7 @@
       },
       "ref": "quay.io/iamenr0s/almalinux-hardened:9-micro",
       "role": "hardened",
-      "run_id": "20261202T003803Z-almalinux-arm64",
+      "run_id": "20261206T143047Z-almalinux-arm64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -3605,25 +3605,25 @@
       "version": "9",
       "vulnerabilities": {
         "grype": {
-          "affected_packages": 52,
-          "findings": 303,
+          "affected_packages": 53,
+          "findings": 319,
           "fix_state": {
             "fixed": 0,
-            "not_fixed": 295,
+            "not_fixed": 313,
             "unknown": 0,
-            "wont_fix": 8
+            "wont_fix": 6
           },
           "fixable": 0,
           "severity": {
             "critical": 0,
-            "high": 5,
-            "low": 129,
-            "medium": 169,
+            "high": 11,
+            "low": 137,
+            "medium": 171,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 179
+          "unique_ids": 188
         },
         "grype_policy": {
           "affected_packages": 0,
@@ -3635,7 +3635,7 @@
             "wont_fix": 0
           },
           "fixable": 0,
-          "policy_ignored": 303,
+          "policy_ignored": 319,
           "severity": {
             "critical": 0,
             "high": 0,
@@ -3679,13 +3679,13 @@
         "files": {
           "attestation-manifests.json": "sha256:16fcbcbdd613e2d4218fc369f18335fa365131b2c0d174a280d0c366571cd561",
           "attestation-verification.json": "sha256:b2f3cb06947cbaf6a242b791b649bf605fd800b83d47cc2fe3570b4b5b1a30f3",
-          "grype-policy.json": "sha256:8a9341b00c11cdaee2fe5388cfc80c607d0639cd4b13495e43591b3d906b7254",
-          "grype.json": "sha256:d054aaef3aa19578842e71e6a90d73bb4f20e89e0a4e6b5a02b2379d7b940bf1",
+          "grype-policy.json": "sha256:2ffcb91c4a1561d55e48778b410ed73e2b632a85248dea69f9c0bb72d331a3c1",
+          "grype.json": "sha256:619097fd29a4ef97147413b5ab46558338b4b71402d5d2740cf39bc4cf2cade9",
           "index-manifest.json": "sha256:6660bfcfde420722770526bf8e6569c758f77fe72f48cdc383561fe47b80d6a9",
           "resolve.json": "sha256:ad559e2f21b68583377582208d5cee7094219eb9e26e6a5851ead733bdedb0c3",
           "signature-verification.json": "sha256:242bcb0719e71123bcab234dcb74d642b15bcde736da830528d72a5260fa3fa4",
           "syft.json": "sha256:0b4b28425c6e532bc3172e5165980c63f81b36af8c89b8730395df18f4bcff30",
-          "trivy.json": "sha256:2534bdf9b22ea8fca192e37dabf0f858737232de5779206d25b548894230a226"
+          "trivy.json": "sha256:a27673a8fb4f85ab483864c839bce8c203d01988f64a664b321545ab242ea1ac"
         }
       },
       "hardening": {
@@ -3724,7 +3724,7 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 9.0,
+        "age_days": 13.6,
         "architecture": "amd64",
         "compressed_size_bytes": 48526379,
         "created": "2026-11-23T00:00:00Z",
@@ -3751,7 +3751,7 @@
       },
       "ref": "docker.io/library/debian:12",
       "role": "upstream",
-      "run_id": "20261202T003803Z-debian-amd64",
+      "run_id": "20261206T143047Z-debian-amd64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -3780,24 +3780,24 @@
       "vulnerabilities": {
         "grype": {
           "affected_packages": 43,
-          "findings": 241,
+          "findings": 231,
           "fix_state": {
             "fixed": 11,
-            "not_fixed": 123,
+            "not_fixed": 112,
             "unknown": 0,
-            "wont_fix": 107
+            "wont_fix": 108
           },
           "fixable": 11,
           "severity": {
             "critical": 2,
-            "high": 52,
+            "high": 44,
             "low": 19,
-            "medium": 97,
+            "medium": 98,
             "negligible": 68,
-            "unknown": 3
+            "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 110
+          "unique_ids": 108
         },
         "grype_policy": {
           "affected_packages": 6,
@@ -3809,7 +3809,7 @@
             "wont_fix": 0
           },
           "fixable": 11,
-          "policy_ignored": 230,
+          "policy_ignored": 220,
           "severity": {
             "critical": 0,
             "high": 5,
@@ -3822,25 +3822,25 @@
           "unique_ids": 5
         },
         "trivy": {
-          "affected_packages": 46,
-          "findings": 254,
+          "affected_packages": 47,
+          "findings": 247,
           "fix_state": {
             "fixed": 11,
-            "not_fixed": 229,
+            "not_fixed": 222,
             "unknown": 0,
             "wont_fix": 14
           },
           "fixable": 11,
           "severity": {
             "critical": 1,
-            "high": 38,
-            "low": 91,
-            "medium": 113,
+            "high": 22,
+            "low": 99,
+            "medium": 115,
             "negligible": 0,
-            "unknown": 11
+            "unknown": 10
           },
           "status": "ok",
-          "unique_ids": 122
+          "unique_ids": 123
         }
       }
     },
@@ -3853,13 +3853,13 @@
         "files": {
           "attestation-manifests.json": "sha256:a62501c1a55f4053bdfeb5981744d3f972aa9726e0ecccbf99efc4c1a0fd48d6",
           "attestation-verification.json": "sha256:a1fb97d0adcef9a810327c3c006e8e6403eeb7c131dea5256638afa2995fa23a",
-          "grype-policy.json": "sha256:910dd7da6947d3112c170a650051fc27ea60444fdb74064f57876f6f747811be",
-          "grype.json": "sha256:ea432384e0aae8a5e08ef81a0ddcec9a082e8eb122e53597b841fe3c379a12dc",
+          "grype-policy.json": "sha256:505ffc5156a99a70aa9e4e899714e0d32c8708cf7a99f49c6806cae46927a980",
+          "grype.json": "sha256:0a2b9a5e23e377d18b7d497c2e08bf78f42341ab6e0825238a4bccda39721013",
           "index-manifest.json": "sha256:4eeb91f0b5fc8765cb587b6f5bc4fea89d3b74fd47a4562d95c3b6db6857c0e3",
           "resolve.json": "sha256:d411ec036275e4f0f53ab4d110a973af42cb5e801dd17b706feacc98cd5f3494",
           "signature-verification.json": "sha256:d59db25300b353c583dc5769843098ed730c12921e35c2aef70997a90ae98bb9",
           "syft.json": "sha256:4d798ed93b8d6dcfb15bc475d6e8e21945f86cd80eeaca2e9343c4232aad784c",
-          "trivy.json": "sha256:e77a1f7a5788a3a7ea281dbccd452fa8b08b75a49870876853397f2c9c2b7c4f"
+          "trivy.json": "sha256:5f57becb73b8f82ab70302f822720ab12c0eb356f79974bc58655d14b25e0c38"
         }
       },
       "hardening": {
@@ -3898,7 +3898,7 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 9.0,
+        "age_days": 13.6,
         "architecture": "amd64",
         "compressed_size_bytes": 28247960,
         "created": "2026-11-23T00:00:00Z",
@@ -3925,7 +3925,7 @@
       },
       "ref": "docker.io/library/debian:12-slim",
       "role": "upstream",
-      "run_id": "20261202T003803Z-debian-amd64",
+      "run_id": "20261206T143047Z-debian-amd64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -3954,24 +3954,24 @@
       "vulnerabilities": {
         "grype": {
           "affected_packages": 43,
-          "findings": 241,
+          "findings": 231,
           "fix_state": {
             "fixed": 11,
-            "not_fixed": 123,
+            "not_fixed": 112,
             "unknown": 0,
-            "wont_fix": 107
+            "wont_fix": 108
           },
           "fixable": 11,
           "severity": {
             "critical": 2,
-            "high": 52,
+            "high": 44,
             "low": 19,
-            "medium": 97,
+            "medium": 98,
             "negligible": 68,
-            "unknown": 3
+            "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 110
+          "unique_ids": 108
         },
         "grype_policy": {
           "affected_packages": 6,
@@ -3983,7 +3983,7 @@
             "wont_fix": 0
           },
           "fixable": 11,
-          "policy_ignored": 230,
+          "policy_ignored": 220,
           "severity": {
             "critical": 0,
             "high": 5,
@@ -3996,25 +3996,25 @@
           "unique_ids": 5
         },
         "trivy": {
-          "affected_packages": 46,
-          "findings": 254,
+          "affected_packages": 47,
+          "findings": 247,
           "fix_state": {
             "fixed": 11,
-            "not_fixed": 229,
+            "not_fixed": 222,
             "unknown": 0,
             "wont_fix": 14
           },
           "fixable": 11,
           "severity": {
             "critical": 1,
-            "high": 38,
-            "low": 91,
-            "medium": 113,
+            "high": 22,
+            "low": 99,
+            "medium": 115,
             "negligible": 0,
-            "unknown": 11
+            "unknown": 10
           },
           "status": "ok",
-          "unique_ids": 122
+          "unique_ids": 123
         }
       }
     },
@@ -4025,15 +4025,15 @@
       "evidence": {
         "dir": "images/debian-12/amd64/hardened-full",
         "files": {
-          "attestation-manifests.json": "sha256:d36b66ed39fe8cfed6adf357eb67bf6498ce4fa89d6a4900452a5170b744c0a9",
-          "attestation-verification.json": "sha256:286003e303491a2fcdfc6fd7bff0126f90b83b04944e02ad6e1209d4fe1f2f71",
-          "grype-policy.json": "sha256:8c0318344f75ed34d85db24d0de952d495aca65a468fa17ca1d6503266fb301f",
-          "grype.json": "sha256:7514e330a1708c9f902b9c7b07de68d0030eb24e324ae3d8b17720f9e9ae4571",
-          "index-manifest.json": "sha256:63b8c1a688fff3156e3083352201515fc64a6bd53f99daac99a0a2c6fdbfa6bd",
-          "resolve.json": "sha256:4f91e19e41e3832252bb52c37589061b3581bcacd837fad743f3a60b2b7481e3",
-          "signature-verification.json": "sha256:58fec7276bccc01ee5ed43fc8150074f23af881e34eeca4f03cce3e94b4c7473",
-          "syft.json": "sha256:e28542c3bd71b586935e4d478c2f10794b0d4bcd6073fc83ac3219ee18201708",
-          "trivy.json": "sha256:e814e306ef434decc910aabc6ac23bb176d79215e68c5febdd21ea83ebdb28be"
+          "attestation-manifests.json": "sha256:4b2f972b740a6fa1942fa2f07d7cb6e2264bb4a56dc05d96f2cf86c226c25547",
+          "attestation-verification.json": "sha256:f546f9b0b713dd16d46b45090f36d92a53c338f928065cf577f50d0ed8a71373",
+          "grype-policy.json": "sha256:d2acfa7c084bab9de01630311fd66e084e8534b61f82adb85c5f4814712f4885",
+          "grype.json": "sha256:c55430375cf4832425e9c3ea0d9479b17be73833c7499f168f07a5880124701c",
+          "index-manifest.json": "sha256:f340677563f8f2b8be3b20c36f1b6c032312a81ae488c550a50b54e622a3cff4",
+          "resolve.json": "sha256:4742e9b36bf0859c8e8877b7097ae74b9756b281ca2c77ba67b713d646115121",
+          "signature-verification.json": "sha256:8fcd0803988825220acbbdb582074f014ed8ea7abf91893f5242fc0ae639ab46",
+          "syft.json": "sha256:05b3cdf594b06be9f6644a2bda44b80a063930e2137414c35699b82eb1e9afe7",
+          "trivy.json": "sha256:ffc4efac1e4c42f5338fa1612b75a3f4c5a4e12030b54eb2e4dc376d4aa27226"
         }
       },
       "hardening": {
@@ -4059,20 +4059,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 2.0,
+        "age_days": 2.4,
         "architecture": "amd64",
-        "compressed_size_bytes": 32091436,
-        "created": "2026-11-30T00:00:00Z",
+        "compressed_size_bytes": 32091525,
+        "created": "2026-12-04T05:13:18Z",
         "default_user": "",
         "distro_id": "debian",
         "distro_version": "12",
-        "index_digest": "sha256:ac44f72e39ba78ddf0cca00455c0f6503dbf6aaf17d8e8f11794c3e788853e3e",
+        "index_digest": "sha256:46a049644453712928672766af8a59df64de0be19bd50b0a2480934ab021d179",
         "layer_count": 1,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:88576483fe5248192b0af07ccd7970f7fad132e911be358489bf30e1c11cb58e",
+        "platform_digest": "sha256:0f5bc2d1cd4e8ae50d17f1e42f4e360f18c0ee12481511f2107144b3d40ed619",
         "status": "ok",
-        "uncompressed_size_bytes": 81661536
+        "uncompressed_size_bytes": 81661532
       },
       "packages": {
         "application": 0,
@@ -4086,7 +4086,7 @@
       },
       "ref": "quay.io/iamenr0s/debian-hardened:12-full",
       "role": "hardened",
-      "run_id": "20261202T003803Z-debian-amd64",
+      "run_id": "20261206T143047Z-debian-amd64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -4121,24 +4121,24 @@
       "vulnerabilities": {
         "grype": {
           "affected_packages": 43,
-          "findings": 242,
+          "findings": 234,
           "fix_state": {
             "fixed": 0,
-            "not_fixed": 135,
+            "not_fixed": 126,
             "unknown": 0,
-            "wont_fix": 107
+            "wont_fix": 108
           },
           "fixable": 0,
           "severity": {
             "critical": 2,
-            "high": 53,
+            "high": 45,
             "low": 18,
-            "medium": 96,
+            "medium": 97,
             "negligible": 70,
-            "unknown": 3
+            "unknown": 2
           },
           "status": "ok",
-          "unique_ids": 111
+          "unique_ids": 110
         },
         "grype_policy": {
           "affected_packages": 0,
@@ -4150,7 +4150,7 @@
             "wont_fix": 0
           },
           "fixable": 0,
-          "policy_ignored": 242,
+          "policy_ignored": 234,
           "severity": {
             "critical": 0,
             "high": 0,
@@ -4163,25 +4163,25 @@
           "unique_ids": 0
         },
         "trivy": {
-          "affected_packages": 47,
-          "findings": 255,
+          "affected_packages": 48,
+          "findings": 250,
           "fix_state": {
             "fixed": 0,
-            "not_fixed": 241,
+            "not_fixed": 236,
             "unknown": 0,
             "wont_fix": 14
           },
           "fixable": 0,
           "severity": {
             "critical": 1,
-            "high": 32,
-            "low": 97,
-            "medium": 114,
+            "high": 16,
+            "low": 107,
+            "medium": 116,
             "negligible": 0,
-            "unknown": 11
+            "unknown": 10
           },
           "status": "ok",
-          "unique_ids": 123
+          "unique_ids": 125
         }
       }
     },
@@ -4192,15 +4192,15 @@
       "evidence": {
         "dir": "images/debian-12/amd64/hardened-micro",
         "files": {
-          "attestation-manifests.json": "sha256:b713c0556ab33397e7d9741dbd0234844ff2739ef34224e63231c0154a2de6f5",
-          "attestation-verification.json": "sha256:32dc92575c1ebf6fa0c57b94d04924010bedeca5bec533f613362af97d1d7b50",
-          "grype-policy.json": "sha256:48f195b442cc1bf739e1d0f567b8d6b6ef5887430cfd8cadc8419ca9d53afcfb",
-          "grype.json": "sha256:9df1a6c9302fbbe7007c793574f241e9ff2176e139df3140968a4a1d0b622a23",
-          "index-manifest.json": "sha256:38eeebf7b512bbbeb3715a472d0dec4b52ee020bc51a1901695673edf951de17",
-          "resolve.json": "sha256:246fb85add0851a9ac27316154e2d7252c0468a4836973c5837bd44d5b4e2b13",
-          "signature-verification.json": "sha256:fd49479ed3ea67eb3af89b1850029e32737e237d027522a33ab223b1b2b14ed9",
-          "syft.json": "sha256:e8e53153573f187460747e0dd367765fc753b8695fa06fc95f2ac12f5590ef3e",
-          "trivy.json": "sha256:4c7d680947a11984a5805dbf199d219da3e56b1948a756686010b5f740c31db7"
+          "attestation-manifests.json": "sha256:0779c24ed3a8cdb6c79eb15b093fa921718bf33f63f6a590579629875a20ab95",
+          "attestation-verification.json": "sha256:49f4903e4ffeebd2a91a9e0a57a871af28469132b62c9b6594903aac311f0c1b",
+          "grype-policy.json": "sha256:79dbb0329a0146cc7cfdff73244e8dcff0a767402e4725402b72ae9e651afabd",
+          "grype.json": "sha256:a85e3450fff11e140e23e2b6896f353c36e7988376e959a383ca2027c2bda5b8",
+          "index-manifest.json": "sha256:57a40e2af10ae6b6010ab3e587a95d7713d881418c8ce5070aeaf88d969f2d7d",
+          "resolve.json": "sha256:ed2eaa4467c7c6668c6eb203edbef6b76f279979acc1f70b8fe42b3079759e7a",
+          "signature-verification.json": "sha256:952f1a633d46d32d4bca2a59f1a3dd1b755fe313e35e9104a5878f1e65508c5b",
+          "syft.json": "sha256:8385769ce508a8d730b162af0f02db74bd9c9cab9c7be0802598acd7be9d0cf3",
+          "trivy.json": "sha256:0147cbae9300d9997f18e645e4cac8a18c4b1902bdbe5055475e652d3a6d2313"
         }
       },
       "hardening": {
@@ -4218,20 +4218,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 2.0,
+        "age_days": 2.4,
         "architecture": "amd64",
-        "compressed_size_bytes": 28835385,
-        "created": "2026-11-30T00:00:00Z",
+        "compressed_size_bytes": 28835299,
+        "created": "2026-12-04T05:13:18Z",
         "default_user": "65532:65532",
         "distro_id": "debian",
         "distro_version": "12",
-        "index_digest": "sha256:a0436eefa5ef06ded437424cda9eeff91600feb360e5edcaafa63b030910ad08",
+        "index_digest": "sha256:66165395a8e11d729523d4b9db955d4a289510bb8aeb73dcc4c17bef0e448ddf",
         "layer_count": 2,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:379ab956702c501b562fba815466eacaca202a815b37eac6a682e872f577974f",
+        "platform_digest": "sha256:ebb89c03e7d462c5660f96842aca23b594fabb69aa6382319296b46d3f22b09f",
         "status": "ok",
-        "uncompressed_size_bytes": 71732187
+        "uncompressed_size_bytes": 71732183
       },
       "packages": {
         "application": 0,
@@ -4245,7 +4245,7 @@
       },
       "ref": "quay.io/iamenr0s/debian-hardened:12-micro",
       "role": "hardened",
-      "run_id": "20261202T003803Z-debian-amd64",
+      "run_id": "20261206T143047Z-debian-amd64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -4280,24 +4280,24 @@
       "vulnerabilities": {
         "grype": {
           "affected_packages": 43,
-          "findings": 242,
+          "findings": 234,
           "fix_state": {
             "fixed": 0,
-            "not_fixed": 135,
+            "not_fixed": 126,
             "unknown": 0,
-            "wont_fix": 107
+            "wont_fix": 108
           },
           "fixable": 0,
           "severity": {
             "critical": 2,
-            "high": 53,
+            "high": 45,
             "low": 18,
-            "medium": 96,
+            "medium": 97,
             "negligible": 70,
-            "unknown": 3
+            "unknown": 2
           },
           "status": "ok",
-          "unique_ids": 111
+          "unique_ids": 110
         },
         "grype_policy": {
           "affected_packages": 0,
@@ -4309,7 +4309,7 @@
             "wont_fix": 0
           },
           "fixable": 0,
-          "policy_ignored": 242,
+          "policy_ignored": 234,
           "severity": {
             "critical": 0,
             "high": 0,
@@ -4322,25 +4322,25 @@
           "unique_ids": 0
         },
         "trivy": {
-          "affected_packages": 47,
-          "findings": 255,
+          "affected_packages": 48,
+          "findings": 250,
           "fix_state": {
             "fixed": 0,
-            "not_fixed": 241,
+            "not_fixed": 236,
             "unknown": 0,
             "wont_fix": 14
           },
           "fixable": 0,
           "severity": {
             "critical": 1,
-            "high": 32,
-            "low": 97,
-            "medium": 114,
+            "high": 16,
+            "low": 107,
+            "medium": 116,
             "negligible": 0,
-            "unknown": 11
+            "unknown": 10
           },
           "status": "ok",
-          "unique_ids": 123
+          "unique_ids": 125
         }
       }
     },
@@ -4353,13 +4353,13 @@
         "files": {
           "attestation-manifests.json": "sha256:b01c5eff37ba85ac5f1a3fa3ebccc50b79287791d15058a95ecc2387591d281a",
           "attestation-verification.json": "sha256:b2f3cb06947cbaf6a242b791b649bf605fd800b83d47cc2fe3570b4b5b1a30f3",
-          "grype-policy.json": "sha256:9e03ce7ef792afff83cd6643db5dc2d97ee0d5cd73101d631cb2b4f73df6f751",
-          "grype.json": "sha256:90d83ce9269451f851a9ac299e8519a1546f8599e4504fdb98cae056186a784e",
+          "grype-policy.json": "sha256:47c27551a286e7e07f8056495f249f88a88a4d611ef60a035f647ecade69d88b",
+          "grype.json": "sha256:34187c693231b80a50535ce1c1bf86e43e4f532f9f49d3eed7c39ca96a958cfc",
           "index-manifest.json": "sha256:6660bfcfde420722770526bf8e6569c758f77fe72f48cdc383561fe47b80d6a9",
           "resolve.json": "sha256:16eca8abae00b25a3d0bc80b9cfe1ca95af287298d99a6515694580befecbaaf",
           "signature-verification.json": "sha256:242bcb0719e71123bcab234dcb74d642b15bcde736da830528d72a5260fa3fa4",
           "syft.json": "sha256:6e539b5417c3de76635351631f32992476b86b340a95ba8068620eeca3fa71cd",
-          "trivy.json": "sha256:8099c115249ad6547543c6c6c99f6806e4d11e17b38bb271e8ed8a12ff6b7a3f"
+          "trivy.json": "sha256:104d1acaef737360fa7a94a30a2d720f0ff264856b7e1a89ba453a7a3f95e0c2"
         }
       },
       "hardening": {
@@ -4398,7 +4398,7 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 9.0,
+        "age_days": 13.6,
         "architecture": "arm64",
         "compressed_size_bytes": 48412261,
         "created": "2026-11-23T00:00:00Z",
@@ -4425,7 +4425,7 @@
       },
       "ref": "docker.io/library/debian:12",
       "role": "upstream",
-      "run_id": "20261202T003803Z-debian-arm64",
+      "run_id": "20261206T143047Z-debian-arm64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -4454,24 +4454,24 @@
       "vulnerabilities": {
         "grype": {
           "affected_packages": 43,
-          "findings": 241,
+          "findings": 231,
           "fix_state": {
             "fixed": 11,
-            "not_fixed": 123,
+            "not_fixed": 112,
             "unknown": 0,
-            "wont_fix": 107
+            "wont_fix": 108
           },
           "fixable": 11,
           "severity": {
             "critical": 2,
-            "high": 52,
+            "high": 44,
             "low": 19,
-            "medium": 97,
+            "medium": 98,
             "negligible": 68,
-            "unknown": 3
+            "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 110
+          "unique_ids": 108
         },
         "grype_policy": {
           "affected_packages": 6,
@@ -4483,7 +4483,7 @@
             "wont_fix": 0
           },
           "fixable": 11,
-          "policy_ignored": 230,
+          "policy_ignored": 220,
           "severity": {
             "critical": 0,
             "high": 5,
@@ -4496,25 +4496,25 @@
           "unique_ids": 5
         },
         "trivy": {
-          "affected_packages": 46,
-          "findings": 254,
+          "affected_packages": 47,
+          "findings": 247,
           "fix_state": {
             "fixed": 11,
-            "not_fixed": 229,
+            "not_fixed": 222,
             "unknown": 0,
             "wont_fix": 14
           },
           "fixable": 11,
           "severity": {
             "critical": 1,
-            "high": 38,
-            "low": 91,
-            "medium": 113,
+            "high": 22,
+            "low": 99,
+            "medium": 115,
             "negligible": 0,
-            "unknown": 11
+            "unknown": 10
           },
           "status": "ok",
-          "unique_ids": 122
+          "unique_ids": 123
         }
       }
     },
@@ -4527,13 +4527,13 @@
         "files": {
           "attestation-manifests.json": "sha256:87e4599a985fa1e0a0a45facd20483aaace4bbe56eb37fb9a1092e05f60e352d",
           "attestation-verification.json": "sha256:a1fb97d0adcef9a810327c3c006e8e6403eeb7c131dea5256638afa2995fa23a",
-          "grype-policy.json": "sha256:605f181240506a59857bccc33ef57c37bb63097636f9bf8cdf340d05188ecdfa",
-          "grype.json": "sha256:cf47c29d7a3dbb3ceaf0442bc155c1e9bb8366810284b2b072393a575edf1f36",
+          "grype-policy.json": "sha256:f199670a2eff1fac1c47084948f775a7187fe581670a83c94a9cf42e2ef0a396",
+          "grype.json": "sha256:622c57901f30727308dcfbace27d8e4c0bd7bf071569f49b0932e4a9e9ddb635",
           "index-manifest.json": "sha256:4eeb91f0b5fc8765cb587b6f5bc4fea89d3b74fd47a4562d95c3b6db6857c0e3",
           "resolve.json": "sha256:eb15ed406ce8e43c28c280301537852360b1efc62b4e08ed803c54b2e668d0c7",
           "signature-verification.json": "sha256:d59db25300b353c583dc5769843098ed730c12921e35c2aef70997a90ae98bb9",
           "syft.json": "sha256:2c4fea37e8eee0f52b951d7e7cf1a2b84c8a759c7999c5bbbff95f29cd0c8b35",
-          "trivy.json": "sha256:72527ae681c76c4df2cf9a9ed9c4698dd5c41abffc356f89b6d876846bd64266"
+          "trivy.json": "sha256:96bd5a9190b7548fa24e70adf0c021ed68e580a80c6c289fdb29e67b7bf10147"
         }
       },
       "hardening": {
@@ -4572,7 +4572,7 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 9.0,
+        "age_days": 13.6,
         "architecture": "arm64",
         "compressed_size_bytes": 28144305,
         "created": "2026-11-23T00:00:00Z",
@@ -4599,7 +4599,7 @@
       },
       "ref": "docker.io/library/debian:12-slim",
       "role": "upstream",
-      "run_id": "20261202T003803Z-debian-arm64",
+      "run_id": "20261206T143047Z-debian-arm64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -4628,24 +4628,24 @@
       "vulnerabilities": {
         "grype": {
           "affected_packages": 43,
-          "findings": 241,
+          "findings": 231,
           "fix_state": {
             "fixed": 11,
-            "not_fixed": 123,
+            "not_fixed": 112,
             "unknown": 0,
-            "wont_fix": 107
+            "wont_fix": 108
           },
           "fixable": 11,
           "severity": {
             "critical": 2,
-            "high": 52,
+            "high": 44,
             "low": 19,
-            "medium": 97,
+            "medium": 98,
             "negligible": 68,
-            "unknown": 3
+            "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 110
+          "unique_ids": 108
         },
         "grype_policy": {
           "affected_packages": 6,
@@ -4657,7 +4657,7 @@
             "wont_fix": 0
           },
           "fixable": 11,
-          "policy_ignored": 230,
+          "policy_ignored": 220,
           "severity": {
             "critical": 0,
             "high": 5,
@@ -4670,25 +4670,25 @@
           "unique_ids": 5
         },
         "trivy": {
-          "affected_packages": 46,
-          "findings": 254,
+          "affected_packages": 47,
+          "findings": 247,
           "fix_state": {
             "fixed": 11,
-            "not_fixed": 229,
+            "not_fixed": 222,
             "unknown": 0,
             "wont_fix": 14
           },
           "fixable": 11,
           "severity": {
             "critical": 1,
-            "high": 38,
-            "low": 91,
-            "medium": 113,
+            "high": 22,
+            "low": 99,
+            "medium": 115,
             "negligible": 0,
-            "unknown": 11
+            "unknown": 10
           },
           "status": "ok",
-          "unique_ids": 122
+          "unique_ids": 123
         }
       }
     },
@@ -4699,15 +4699,15 @@
       "evidence": {
         "dir": "images/debian-12/arm64/hardened-full",
         "files": {
-          "attestation-manifests.json": "sha256:6bb4ddecf85322c829dbf1f4e3194439a9d18f58ccf2a8256fb2e5b443b61e61",
-          "attestation-verification.json": "sha256:286003e303491a2fcdfc6fd7bff0126f90b83b04944e02ad6e1209d4fe1f2f71",
-          "grype-policy.json": "sha256:64419cf4355c8a4855cd74b838a22b24a2dde28985b30a1f68f5f615a0dda913",
-          "grype.json": "sha256:eaa5434144a1e336621deba8f4f77a28ffdaa8475a15bf101798d2aac47ead8f",
-          "index-manifest.json": "sha256:63b8c1a688fff3156e3083352201515fc64a6bd53f99daac99a0a2c6fdbfa6bd",
-          "resolve.json": "sha256:e508590da1be233bded6851f9dc044ca93bd5c5784249c4b26c0343733bd4523",
-          "signature-verification.json": "sha256:58fec7276bccc01ee5ed43fc8150074f23af881e34eeca4f03cce3e94b4c7473",
-          "syft.json": "sha256:3af4e12d5eca04038cd51e705916429aa00be85db5509b4fbffdd1c457211075",
-          "trivy.json": "sha256:b4d8ed3ce50b07e1c286d111c553580d42133d3989106328f062edb7a7ba7935"
+          "attestation-manifests.json": "sha256:c4713c4d5fdf2c459ba2ee3f1187c0845a1fafbf6c4d464854a45ff51e3daca9",
+          "attestation-verification.json": "sha256:f546f9b0b713dd16d46b45090f36d92a53c338f928065cf577f50d0ed8a71373",
+          "grype-policy.json": "sha256:673f83db9fc3dcda91768ce50793363f9a2de2da25ead3669e0e482735422fa0",
+          "grype.json": "sha256:67bee1616118d56b8dd2fb1432be9e4ecc4c0670db300d8a9ed992860fcabb31",
+          "index-manifest.json": "sha256:f340677563f8f2b8be3b20c36f1b6c032312a81ae488c550a50b54e622a3cff4",
+          "resolve.json": "sha256:16a75f7bcd6efd8d4b256dcd587469cd282f0c43e7a705620b4f9273bbcd44f0",
+          "signature-verification.json": "sha256:8fcd0803988825220acbbdb582074f014ed8ea7abf91893f5242fc0ae639ab46",
+          "syft.json": "sha256:068abfc05a575a709eaf617dccae2a890fb30cd5b35d6db44e78c81c75102ec4",
+          "trivy.json": "sha256:fb1bb1bc09be8be4061dbf81495025520f9cbcfbf3243c863743a73533087536"
         }
       },
       "hardening": {
@@ -4733,20 +4733,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 2.0,
+        "age_days": 2.4,
         "architecture": "arm64",
-        "compressed_size_bytes": 32008029,
-        "created": "2026-11-30T00:00:00Z",
+        "compressed_size_bytes": 32008307,
+        "created": "2026-12-04T05:13:18Z",
         "default_user": "",
         "distro_id": "debian",
         "distro_version": "12",
-        "index_digest": "sha256:ac44f72e39ba78ddf0cca00455c0f6503dbf6aaf17d8e8f11794c3e788853e3e",
+        "index_digest": "sha256:46a049644453712928672766af8a59df64de0be19bd50b0a2480934ab021d179",
         "layer_count": 1,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:1953fed4f800cb5e45f54b43584bc2086eef575a3641525dd0f4b41680b1062c",
+        "platform_digest": "sha256:54c194ebfb7e396060dfba0fc147b8ce649a9d774ff29dc97c4aade2ffa5d4e1",
         "status": "ok",
-        "uncompressed_size_bytes": 104025082
+        "uncompressed_size_bytes": 104025086
       },
       "packages": {
         "application": 0,
@@ -4760,7 +4760,7 @@
       },
       "ref": "quay.io/iamenr0s/debian-hardened:12-full",
       "role": "hardened",
-      "run_id": "20261202T003803Z-debian-arm64",
+      "run_id": "20261206T143047Z-debian-arm64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -4795,24 +4795,24 @@
       "vulnerabilities": {
         "grype": {
           "affected_packages": 43,
-          "findings": 242,
+          "findings": 234,
           "fix_state": {
             "fixed": 0,
-            "not_fixed": 135,
+            "not_fixed": 126,
             "unknown": 0,
-            "wont_fix": 107
+            "wont_fix": 108
           },
           "fixable": 0,
           "severity": {
             "critical": 2,
-            "high": 53,
+            "high": 45,
             "low": 18,
-            "medium": 96,
+            "medium": 97,
             "negligible": 70,
-            "unknown": 3
+            "unknown": 2
           },
           "status": "ok",
-          "unique_ids": 111
+          "unique_ids": 110
         },
         "grype_policy": {
           "affected_packages": 0,
@@ -4824,7 +4824,7 @@
             "wont_fix": 0
           },
           "fixable": 0,
-          "policy_ignored": 242,
+          "policy_ignored": 234,
           "severity": {
             "critical": 0,
             "high": 0,
@@ -4837,25 +4837,25 @@
           "unique_ids": 0
         },
         "trivy": {
-          "affected_packages": 47,
-          "findings": 255,
+          "affected_packages": 48,
+          "findings": 250,
           "fix_state": {
             "fixed": 0,
-            "not_fixed": 241,
+            "not_fixed": 236,
             "unknown": 0,
             "wont_fix": 14
           },
           "fixable": 0,
           "severity": {
             "critical": 1,
-            "high": 32,
-            "low": 97,
-            "medium": 114,
+            "high": 16,
+            "low": 107,
+            "medium": 116,
             "negligible": 0,
-            "unknown": 11
+            "unknown": 10
           },
           "status": "ok",
-          "unique_ids": 123
+          "unique_ids": 125
         }
       }
     },
@@ -4866,15 +4866,15 @@
       "evidence": {
         "dir": "images/debian-12/arm64/hardened-micro",
         "files": {
-          "attestation-manifests.json": "sha256:f982c85dcd79c55367d1eb995bd0571aa78c25ba0470b6ec1a34d2619b8c2f54",
-          "attestation-verification.json": "sha256:32dc92575c1ebf6fa0c57b94d04924010bedeca5bec533f613362af97d1d7b50",
-          "grype-policy.json": "sha256:cd348af2c235434c128848fb066f420daf4ef02a99f7eccfa57009f08a097167",
-          "grype.json": "sha256:c3843ab9c508407715c4e6ac8463af2b71e589e43bb972389147edc6c5513eef",
-          "index-manifest.json": "sha256:38eeebf7b512bbbeb3715a472d0dec4b52ee020bc51a1901695673edf951de17",
-          "resolve.json": "sha256:bdd7b265e22d106aa55f43eaaae440787a1a765ae27a87e7480df0064fe992a9",
-          "signature-verification.json": "sha256:fd49479ed3ea67eb3af89b1850029e32737e237d027522a33ab223b1b2b14ed9",
-          "syft.json": "sha256:e9a3d21ddf58f60f762ecb36b691f7e7f4c84db7a8b3a660fa388ae3bdb02e33",
-          "trivy.json": "sha256:6540d5bc2ca134ecad924f15d2e2d9b1a08609024811d0d4123a0db5583bb053"
+          "attestation-manifests.json": "sha256:a8260f4a643f3c883b0f56208c3d2140af20e64e1d7ce1723347ead36808e028",
+          "attestation-verification.json": "sha256:49f4903e4ffeebd2a91a9e0a57a871af28469132b62c9b6594903aac311f0c1b",
+          "grype-policy.json": "sha256:4e961de036a2e2656e064e4c2846a6ec5a2b99ca2788a5ce6f5360dc9953700f",
+          "grype.json": "sha256:cdca6bebf6edbb9c1cb6f1edf7eb9ce879a5d12a3d6cffe4ea2fc56668d8a704",
+          "index-manifest.json": "sha256:57a40e2af10ae6b6010ab3e587a95d7713d881418c8ce5070aeaf88d969f2d7d",
+          "resolve.json": "sha256:4925b0704073acfeacb68a0ea209ebfd8d0b5fe6ba56593ea6c218c341e9704c",
+          "signature-verification.json": "sha256:952f1a633d46d32d4bca2a59f1a3dd1b755fe313e35e9104a5878f1e65508c5b",
+          "syft.json": "sha256:2146ea9292334dd5cb8989e00d0d00afa686a14b66d821346c028f2c96cf297c",
+          "trivy.json": "sha256:e8c8960a8ed1182de946c127ebeac97fbba5fd65039cf98ccdf9b5da1c25fcba"
         }
       },
       "hardening": {
@@ -4892,20 +4892,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 2.0,
+        "age_days": 2.4,
         "architecture": "arm64",
-        "compressed_size_bytes": 28785984,
-        "created": "2026-11-30T00:00:00Z",
+        "compressed_size_bytes": 28786117,
+        "created": "2026-12-04T05:13:18Z",
         "default_user": "65532:65532",
         "distro_id": "debian",
         "distro_version": "12",
-        "index_digest": "sha256:a0436eefa5ef06ded437424cda9eeff91600feb360e5edcaafa63b030910ad08",
+        "index_digest": "sha256:66165395a8e11d729523d4b9db955d4a289510bb8aeb73dcc4c17bef0e448ddf",
         "layer_count": 2,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:5a07be36504fbfe5389414af9f27c4e1202224f7377b479e5e4ef9fd8108daaa",
+        "platform_digest": "sha256:0622e1578c363e3afc1b82664b3955ff36f485eed8499c28f46ce35ae81d7b4a",
         "status": "ok",
-        "uncompressed_size_bytes": 92974044
+        "uncompressed_size_bytes": 92974048
       },
       "packages": {
         "application": 0,
@@ -4919,7 +4919,7 @@
       },
       "ref": "quay.io/iamenr0s/debian-hardened:12-micro",
       "role": "hardened",
-      "run_id": "20261202T003803Z-debian-arm64",
+      "run_id": "20261206T143047Z-debian-arm64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -4954,24 +4954,24 @@
       "vulnerabilities": {
         "grype": {
           "affected_packages": 43,
-          "findings": 242,
+          "findings": 234,
           "fix_state": {
             "fixed": 0,
-            "not_fixed": 135,
+            "not_fixed": 126,
             "unknown": 0,
-            "wont_fix": 107
+            "wont_fix": 108
           },
           "fixable": 0,
           "severity": {
             "critical": 2,
-            "high": 53,
+            "high": 45,
             "low": 18,
-            "medium": 96,
+            "medium": 97,
             "negligible": 70,
-            "unknown": 3
+            "unknown": 2
           },
           "status": "ok",
-          "unique_ids": 111
+          "unique_ids": 110
         },
         "grype_policy": {
           "affected_packages": 0,
@@ -4983,7 +4983,7 @@
             "wont_fix": 0
           },
           "fixable": 0,
-          "policy_ignored": 242,
+          "policy_ignored": 234,
           "severity": {
             "critical": 0,
             "high": 0,
@@ -4996,25 +4996,25 @@
           "unique_ids": 0
         },
         "trivy": {
-          "affected_packages": 47,
-          "findings": 255,
+          "affected_packages": 48,
+          "findings": 250,
           "fix_state": {
             "fixed": 0,
-            "not_fixed": 241,
+            "not_fixed": 236,
             "unknown": 0,
             "wont_fix": 14
           },
           "fixable": 0,
           "severity": {
             "critical": 1,
-            "high": 32,
-            "low": 97,
-            "medium": 114,
+            "high": 16,
+            "low": 107,
+            "medium": 116,
             "negligible": 0,
-            "unknown": 11
+            "unknown": 10
           },
           "status": "ok",
-          "unique_ids": 123
+          "unique_ids": 125
         }
       }
     },
@@ -5027,13 +5027,13 @@
         "files": {
           "attestation-manifests.json": "sha256:91cc7a5ce63146f2227fe605b916b91a7b92ca823f37583544752487a283e8c6",
           "attestation-verification.json": "sha256:574b3caad66183cc1886d353e5e9cd5b872b110c16b7ad7a8faecd8d11e7dae7",
-          "grype-policy.json": "sha256:0e097c0a8952394c641ac410b3ac19e1ce8b413c708e1a8b4982597dc1bd786f",
-          "grype.json": "sha256:b8eb5a7e4f353b26d8487364ee9eabc1efe1d8f5741e8927f5562f64b13410dd",
+          "grype-policy.json": "sha256:e4c708cbab18deac7b51cac391282ea0135f7477e12ee96f00e9bc7082e0f1a1",
+          "grype.json": "sha256:d9de9a9f098ee1ae6175e9aeb5eeb27f669210a77e07a4ed6e7bf20f2c2bcf0f",
           "index-manifest.json": "sha256:37d06bc05573278c08793929144f74402f36cbb184b6a195b9d8939fd0329c06",
           "resolve.json": "sha256:c21244c8cea3b1ca96eef1448fcad6c98d0cc0f6c463d4c7ccfbb6b8b71b9b8c",
           "signature-verification.json": "sha256:a3eecba5a4e37ef29feb877ebba075a8f416a51596cb70d123f79c37797365a5",
           "syft.json": "sha256:7c20c250d808372740679152939f1f1585a01d4583333348c8849255be326fb3",
-          "trivy.json": "sha256:754c8fb5aaeffcb96d594adc1fde70563c2ea09ab3b8ecfaf63612b07c52cf4e"
+          "trivy.json": "sha256:7f5900ece1777b059b7c296bcbb7a6dc77d7e42ceff4ec062aec3b60378cd163"
         }
       },
       "hardening": {
@@ -5072,7 +5072,7 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 29.2,
+        "age_days": 33.7,
         "architecture": "amd64",
         "compressed_size_bytes": 69801374,
         "created": "2026-11-02T20:43:44.182986066Z",
@@ -5099,7 +5099,7 @@
       },
       "ref": "docker.io/library/fedora:44",
       "role": "upstream",
-      "run_id": "20261202T003803Z-fedora-amd64",
+      "run_id": "20261206T143047Z-fedora-amd64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -5130,47 +5130,47 @@
       "version": "44",
       "vulnerabilities": {
         "grype": {
-          "affected_packages": 11,
-          "findings": 40,
+          "affected_packages": 17,
+          "findings": 64,
           "fix_state": {
-            "fixed": 40,
+            "fixed": 64,
             "not_fixed": 0,
             "unknown": 0,
             "wont_fix": 0
           },
-          "fixable": 40,
+          "fixable": 64,
           "severity": {
             "critical": 0,
-            "high": 31,
+            "high": 51,
             "low": 0,
-            "medium": 9,
+            "medium": 13,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 25
+          "unique_ids": 47
         },
         "grype_policy": {
-          "affected_packages": 11,
-          "findings": 40,
+          "affected_packages": 17,
+          "findings": 50,
           "fix_state": {
-            "fixed": 40,
+            "fixed": 50,
             "not_fixed": 0,
             "unknown": 0,
             "wont_fix": 0
           },
-          "fixable": 40,
-          "policy_ignored": 0,
+          "fixable": 50,
+          "policy_ignored": 14,
           "severity": {
             "critical": 0,
-            "high": 31,
+            "high": 37,
             "low": 0,
-            "medium": 9,
+            "medium": 13,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 25
+          "unique_ids": 33
         },
         "trivy": {
           "reason": "trivy does not scan OS family 'fedora' (no os-pkgs result)",
@@ -5186,14 +5186,14 @@
         "dir": "images/fedora-44/amd64/upstream-minimal",
         "files": {
           "attestation-manifests.json": "sha256:37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-          "attestation-verification.json": "sha256:5e880a56eb2fdc01240bf8424d81e2560add3292fecaedfe7cfc31261d50ce0f",
-          "grype-policy.json": "sha256:db672557582c19c4e6a55fa97f5371a0eb02c9456b4d461bc4e8b37d69ed2db0",
-          "grype.json": "sha256:16e75978162f6216727c387ccef1078796b6484581b980b3a353541d564af551",
-          "index-manifest.json": "sha256:6ac0f8f26c433c2aedb63a132346c4732c953477e2493655094325559029ca4d",
-          "resolve.json": "sha256:9602cd410d5e5fd9b592b30eb971726fd69513caef64242febc14f9706c3d35c",
-          "signature-verification.json": "sha256:60bb0355bb99beff2bb7388d23d3214f0b9f56b79473b72942992e9edc380026",
-          "syft.json": "sha256:fabf6725624f0abcb9a103813ae8abcfb22078ab4b86b6f8620a206eef04743a",
-          "trivy.json": "sha256:8790a3570b1ccd55cdcc2e44c1016b2b1b232801f5f6ca22868c707a7a641d0e"
+          "attestation-verification.json": "sha256:88dc8d4a1bdeea708432c0cb35912874f97a180ab550367b1a66c3c73efd99f6",
+          "grype-policy.json": "sha256:ef2ba713f3ff19c65f3630d7bc2a4ba5c48c13c6101e7447c35c1439e3e3d9f9",
+          "grype.json": "sha256:fa47644f2e452aa223ecaa54c85c94f8715b7489fb4af99d01a7d5ca53f5d75f",
+          "index-manifest.json": "sha256:1e1106c2d54d7cf28f55c71ea40893c4455bd124dc8268260f3c99fefbd7233c",
+          "resolve.json": "sha256:714a124d3b251f123b65a0ea5f36aa3695e1aeeaf78fc003aff0ad6e036ff094",
+          "signature-verification.json": "sha256:90c2a984d59c1d2cd688145fbd011b46ab303f04a564453768b89999cabde07d",
+          "syft.json": "sha256:7e23e1cc5fe1c81ec0c6c3c7618dbfaf09a1e5fd84fddfb3ca4f4b1fc48b2363",
+          "trivy.json": "sha256:80f174e41732dd4e8cf02c44182d0b186f22d27deb0effb401b7473ca03f706b"
         }
       },
       "hardening": {
@@ -5229,20 +5229,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 0.8,
+        "age_days": 0.4,
         "architecture": "amd64",
-        "compressed_size_bytes": 56750819,
-        "created": "2026-12-01T05:48:25.009725007Z",
+        "compressed_size_bytes": 56826123,
+        "created": "2026-12-06T05:47:42.057129648Z",
         "default_user": "",
         "distro_id": "fedora",
         "distro_version": "44",
-        "index_digest": "sha256:1956220f20833c1624c788204553588b0836c67b86ea0385f9e14201dbfa6852",
+        "index_digest": "sha256:57ca2de63560313c0abc99fcd2bccb0cd3df64014ab70120ee5303f2f084ad42",
         "layer_count": 1,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:1b26ff37e2dc50716f19a48be0e8b8f54abcde2d8a45bfcd96835aa79f6453ca",
+        "platform_digest": "sha256:103b5372641838dd4022797a8094b80522c641b4299ff4985086fd62e24090b0",
         "status": "ok",
-        "uncompressed_size_bytes": 137828268
+        "uncompressed_size_bytes": 137985723
       },
       "packages": {
         "application": 0,
@@ -5256,7 +5256,7 @@
       },
       "ref": "registry.fedoraproject.org/fedora-minimal:44",
       "role": "upstream",
-      "run_id": "20261202T003803Z-fedora-amd64",
+      "run_id": "20261206T143047Z-fedora-amd64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -5337,15 +5337,15 @@
       "evidence": {
         "dir": "images/fedora-44/amd64/hardened-full",
         "files": {
-          "attestation-manifests.json": "sha256:bd82df046f7693b88922fac6e645a10d1203961514c9e07187b1e417d6dba118",
-          "attestation-verification.json": "sha256:56355b7a54553c5ea1366950262078549516a72bac0879d80a1b4e9defb74844",
-          "grype-policy.json": "sha256:9e382adb9e4820cb78817675b4e287807316376dec8e31ba68be9e3ec650fbda",
-          "grype.json": "sha256:7ee9a9152de1aa78bf7929f2a8f74022be0ecc6e0baa41692e66a8af50e127a6",
-          "index-manifest.json": "sha256:a92b64e45ef3d64b1756f9f735752d501304cb8ae5f840926054cc3297fb760c",
-          "resolve.json": "sha256:111b1e1acbec317839521ea4bb3aa0dc74408a145ba7e002568a6ea340beecb3",
-          "signature-verification.json": "sha256:aa6264aaeb13ff4399932de55bcb46078cdf197f35052d5d47c010ee31a6d457",
-          "syft.json": "sha256:409699137008a5960de5f3eb33e519bd568a027c02b90725cc39224c29eb7a52",
-          "trivy.json": "sha256:f521ada71abbbd7c4bace3199c523c7d66f7e70819066577991da6893fe56628"
+          "attestation-manifests.json": "sha256:6b2671474bcfb50fe1ac9138a5520103427b53aa09e1abbb12269417c4fc9b7a",
+          "attestation-verification.json": "sha256:4187fd21b5cf81c644a71f663dd0623ce6fec95922bc5eba6434c04d09a0dc73",
+          "grype-policy.json": "sha256:ae5706f4c61692f090d0a4ec3e7538c1eda332bf902ab765c87fc39f11dfb62b",
+          "grype.json": "sha256:9b4ceff83225e69dcd27d2927013357ba72ccad7de200dd2420e51d1b7d8eca4",
+          "index-manifest.json": "sha256:ccd7b288b80564a707bdd9efe8a2701f3c9b5c91d9c20ed6f9a84f0980a81fd6",
+          "resolve.json": "sha256:93e9b76f3e3542dd7888aa77cba5cbe203341d9f600bf26f17cd5ba5af39245a",
+          "signature-verification.json": "sha256:8075aba58a71a5bb4cd1bf1a0bde2cff1c17b9349190ec4a9b2192181cc4bcad",
+          "syft.json": "sha256:171224881edbf6f611164800fe45c6d3d8ced4999ae75c1fc02d3759a32a908b",
+          "trivy.json": "sha256:b1992b93c2db193dc25f0395cc465637f17a527110a534eb4e263acb43993efd"
         }
       },
       "hardening": {
@@ -5372,20 +5372,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 0.0,
+        "age_days": 0.2,
         "architecture": "amd64",
-        "compressed_size_bytes": 38469803,
-        "created": "2026-12-01T23:49:28.605280582Z",
+        "compressed_size_bytes": 38481011,
+        "created": "2026-12-06T10:17:54.337111517Z",
         "default_user": "",
         "distro_id": "fedora",
         "distro_version": "44",
-        "index_digest": "sha256:d2b4400fc90cd3d3c1e8cedcfafd711e4a8b8a27f472a27ffcf69dc4efcee18a",
+        "index_digest": "sha256:fdd9ef16adb4ccc8f19e01b39eafff19eca748a2a8ec48da43f6ae1f85154198",
         "layer_count": 1,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:525d2a61ca761a59b3655ace1d80778aa80ddae37288db654db385d788d43af8",
+        "platform_digest": "sha256:6a68f8fcf7c2102dce582708063f7f578452eaeda6f396f71f59577d0bf3d1c3",
         "status": "ok",
-        "uncompressed_size_bytes": 90322875
+        "uncompressed_size_bytes": 90299873
       },
       "packages": {
         "application": 0,
@@ -5399,7 +5399,7 @@
       },
       "ref": "quay.io/iamenr0s/fedora-hardened:44-full",
       "role": "hardened",
-      "run_id": "20261202T003803Z-fedora-amd64",
+      "run_id": "20261206T143047Z-fedora-amd64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -5488,15 +5488,15 @@
       "evidence": {
         "dir": "images/fedora-44/amd64/hardened-micro",
         "files": {
-          "attestation-manifests.json": "sha256:4a928f5bd993ad41209c664568a58403e49ed183aa7518eaacbae2a0dbe01bd6",
-          "attestation-verification.json": "sha256:80eef1c6af71863770d1a4de526a0496fe34c054ae16a43f4aaee33c365eeed0",
-          "grype-policy.json": "sha256:229d1125540b9cd66df5f97e392d5d5ad4ed8c38de69c3015de3f6cafa355cf9",
-          "grype.json": "sha256:319192fe99b38fb1bf8fa55bdfc540f63c18cbbf5d4b3563c2ba43398b7cca71",
-          "index-manifest.json": "sha256:59bf53f50bc3427839f4cec9fb30d97007e812991398d15f6a4c1b5cded813d3",
-          "resolve.json": "sha256:5fbcc674ac5b5989abcebe28a7d87c599877e7e8d3d2e95e2efa0624a5ce54fd",
-          "signature-verification.json": "sha256:e621fe95f8882088333ad52ae4f2e63cbe626f03532d231cc928da7c2a6787be",
-          "syft.json": "sha256:fcfe1885251eac1681cc577f8f6194bcb73a12ea999d556e0d9666badb13f6a7",
-          "trivy.json": "sha256:52a6ae39827e928c92f84d515552b9ae9cd3799657ae18e10e64d8b4bfc5c178"
+          "attestation-manifests.json": "sha256:ee20a6797f501556d3a25ea57451622342b8a0e7e439cedcacb2c7d700d7dd81",
+          "attestation-verification.json": "sha256:573029085f9df9b368740f6d8bbfb70cc60f36318f17e43e0c6cd85612bb19ce",
+          "grype-policy.json": "sha256:46bc559c08ea8a3624a9262698eb7162fa8b26405dbdfadcfa1dc600984c3348",
+          "grype.json": "sha256:e436f171faf2e0b332a10a6d78b071bc971bec73202004e69bb49d2e75b2e126",
+          "index-manifest.json": "sha256:1bb154f8ee026f976913e181b3890c007d91b3fc5505a5210b47b706c77e0728",
+          "resolve.json": "sha256:d0ddfc2289aae9dd05530ca7cb8a618a45715477e38aef214ea6c36dd3be253f",
+          "signature-verification.json": "sha256:750128295c1550c7b8856c9cf1351f97f17d5e6d914dd28e6892234cc2092e11",
+          "syft.json": "sha256:32434165b0622c4e4e423e70f6d85f203c27b1053c710c675800bcaeeb72d09d",
+          "trivy.json": "sha256:4e57d7e7188760b5b5f9917ff72d60534b2576347a779ae3469ae67c15a2178e"
         }
       },
       "hardening": {
@@ -5514,20 +5514,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 0.0,
+        "age_days": 0.2,
         "architecture": "amd64",
-        "compressed_size_bytes": 36880135,
-        "created": "2026-12-01T23:57:46.788552745Z",
+        "compressed_size_bytes": 36893764,
+        "created": "2026-12-06T10:18:03.614162914Z",
         "default_user": "65532:65532",
         "distro_id": "fedora",
         "distro_version": "44",
-        "index_digest": "sha256:7494ddfd49474312a83a079b461381f784ce7f54a173d95082cf24f6d6c99b24",
+        "index_digest": "sha256:74727a352a21c2651d4ff4408223c3dd9b3d8315916aec8c3be12b52b9742c99",
         "layer_count": 2,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:15be85f62c249c7deac325b534deed2a14ea52ce157dbc61e9bddde851faf8aa",
+        "platform_digest": "sha256:401eea27eb9a6e57809a44eb7cf8730893f2d483730f95acf3b4390fb4d38c25",
         "status": "ok",
-        "uncompressed_size_bytes": 86689529
+        "uncompressed_size_bytes": 86664475
       },
       "packages": {
         "application": 0,
@@ -5541,7 +5541,7 @@
       },
       "ref": "quay.io/iamenr0s/fedora-hardened:44-micro",
       "role": "hardened",
-      "run_id": "20261202T003803Z-fedora-amd64",
+      "run_id": "20261206T143047Z-fedora-amd64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -5632,13 +5632,13 @@
         "files": {
           "attestation-manifests.json": "sha256:d496538ccc731386124f7f278ccf7688a19b99a75debb591614a57414ff4eb89",
           "attestation-verification.json": "sha256:574b3caad66183cc1886d353e5e9cd5b872b110c16b7ad7a8faecd8d11e7dae7",
-          "grype-policy.json": "sha256:09df0f3711bad37c6d7b17f87d327b3fb52328f34d9fca3fd6d13b55301c3365",
-          "grype.json": "sha256:28a7006857f538ab93849595d2f3d710ffbde0bf6b089a3ea61f2186bbc749cb",
+          "grype-policy.json": "sha256:02bf73b8905ac5abebac36165f9b343714639699ab04a3e4472ab29a370352bc",
+          "grype.json": "sha256:a06541a6ee49ed5265644eed0b7c3beeeeac892de73e3632861473635c3d26de",
           "index-manifest.json": "sha256:37d06bc05573278c08793929144f74402f36cbb184b6a195b9d8939fd0329c06",
           "resolve.json": "sha256:f2f1abf7b4ce54d663b8ee4aa5296ae911ece943c6b8cebe30e1a3fcd1207ec8",
           "signature-verification.json": "sha256:a3eecba5a4e37ef29feb877ebba075a8f416a51596cb70d123f79c37797365a5",
           "syft.json": "sha256:bf55b0d24af99f5e08a749c2936b69e9fd462d0e6625447d47b8d461fe35ee0c",
-          "trivy.json": "sha256:eb987ab311b306217e99deb643114146f537896626c4e64f4b1c22bcdcb32684"
+          "trivy.json": "sha256:a13c7d923654920d30e7057c3a8c40f224b643ac7a30df2ae56f569071c61e99"
         }
       },
       "hardening": {
@@ -5677,7 +5677,7 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 29.2,
+        "age_days": 33.7,
         "architecture": "arm64",
         "compressed_size_bytes": 66179866,
         "created": "2026-11-02T20:43:38.83451182Z",
@@ -5704,7 +5704,7 @@
       },
       "ref": "docker.io/library/fedora:44",
       "role": "upstream",
-      "run_id": "20261202T003803Z-fedora-arm64",
+      "run_id": "20261206T143047Z-fedora-arm64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -5735,47 +5735,47 @@
       "version": "44",
       "vulnerabilities": {
         "grype": {
-          "affected_packages": 11,
-          "findings": 40,
+          "affected_packages": 17,
+          "findings": 64,
           "fix_state": {
-            "fixed": 40,
+            "fixed": 64,
             "not_fixed": 0,
             "unknown": 0,
             "wont_fix": 0
           },
-          "fixable": 40,
+          "fixable": 64,
           "severity": {
             "critical": 0,
-            "high": 31,
+            "high": 51,
             "low": 0,
-            "medium": 9,
+            "medium": 13,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 25
+          "unique_ids": 47
         },
         "grype_policy": {
-          "affected_packages": 11,
-          "findings": 40,
+          "affected_packages": 17,
+          "findings": 50,
           "fix_state": {
-            "fixed": 40,
+            "fixed": 50,
             "not_fixed": 0,
             "unknown": 0,
             "wont_fix": 0
           },
-          "fixable": 40,
-          "policy_ignored": 0,
+          "fixable": 50,
+          "policy_ignored": 14,
           "severity": {
             "critical": 0,
-            "high": 31,
+            "high": 37,
             "low": 0,
-            "medium": 9,
+            "medium": 13,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 25
+          "unique_ids": 33
         },
         "trivy": {
           "reason": "trivy does not scan OS family 'fedora' (no os-pkgs result)",
@@ -5791,14 +5791,14 @@
         "dir": "images/fedora-44/arm64/upstream-minimal",
         "files": {
           "attestation-manifests.json": "sha256:37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-          "attestation-verification.json": "sha256:5e880a56eb2fdc01240bf8424d81e2560add3292fecaedfe7cfc31261d50ce0f",
-          "grype-policy.json": "sha256:5b8cb858c6346e3c5dbdd7308ec1ca452906c87ca958de1ac2f2bfbe1cfb68a3",
-          "grype.json": "sha256:7da76a3594e2c3d23d87b80a1a1f26c2ab721578a80b43356f88843f1caf2e92",
-          "index-manifest.json": "sha256:6ac0f8f26c433c2aedb63a132346c4732c953477e2493655094325559029ca4d",
-          "resolve.json": "sha256:1819843aa1559e938b4a386beff7fdcfcf71299d5581729694ff1ab01d782f66",
-          "signature-verification.json": "sha256:60bb0355bb99beff2bb7388d23d3214f0b9f56b79473b72942992e9edc380026",
-          "syft.json": "sha256:448dbc26aca9d4c654dc049860db85a45494d83838c5f09ffd157269517f7dc1",
-          "trivy.json": "sha256:1d414bdadc643fa26c3dd081c7b33fd37ef16f4a1e41895d8d1b04b6078047b2"
+          "attestation-verification.json": "sha256:88dc8d4a1bdeea708432c0cb35912874f97a180ab550367b1a66c3c73efd99f6",
+          "grype-policy.json": "sha256:7e97ff2ff2c475c7d3e7c96e11c69e1d607682a862a0e109aaebaf23d2167e74",
+          "grype.json": "sha256:9e624bf89c8a3ea5263c8cb64be4ebf02b4ecf3a99b645ba709dca91713cae60",
+          "index-manifest.json": "sha256:1e1106c2d54d7cf28f55c71ea40893c4455bd124dc8268260f3c99fefbd7233c",
+          "resolve.json": "sha256:501d45699e3e79c7bda2e0eb78a4b380aab653617ddbf2bf23650aac426d21c4",
+          "signature-verification.json": "sha256:90c2a984d59c1d2cd688145fbd011b46ab303f04a564453768b89999cabde07d",
+          "syft.json": "sha256:3530b66a94069eafa22af56ca6d17c313f571a4b937040840faaf3ea73bb8b0c",
+          "trivy.json": "sha256:a340eb5a1518d42e24a124cd7c301165591e46a7269742938b0ae2ec703035a9"
         }
       },
       "hardening": {
@@ -5834,20 +5834,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 0.8,
+        "age_days": 0.4,
         "architecture": "arm64",
-        "compressed_size_bytes": 53116521,
-        "created": "2026-12-01T05:48:25.791192969Z",
+        "compressed_size_bytes": 53216709,
+        "created": "2026-12-06T05:47:40.847952856Z",
         "default_user": "",
         "distro_id": "fedora",
         "distro_version": "44",
-        "index_digest": "sha256:1956220f20833c1624c788204553588b0836c67b86ea0385f9e14201dbfa6852",
+        "index_digest": "sha256:57ca2de63560313c0abc99fcd2bccb0cd3df64014ab70120ee5303f2f084ad42",
         "layer_count": 1,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:245272f879e94c1c9cca475b67082cb9adb735cff294af2214c78c4e4e980ea5",
+        "platform_digest": "sha256:c6191aaa524d660486131c2e40ca522594bc3bdde476c930d0863f8c462d973d",
         "status": "ok",
-        "uncompressed_size_bytes": 142820696
+        "uncompressed_size_bytes": 142986978
       },
       "packages": {
         "application": 0,
@@ -5861,7 +5861,7 @@
       },
       "ref": "registry.fedoraproject.org/fedora-minimal:44",
       "role": "upstream",
-      "run_id": "20261202T003803Z-fedora-arm64",
+      "run_id": "20261206T143047Z-fedora-arm64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -5942,15 +5942,15 @@
       "evidence": {
         "dir": "images/fedora-44/arm64/hardened-full",
         "files": {
-          "attestation-manifests.json": "sha256:bfa0e3faa5fb68bece811a2ed63eb5e6756682cf35fea1427acc9fbb22c3a896",
-          "attestation-verification.json": "sha256:56355b7a54553c5ea1366950262078549516a72bac0879d80a1b4e9defb74844",
-          "grype-policy.json": "sha256:13a037f0014b0b21f385c0d98d3cdbca37f5e2058025ee6378f6753e5212f629",
-          "grype.json": "sha256:0eb7bd6cf9552a78d72faa6abcfa776316a59d6b18a254fa3d2ff9b4f94ef091",
-          "index-manifest.json": "sha256:a92b64e45ef3d64b1756f9f735752d501304cb8ae5f840926054cc3297fb760c",
-          "resolve.json": "sha256:24f0c9917e8b46d60f098ae433a2b5187e4979a17c7a5278fdfe01232f0ca168",
-          "signature-verification.json": "sha256:aa6264aaeb13ff4399932de55bcb46078cdf197f35052d5d47c010ee31a6d457",
-          "syft.json": "sha256:4e713364b8b2f5ab2b52691ff92a73cb0650499ed008f82dd7b2fc365a81eff3",
-          "trivy.json": "sha256:1aeca71a4f16f9a1823c1edbddbc15cc4090a23d380e673a5b7d7c53b504a43e"
+          "attestation-manifests.json": "sha256:12d26217642eb4ff0547dcf5f53b4801628aa696e1e34a17de6ca6641cfb60f0",
+          "attestation-verification.json": "sha256:4187fd21b5cf81c644a71f663dd0623ce6fec95922bc5eba6434c04d09a0dc73",
+          "grype-policy.json": "sha256:cbeea37ae6295830fb1b80e3d0867c81bbd47cc77432ce8ff8fdf9b584e11efb",
+          "grype.json": "sha256:9c1c275bd63d7b22ebf2e7ab11c08a50d8e55170f371544c86977a6e81454caf",
+          "index-manifest.json": "sha256:ccd7b288b80564a707bdd9efe8a2701f3c9b5c91d9c20ed6f9a84f0980a81fd6",
+          "resolve.json": "sha256:f9a262392c7aef23df1fdf4cab2ba90213e4a646628a9349a64629031af68beb",
+          "signature-verification.json": "sha256:8075aba58a71a5bb4cd1bf1a0bde2cff1c17b9349190ec4a9b2192181cc4bcad",
+          "syft.json": "sha256:0cc7a98c2e264cd95f96e4463b26d8280aeeda13f380d8834373027c0cfa6e32",
+          "trivy.json": "sha256:48cbee2a25595058d043c9c2506ad2dbf47b633a76313b5d98901e4620a2ff6a"
         }
       },
       "hardening": {
@@ -5977,20 +5977,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 0.0,
+        "age_days": 0.2,
         "architecture": "arm64",
-        "compressed_size_bytes": 35412253,
-        "created": "2026-12-01T23:55:40.897681488Z",
+        "compressed_size_bytes": 35420204,
+        "created": "2026-12-06T10:22:39.227511288Z",
         "default_user": "",
         "distro_id": "fedora",
         "distro_version": "44",
-        "index_digest": "sha256:d2b4400fc90cd3d3c1e8cedcfafd711e4a8b8a27f472a27ffcf69dc4efcee18a",
+        "index_digest": "sha256:fdd9ef16adb4ccc8f19e01b39eafff19eca748a2a8ec48da43f6ae1f85154198",
         "layer_count": 1,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:7a78e299f5948e6ef7788d0b4972a1d323c1e4ea826b1f378a1fc3e2a6503f17",
+        "platform_digest": "sha256:18f23ec69e701d9e3756f0c0edda17031989b7f9cd79703ce03d23ff2fc1c976",
         "status": "ok",
-        "uncompressed_size_bytes": 90367613
+        "uncompressed_size_bytes": 90358709
       },
       "packages": {
         "application": 0,
@@ -6004,7 +6004,7 @@
       },
       "ref": "quay.io/iamenr0s/fedora-hardened:44-full",
       "role": "hardened",
-      "run_id": "20261202T003803Z-fedora-arm64",
+      "run_id": "20261206T143047Z-fedora-arm64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -6093,15 +6093,15 @@
       "evidence": {
         "dir": "images/fedora-44/arm64/hardened-micro",
         "files": {
-          "attestation-manifests.json": "sha256:6d8e1478d8101bfc70539e5407f3c61744f2b29594127eaa7641a0cef1fb3bd2",
-          "attestation-verification.json": "sha256:80eef1c6af71863770d1a4de526a0496fe34c054ae16a43f4aaee33c365eeed0",
-          "grype-policy.json": "sha256:1e09d8a518b49e69f17c96ca5a0abdb86b89626cb87ffc0d79b85ec2b058f9a1",
-          "grype.json": "sha256:90c037ad84c387a68854fda3035d2f48096c00e001ecf2e57171b90a84a94297",
-          "index-manifest.json": "sha256:59bf53f50bc3427839f4cec9fb30d97007e812991398d15f6a4c1b5cded813d3",
-          "resolve.json": "sha256:34f8ccfc75a81fcd24dc115c8b38803c1b51b730edf8fab6f7bd6ef28c8fbfce",
-          "signature-verification.json": "sha256:e621fe95f8882088333ad52ae4f2e63cbe626f03532d231cc928da7c2a6787be",
-          "syft.json": "sha256:0915f819ed1d5c21df51f158bc3cec3fc913ac0c8d95cd3c9f36e211678ad560",
-          "trivy.json": "sha256:30c7139e66b224f0d3e21e22a0c6815eed87503c192d8f0e8368a0c49a154990"
+          "attestation-manifests.json": "sha256:39e15c08302afe60f155f07c1d2897b1ef6c79c2bc56f0b4f2ba31d814781cba",
+          "attestation-verification.json": "sha256:573029085f9df9b368740f6d8bbfb70cc60f36318f17e43e0c6cd85612bb19ce",
+          "grype-policy.json": "sha256:97d0d9e7dca113e6543a1e6391b4577ad7c40f34ebcc74e96c149eb5d2e0328a",
+          "grype.json": "sha256:f74480865a7fbeb063d37e40f8fb6947e2f65cc3b5932a1ea776f5f0c44156db",
+          "index-manifest.json": "sha256:1bb154f8ee026f976913e181b3890c007d91b3fc5505a5210b47b706c77e0728",
+          "resolve.json": "sha256:4caeefc1ee87e2b7a1cfab19e4cec196836991a2f4bda6ed9f0183ad922de080",
+          "signature-verification.json": "sha256:750128295c1550c7b8856c9cf1351f97f17d5e6d914dd28e6892234cc2092e11",
+          "syft.json": "sha256:76bb7f14c79e9e447db0845b56869e358ff4b8dd9930b688fe80b2026634a4c4",
+          "trivy.json": "sha256:e9a21b878ee5aad7d7a2ced65a83b5e4bfd0218f9388f54ade1239d79fe6d7ec"
         }
       },
       "hardening": {
@@ -6119,20 +6119,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 0.0,
+        "age_days": 0.2,
         "architecture": "arm64",
-        "compressed_size_bytes": 33972993,
-        "created": "2026-12-02T00:03:55.82755251Z",
+        "compressed_size_bytes": 33979980,
+        "created": "2026-12-06T10:24:13.781754613Z",
         "default_user": "65532:65532",
         "distro_id": "fedora",
         "distro_version": "44",
-        "index_digest": "sha256:7494ddfd49474312a83a079b461381f784ce7f54a173d95082cf24f6d6c99b24",
+        "index_digest": "sha256:74727a352a21c2651d4ff4408223c3dd9b3d8315916aec8c3be12b52b9742c99",
         "layer_count": 2,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:26c511c297551f3484de091d4ea155de35c495fdc607d99a198ccfce232ad57a",
+        "platform_digest": "sha256:781ae243766162f8541c9fc38738512dcfe921d5627fa2053b9b41f7a9991677",
         "status": "ok",
-        "uncompressed_size_bytes": 86962983
+        "uncompressed_size_bytes": 86954122
       },
       "packages": {
         "application": 0,
@@ -6146,7 +6146,7 @@
       },
       "ref": "quay.io/iamenr0s/fedora-hardened:44-micro",
       "role": "hardened",
-      "run_id": "20261202T003803Z-fedora-arm64",
+      "run_id": "20261206T143047Z-fedora-arm64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -6235,15 +6235,15 @@
       "evidence": {
         "dir": "images/ubuntu-24.04/amd64/upstream-standard",
         "files": {
-          "attestation-manifests.json": "sha256:8f9b4392d063813014e84da5c2ef2698aef899d5d57f5d4d73bb23d37f544ab7",
-          "attestation-verification.json": "sha256:2335131cc2f7f402da06ef0ddb426fc5f9a0fdcffcf75847b66995d4248389d8",
-          "grype-policy.json": "sha256:49d0aa44fbb44f9d174bcded80c9e71d6f0e73b419896f592be5ee3a53219150",
-          "grype.json": "sha256:6b130eec932f92b61de913f248f68429c73f19b388b2b8d197493bfc78b58adf",
-          "index-manifest.json": "sha256:f1af61f5fc105319cb27f6f553dbef9aca5047dfb0d3ba043ee1409d69b06de5",
-          "resolve.json": "sha256:555efbad89ac20e875eb9c77b136136588b3c675ca7aab07c303914556674368",
-          "signature-verification.json": "sha256:31a660278b49609f627be98ea092a4b59b52ff871071360e7c7294ae2cc15a69",
-          "syft.json": "sha256:2cc80230a73b003e11753b33152b8786d220fec5278a7f793cb9a2c70390884f",
-          "trivy.json": "sha256:250641b275dcce8793da1ab5b7f0957c0b64e2d384011d2f4a0e14a9ffb64b8d"
+          "attestation-manifests.json": "sha256:2eb30501a94859d0c87681665ac3a5ab84a0229c31df9bcf12a054df21440395",
+          "attestation-verification.json": "sha256:3cc686c3665249ae3f6ba632f3d9a49a08317e1c901be80ed0640d4adc2a1723",
+          "grype-policy.json": "sha256:567100f2a32742cad1bccc23915153f8f1e5b296d2701aff981001d6c4b15a7b",
+          "grype.json": "sha256:349d40f894cdefc93d7aaf63018df6547b5142de0fda177d6b53ddb392d8574e",
+          "index-manifest.json": "sha256:58dd8673a8f4ba9bbd1d481dc418759d74b45b63d2688d2e3b1b7494f7715b9b",
+          "resolve.json": "sha256:5eeff032acd712c1e0e1df1536550c7e4ee068415b71382c6270b4f5d4b5d213",
+          "signature-verification.json": "sha256:8a82fc7d1525b61b046a824bfe9b6919e4b087fb65acfc88c36cf415000a24e6",
+          "syft.json": "sha256:beb9285332897d2fa0cbac5343642ebb309c2b626932534f9a6913f73983ffd2",
+          "trivy.json": "sha256:400013f8bb0702f2a87d7325d60c3e97de77da1ff46026d750e26399708f484f"
         }
       },
       "hardening": {
@@ -6283,20 +6283,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 21.3,
+        "age_days": 13.2,
         "architecture": "amd64",
-        "compressed_size_bytes": 29793297,
-        "created": "2026-11-10T18:35:18.402877569Z",
+        "compressed_size_bytes": 29793821,
+        "created": "2026-11-23T10:52:29.664632547Z",
         "default_user": "",
         "distro_id": "ubuntu",
         "distro_version": "24.04",
-        "index_digest": "sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b",
+        "index_digest": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
         "layer_count": 1,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a",
+        "platform_digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
         "status": "ok",
-        "uncompressed_size_bytes": 78201283
+        "uncompressed_size_bytes": 78202872
       },
       "packages": {
         "application": 0,
@@ -6310,7 +6310,7 @@
       },
       "ref": "docker.io/library/ubuntu:24.04",
       "role": "upstream",
-      "run_id": "20261202T003803Z-ubuntu-amd64",
+      "run_id": "20261206T143047Z-ubuntu-amd64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -6339,67 +6339,67 @@
       "vulnerabilities": {
         "grype": {
           "affected_packages": 27,
-          "findings": 90,
+          "findings": 69,
           "fix_state": {
-            "fixed": 12,
-            "not_fixed": 68,
+            "fixed": 11,
+            "not_fixed": 41,
             "unknown": 0,
-            "wont_fix": 10
+            "wont_fix": 17
           },
-          "fixable": 12,
+          "fixable": 11,
           "severity": {
             "critical": 0,
             "high": 0,
             "low": 7,
-            "medium": 81,
+            "medium": 60,
             "negligible": 2,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 55
+          "unique_ids": 44
         },
         "grype_policy": {
-          "affected_packages": 2,
-          "findings": 12,
+          "affected_packages": 8,
+          "findings": 11,
           "fix_state": {
-            "fixed": 12,
+            "fixed": 11,
             "not_fixed": 0,
             "unknown": 0,
             "wont_fix": 0
           },
-          "fixable": 12,
-          "policy_ignored": 78,
+          "fixable": 11,
+          "policy_ignored": 58,
           "severity": {
             "critical": 0,
             "high": 0,
             "low": 0,
-            "medium": 12,
+            "medium": 11,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 6
+          "unique_ids": 5
         },
         "trivy": {
-          "affected_packages": 18,
-          "findings": 50,
+          "affected_packages": 24,
+          "findings": 64,
           "fix_state": {
-            "fixed": 12,
-            "not_fixed": 38,
+            "fixed": 11,
+            "not_fixed": 53,
             "unknown": 0,
             "wont_fix": 0
           },
-          "fixable": 12,
+          "fixable": 11,
           "severity": {
             "critical": 0,
             "high": 0,
             "low": 5,
-            "medium": 45,
+            "medium": 59,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 29
+          "unique_ids": 37
         }
       }
     },
@@ -6425,7 +6425,7 @@
       },
       "ref": null,
       "role": "upstream",
-      "run_id": "20261202T003803Z-ubuntu-amd64",
+      "run_id": "20261206T143047Z-ubuntu-amd64",
       "schema_version": "1.0.0",
       "status": "unavailable",
       "supply_chain": {
@@ -6456,15 +6456,15 @@
       "evidence": {
         "dir": "images/ubuntu-24.04/amd64/hardened-full",
         "files": {
-          "attestation-manifests.json": "sha256:f915916227376be035f380961a443dfd049e9ef21b7dff025a0bdd184dd47337",
-          "attestation-verification.json": "sha256:e46617c61d32d48f4595e3bc537835970fc1a838803c5ab1dfafe863a1cf33a4",
-          "grype-policy.json": "sha256:e5cb71bee659eb87279cd9fb9378f767b6609035761ed0b95a40d2b0a35f2d09",
-          "grype.json": "sha256:7ecb42dc49efea5f91efc30092980ce8066276991e37a9885e3a0e6bcd188c0e",
-          "index-manifest.json": "sha256:05e7da840ec5c659299b42a8be59c52fd2cd097a92d056a3a60da27dd3fd9a95",
-          "resolve.json": "sha256:83a199c7c320b3aef53d285065846035168d650c19d23ff534b3addec425be6c",
-          "signature-verification.json": "sha256:e29348ec99c6b27477b87903ad07ba0e658cb3dc3aec5f739978d736718476aa",
-          "syft.json": "sha256:ce3935ff0a90078021ce7ae97bb107050840eccb67cecd0021f7cdc6958a0699",
-          "trivy.json": "sha256:696c7bec95de77792a0cba5ebf1297ad78ae3874b7d885d55a89d09d932df3dd"
+          "attestation-manifests.json": "sha256:0bd4724f5ca2f4bf24dd50fba709ddd6932f0e883882aa1c0db5e49be7b4d2ea",
+          "attestation-verification.json": "sha256:e5f1e6da19c51552ef38c0542b6423b61b8c798fb3809ed99f2210d54249c2da",
+          "grype-policy.json": "sha256:681652d37a615a23c1af51b270012a5bb66948204a48253520bbbd74c322ba15",
+          "grype.json": "sha256:58acf7ebb29f6c2ee4ebfe1e36502f3ab24639ceea3eb26b688d31c9b847add1",
+          "index-manifest.json": "sha256:e5dab6b96bb19677765b9f52632bdd895b8d939717ff1c93df1b9420b6a3d7c8",
+          "resolve.json": "sha256:5df22a3f697ca1f4115e7a8da339bcf89b69ce798b37da23b8fbd13f72b94618",
+          "signature-verification.json": "sha256:358c1510160f5d553a24bb2fd0328fac876c778bee91c75ca19e47fb4059df2d",
+          "syft.json": "sha256:963414ca32d66397a7eaaea7645e4d3585f9b0ecdc6ec84ff8c951ecc1106bba",
+          "trivy.json": "sha256:e7c10ad91b721139325e130165f7b37fb587bd0b7bc02e889f923b3e4d93004f"
         }
       },
       "hardening": {
@@ -6490,20 +6490,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 0.0,
+        "age_days": 0.2,
         "architecture": "amd64",
-        "compressed_size_bytes": 29762287,
-        "created": "2026-12-01T23:53:57.714126602Z",
+        "compressed_size_bytes": 29762732,
+        "created": "2026-12-06T10:23:01.277150762Z",
         "default_user": "",
         "distro_id": "ubuntu",
         "distro_version": "24.04",
-        "index_digest": "sha256:379a457ccb7689e2f0123fc1fd7d159b119e2bb5d1ebee1f405c79c28949dfd4",
+        "index_digest": "sha256:8c4508840ebdc893265e3f70355f3e7d184183b64a28a5e8178910c72ed203db",
         "layer_count": 1,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:d67825f88dbafc7c405e86396b1de8101aaa104b5cdebc2f03f0b668771887e2",
+        "platform_digest": "sha256:f59528621483630c830965aca2d4a970777d1dcd077a6d1acf5d1e4c27b2dbb5",
         "status": "ok",
-        "uncompressed_size_bytes": 78613317
+        "uncompressed_size_bytes": 78613289
       },
       "packages": {
         "application": 0,
@@ -6517,7 +6517,7 @@
       },
       "ref": "quay.io/iamenr0s/ubuntu-hardened:24.04-full",
       "role": "hardened",
-      "run_id": "20261202T003803Z-ubuntu-amd64",
+      "run_id": "20261206T143047Z-ubuntu-amd64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -6552,24 +6552,24 @@
       "vulnerabilities": {
         "grype": {
           "affected_packages": 28,
-          "findings": 98,
+          "findings": 71,
           "fix_state": {
             "fixed": 6,
-            "not_fixed": 82,
+            "not_fixed": 48,
             "unknown": 0,
-            "wont_fix": 10
+            "wont_fix": 17
           },
           "fixable": 6,
           "severity": {
             "critical": 0,
             "high": 0,
             "low": 7,
-            "medium": 89,
+            "medium": 62,
             "negligible": 2,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 52
+          "unique_ids": 42
         },
         "grype_policy": {
           "affected_packages": 2,
@@ -6581,7 +6581,7 @@
             "wont_fix": 0
           },
           "fixable": 6,
-          "policy_ignored": 92,
+          "policy_ignored": 65,
           "severity": {
             "critical": 0,
             "high": 0,
@@ -6594,11 +6594,11 @@
           "unique_ids": 3
         },
         "trivy": {
-          "affected_packages": 21,
-          "findings": 45,
+          "affected_packages": 20,
+          "findings": 61,
           "fix_state": {
             "fixed": 6,
-            "not_fixed": 39,
+            "not_fixed": 55,
             "unknown": 0,
             "wont_fix": 0
           },
@@ -6607,12 +6607,12 @@
             "critical": 0,
             "high": 0,
             "low": 5,
-            "medium": 40,
+            "medium": 56,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 26
+          "unique_ids": 35
         }
       }
     },
@@ -6623,15 +6623,15 @@
       "evidence": {
         "dir": "images/ubuntu-24.04/amd64/hardened-micro",
         "files": {
-          "attestation-manifests.json": "sha256:4534083d22ff313d94ab7ba208e6dbfa82dfa3603e59dfea314b0be5bc602531",
-          "attestation-verification.json": "sha256:ab6b3cb96c5c97845ec20bf4607f97cc32208723da70e2ed26c7298a4f6af418",
-          "grype-policy.json": "sha256:c477f280f9bbc6067161f8c0228a7b56549cd2a69dda5f3d74c72202d7331205",
-          "grype.json": "sha256:ad6b280b40cc206c98b4844b9586b9be3bc8252cb741a1b777e5ac9c467370c7",
-          "index-manifest.json": "sha256:8217306dffc02dfccbf680d2e0ebde74d7c2db6cfe2c7c3da94528afec57eef3",
-          "resolve.json": "sha256:6150ed068f68f120890086319f5a414eba62448005184101951ad58e751f6d2a",
-          "signature-verification.json": "sha256:11265462322d9e0c9481cf1f743743c6e64ff6ed2803f12cb5fd9a8407be88d0",
-          "syft.json": "sha256:338200b2c404c441c226212c831d17c106e770962159bf826b5f5a30b1fdafe6",
-          "trivy.json": "sha256:226555d93f0ffbdce9aef6cfe967743d040642a328c3929d2797e3b8d24680b8"
+          "attestation-manifests.json": "sha256:b347c1f0e065c8486043846c701d1a23be3f7250060b62cac108f2ce0444f073",
+          "attestation-verification.json": "sha256:a4a650c196558574d7ee9fadfd8f09e21a3e710857869cd6344337d7f39efea4",
+          "grype-policy.json": "sha256:6bb7dea483ad36870ee426093c8a164e223b06150244d00e9bc0f91990160ad3",
+          "grype.json": "sha256:21587cdb9aca2e310d4065890a27ddb781ffdda5f5eb32b7a23f238668158276",
+          "index-manifest.json": "sha256:5819bb5671320ce08be66b4acb5b4b6cc291699682971bd5e6c3ff0d3f5db42d",
+          "resolve.json": "sha256:c691092046977ecb2650e52f1cd0d14c2a5e145992708f7459404ade0972744b",
+          "signature-verification.json": "sha256:595aa20573eaf67c4e82bfc30dc50659016ab82133d32afe94d38998333721e3",
+          "syft.json": "sha256:271a14cf3761108e9dc84e4c97af8cbc9a29764286daf34fc2a40c35f080c8cf",
+          "trivy.json": "sha256:a99fb9969e1ef51c4b72edbee05d0d99ded886332043b04ad1ebfd11a073db4f"
         }
       },
       "hardening": {
@@ -6649,20 +6649,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 0.0,
+        "age_days": 0.2,
         "architecture": "amd64",
-        "compressed_size_bytes": 26554930,
-        "created": "2026-12-01T23:54:30.186581863Z",
+        "compressed_size_bytes": 26553437,
+        "created": "2026-12-06T10:21:27.814555129Z",
         "default_user": "65532:65532",
         "distro_id": "ubuntu",
         "distro_version": "24.04",
-        "index_digest": "sha256:05fd215a935a3bf9b61e27716d56124cc72443c544e0063e5f493da70a7d6830",
+        "index_digest": "sha256:64c7f33f57ee439c5a79e175ce1795a40797da36c63c40e71b3d7543ed5f7cf8",
         "layer_count": 2,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:337abb14954028774a89ee789fe7ba9896b9c6375db3fcc61297962d8143b129",
+        "platform_digest": "sha256:fb4a8bcc17251d1ef3d04813ff31cac4dfdeef35065f799cbf50256a0d2f72f0",
         "status": "ok",
-        "uncompressed_size_bytes": 68697588
+        "uncompressed_size_bytes": 68697560
       },
       "packages": {
         "application": 0,
@@ -6676,7 +6676,7 @@
       },
       "ref": "quay.io/iamenr0s/ubuntu-hardened:24.04-micro",
       "role": "hardened",
-      "run_id": "20261202T003803Z-ubuntu-amd64",
+      "run_id": "20261206T143047Z-ubuntu-amd64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -6711,24 +6711,24 @@
       "vulnerabilities": {
         "grype": {
           "affected_packages": 28,
-          "findings": 98,
+          "findings": 71,
           "fix_state": {
             "fixed": 6,
-            "not_fixed": 82,
+            "not_fixed": 48,
             "unknown": 0,
-            "wont_fix": 10
+            "wont_fix": 17
           },
           "fixable": 6,
           "severity": {
             "critical": 0,
             "high": 0,
             "low": 7,
-            "medium": 89,
+            "medium": 62,
             "negligible": 2,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 52
+          "unique_ids": 42
         },
         "grype_policy": {
           "affected_packages": 2,
@@ -6740,7 +6740,7 @@
             "wont_fix": 0
           },
           "fixable": 6,
-          "policy_ignored": 92,
+          "policy_ignored": 65,
           "severity": {
             "critical": 0,
             "high": 0,
@@ -6753,11 +6753,11 @@
           "unique_ids": 3
         },
         "trivy": {
-          "affected_packages": 21,
-          "findings": 45,
+          "affected_packages": 20,
+          "findings": 61,
           "fix_state": {
             "fixed": 6,
-            "not_fixed": 39,
+            "not_fixed": 55,
             "unknown": 0,
             "wont_fix": 0
           },
@@ -6766,12 +6766,12 @@
             "critical": 0,
             "high": 0,
             "low": 5,
-            "medium": 40,
+            "medium": 56,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 26
+          "unique_ids": 35
         }
       }
     },
@@ -6782,15 +6782,15 @@
       "evidence": {
         "dir": "images/ubuntu-24.04/arm64/upstream-standard",
         "files": {
-          "attestation-manifests.json": "sha256:d20244f21d350c1dcbfdac00edcd6aa12e1f21ece628cd070e87239543c2d1e8",
-          "attestation-verification.json": "sha256:2335131cc2f7f402da06ef0ddb426fc5f9a0fdcffcf75847b66995d4248389d8",
-          "grype-policy.json": "sha256:1550b5c4c612058b865fa4dd4c48516cdbb5ce413fe486e453f907f6383f2863",
-          "grype.json": "sha256:27f07326ad002f8d0ab5ee89dcdf107b9ffbd149f4584d5e9c98833f2a4efd31",
-          "index-manifest.json": "sha256:f1af61f5fc105319cb27f6f553dbef9aca5047dfb0d3ba043ee1409d69b06de5",
-          "resolve.json": "sha256:37a6fe7a7a730765b6d9955e77d1da5bb2d82af0bd4e6fd46e1eeacb14767376",
-          "signature-verification.json": "sha256:31a660278b49609f627be98ea092a4b59b52ff871071360e7c7294ae2cc15a69",
-          "syft.json": "sha256:059eead676018404a3ada2c85bc1c549d8e3eb2cb4877237d9b7ca5ee1929845",
-          "trivy.json": "sha256:b6abb3cec168bfaaaca6e938bcef8ea36618d1c26e4bc20c71f23a9de03a0fac"
+          "attestation-manifests.json": "sha256:ba48e31d01fe54e3903152438e101cb1b0572a991e1a6d47532466b63f8474a0",
+          "attestation-verification.json": "sha256:3cc686c3665249ae3f6ba632f3d9a49a08317e1c901be80ed0640d4adc2a1723",
+          "grype-policy.json": "sha256:63f4c2a4523c72e08ffb92dac61158cdfcb4cb658d71213fcda2a1d8ae833010",
+          "grype.json": "sha256:e09fdf52df6bbfdddcc2a70ce7982951376a81d1b52f6ffc744539011d4cee28",
+          "index-manifest.json": "sha256:58dd8673a8f4ba9bbd1d481dc418759d74b45b63d2688d2e3b1b7494f7715b9b",
+          "resolve.json": "sha256:ae3711c6755b45c0b5c1816903a9cea35556d58f952d5ebec82f0f4dfd23206a",
+          "signature-verification.json": "sha256:8a82fc7d1525b61b046a824bfe9b6919e4b087fb65acfc88c36cf415000a24e6",
+          "syft.json": "sha256:922073bd582693143c8581bbb398a5dceabda4d64d300453a7fda9f549a12f91",
+          "trivy.json": "sha256:5a6186efc2c16e0f65b91383207aea548ac970b9603e22951f1687eaddbdb3cb"
         }
       },
       "hardening": {
@@ -6830,20 +6830,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 21.3,
+        "age_days": 13.2,
         "architecture": "arm64",
-        "compressed_size_bytes": 28965318,
-        "created": "2026-11-10T18:31:22.645040151Z",
+        "compressed_size_bytes": 28964379,
+        "created": "2026-11-23T10:53:48.523008475Z",
         "default_user": "",
         "distro_id": "ubuntu",
         "distro_version": "24.04",
-        "index_digest": "sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b",
+        "index_digest": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
         "layer_count": 1,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:cd04f18ea6639206fcecf4c148bde909cd08098e1d0569117c2af59242059558",
+        "platform_digest": "sha256:0441d7a15b4d567b3e581c598cea45bd2f38cb2834c3b706550c8bebf075064f",
         "status": "ok",
-        "uncompressed_size_bytes": 100826048
+        "uncompressed_size_bytes": 100827637
       },
       "packages": {
         "application": 0,
@@ -6857,7 +6857,7 @@
       },
       "ref": "docker.io/library/ubuntu:24.04",
       "role": "upstream",
-      "run_id": "20261202T003803Z-ubuntu-arm64",
+      "run_id": "20261206T143047Z-ubuntu-arm64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -6886,67 +6886,67 @@
       "vulnerabilities": {
         "grype": {
           "affected_packages": 27,
-          "findings": 90,
+          "findings": 69,
           "fix_state": {
-            "fixed": 12,
-            "not_fixed": 68,
+            "fixed": 11,
+            "not_fixed": 41,
             "unknown": 0,
-            "wont_fix": 10
+            "wont_fix": 17
           },
-          "fixable": 12,
+          "fixable": 11,
           "severity": {
             "critical": 0,
             "high": 0,
             "low": 7,
-            "medium": 81,
+            "medium": 60,
             "negligible": 2,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 55
+          "unique_ids": 44
         },
         "grype_policy": {
-          "affected_packages": 2,
-          "findings": 12,
+          "affected_packages": 8,
+          "findings": 11,
           "fix_state": {
-            "fixed": 12,
+            "fixed": 11,
             "not_fixed": 0,
             "unknown": 0,
             "wont_fix": 0
           },
-          "fixable": 12,
-          "policy_ignored": 78,
+          "fixable": 11,
+          "policy_ignored": 58,
           "severity": {
             "critical": 0,
             "high": 0,
             "low": 0,
-            "medium": 12,
+            "medium": 11,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 6
+          "unique_ids": 5
         },
         "trivy": {
-          "affected_packages": 18,
-          "findings": 50,
+          "affected_packages": 24,
+          "findings": 64,
           "fix_state": {
-            "fixed": 12,
-            "not_fixed": 38,
+            "fixed": 11,
+            "not_fixed": 53,
             "unknown": 0,
             "wont_fix": 0
           },
-          "fixable": 12,
+          "fixable": 11,
           "severity": {
             "critical": 0,
             "high": 0,
             "low": 5,
-            "medium": 45,
+            "medium": 59,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 29
+          "unique_ids": 37
         }
       }
     },
@@ -6972,7 +6972,7 @@
       },
       "ref": null,
       "role": "upstream",
-      "run_id": "20261202T003803Z-ubuntu-arm64",
+      "run_id": "20261206T143047Z-ubuntu-arm64",
       "schema_version": "1.0.0",
       "status": "unavailable",
       "supply_chain": {
@@ -7003,15 +7003,15 @@
       "evidence": {
         "dir": "images/ubuntu-24.04/arm64/hardened-full",
         "files": {
-          "attestation-manifests.json": "sha256:b00c90b02c07eb7fd6a55e22c6309297b606df5b4b23856dc2fe80dfafd57082",
-          "attestation-verification.json": "sha256:e46617c61d32d48f4595e3bc537835970fc1a838803c5ab1dfafe863a1cf33a4",
-          "grype-policy.json": "sha256:324dc4ac740f241d65ffcee69a165af37f5eba55699ba41e99649e248a29c8a8",
-          "grype.json": "sha256:41d7a47ff56f4d355f68989347feb343a36f9ab0fb2dea8d5a3bbae72abff05a",
-          "index-manifest.json": "sha256:05e7da840ec5c659299b42a8be59c52fd2cd097a92d056a3a60da27dd3fd9a95",
-          "resolve.json": "sha256:b379a7fda1d43acc2bcb3dd0fe2492c2f61d18544208a4b770ed26c1e7694df4",
-          "signature-verification.json": "sha256:e29348ec99c6b27477b87903ad07ba0e658cb3dc3aec5f739978d736718476aa",
-          "syft.json": "sha256:7dfb18435813554f38b3f1d2cb3a01361d26c130decfc0108ecfe5ef7a53fe1c",
-          "trivy.json": "sha256:ae49058a72f8aacdacfe94453e198e94dafbca591e5df4b9e8c0af0c5e4db13d"
+          "attestation-manifests.json": "sha256:b3acf115fd2a6556dae5c3cadb8a0a6d17aee6a7a8e008aa8c31685e26e34276",
+          "attestation-verification.json": "sha256:e5f1e6da19c51552ef38c0542b6423b61b8c798fb3809ed99f2210d54249c2da",
+          "grype-policy.json": "sha256:d91fef65dc38a243afbbbd829dad1dacabd0e99bbb264def79eeed670d304235",
+          "grype.json": "sha256:670c50af8a2fc6e4380e81abf34c416cc5fbb81628c23ac5877661349c1e5fb7",
+          "index-manifest.json": "sha256:e5dab6b96bb19677765b9f52632bdd895b8d939717ff1c93df1b9420b6a3d7c8",
+          "resolve.json": "sha256:664edc8dae14f0f5ad2ff684a80baf96c6dc986c0c89d69a181f9a1e161fac48",
+          "signature-verification.json": "sha256:358c1510160f5d553a24bb2fd0328fac876c778bee91c75ca19e47fb4059df2d",
+          "syft.json": "sha256:421489a799b451479f459d627467aafad2d38a22e600cf5e1c31f6d29d625e2d",
+          "trivy.json": "sha256:e438aab54854b561b0e39df959ba48e2896d32d1b9d0dc080d6e2f6796bccc70"
         }
       },
       "hardening": {
@@ -7037,20 +7037,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 0.0,
+        "age_days": 0.2,
         "architecture": "arm64",
-        "compressed_size_bytes": 29137808,
-        "created": "2026-12-01T23:56:32.76387178Z",
+        "compressed_size_bytes": 29138865,
+        "created": "2026-12-06T10:26:11.930110552Z",
         "default_user": "",
         "distro_id": "ubuntu",
         "distro_version": "24.04",
-        "index_digest": "sha256:379a457ccb7689e2f0123fc1fd7d159b119e2bb5d1ebee1f405c79c28949dfd4",
+        "index_digest": "sha256:8c4508840ebdc893265e3f70355f3e7d184183b64a28a5e8178910c72ed203db",
         "layer_count": 1,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:f4ec2f643d3418b38482b6d7c0a41bbbc6c931640f46be359043fecc145c2fec",
+        "platform_digest": "sha256:d91ca8133dd61a7df3810b56a3981fae56bddce4e48ec2d35f2c88e649c6b204",
         "status": "ok",
-        "uncompressed_size_bytes": 101270983
+        "uncompressed_size_bytes": 101270971
       },
       "packages": {
         "application": 0,
@@ -7064,7 +7064,7 @@
       },
       "ref": "quay.io/iamenr0s/ubuntu-hardened:24.04-full",
       "role": "hardened",
-      "run_id": "20261202T003803Z-ubuntu-arm64",
+      "run_id": "20261206T143047Z-ubuntu-arm64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -7099,24 +7099,24 @@
       "vulnerabilities": {
         "grype": {
           "affected_packages": 28,
-          "findings": 98,
+          "findings": 71,
           "fix_state": {
             "fixed": 6,
-            "not_fixed": 82,
+            "not_fixed": 48,
             "unknown": 0,
-            "wont_fix": 10
+            "wont_fix": 17
           },
           "fixable": 6,
           "severity": {
             "critical": 0,
             "high": 0,
             "low": 7,
-            "medium": 89,
+            "medium": 62,
             "negligible": 2,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 52
+          "unique_ids": 42
         },
         "grype_policy": {
           "affected_packages": 2,
@@ -7128,7 +7128,7 @@
             "wont_fix": 0
           },
           "fixable": 6,
-          "policy_ignored": 92,
+          "policy_ignored": 65,
           "severity": {
             "critical": 0,
             "high": 0,
@@ -7141,11 +7141,11 @@
           "unique_ids": 3
         },
         "trivy": {
-          "affected_packages": 21,
-          "findings": 45,
+          "affected_packages": 20,
+          "findings": 61,
           "fix_state": {
             "fixed": 6,
-            "not_fixed": 39,
+            "not_fixed": 55,
             "unknown": 0,
             "wont_fix": 0
           },
@@ -7154,12 +7154,12 @@
             "critical": 0,
             "high": 0,
             "low": 5,
-            "medium": 40,
+            "medium": 56,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 26
+          "unique_ids": 35
         }
       }
     },
@@ -7170,15 +7170,15 @@
       "evidence": {
         "dir": "images/ubuntu-24.04/arm64/hardened-micro",
         "files": {
-          "attestation-manifests.json": "sha256:63cf2f9ef0da6c3a9f619762d72e522ae80af0323d7dc14ad0733e836a0bd7a8",
-          "attestation-verification.json": "sha256:ab6b3cb96c5c97845ec20bf4607f97cc32208723da70e2ed26c7298a4f6af418",
-          "grype-policy.json": "sha256:0e1e7e1f1486f6958a6c5ce97c5809f45538c0f638a286aa25391d9e9ca2c4c2",
-          "grype.json": "sha256:bc4963eed96958c11332ed8a3327c7fd8e19836d0147d8b8dab44f8cf6cba0af",
-          "index-manifest.json": "sha256:8217306dffc02dfccbf680d2e0ebde74d7c2db6cfe2c7c3da94528afec57eef3",
-          "resolve.json": "sha256:5ce0978d4b50c21be2182f70594c156823d7b424d10402f0a337b8849a17db84",
-          "signature-verification.json": "sha256:11265462322d9e0c9481cf1f743743c6e64ff6ed2803f12cb5fd9a8407be88d0",
-          "syft.json": "sha256:9a3f21632cbcb4feaf48057f8abf00b218fd016470e592e5970d87b099d387ae",
-          "trivy.json": "sha256:86549710838965d40a6dd74a33830de44671ff42b12ad6915c7e2b800464aebf"
+          "attestation-manifests.json": "sha256:e31c7e5b6ea67e79813a093ebd1a1778050dfd3cbd933a08f196b1545ff3e522",
+          "attestation-verification.json": "sha256:a4a650c196558574d7ee9fadfd8f09e21a3e710857869cd6344337d7f39efea4",
+          "grype-policy.json": "sha256:b093a2d64b4b1fc5e134794dab982c3622c21d781534f913d4b61956ebbefff4",
+          "grype.json": "sha256:ec0cfb888204e8210b59ccc26f6456cff2c8adb306bb2b3d394e18c42e308063",
+          "index-manifest.json": "sha256:5819bb5671320ce08be66b4acb5b4b6cc291699682971bd5e6c3ff0d3f5db42d",
+          "resolve.json": "sha256:bca211e75764e096ac3bf7971870a168802f341f7675b7d86ff392771f3943e9",
+          "signature-verification.json": "sha256:595aa20573eaf67c4e82bfc30dc50659016ab82133d32afe94d38998333721e3",
+          "syft.json": "sha256:d6f6add9a3b1881d88ebf1445cdca8ba90d793faa17341f03fbe659ab856b697",
+          "trivy.json": "sha256:7f27b0647f7ee4c2ded8b05e1ffbea8debe552064d88682da16f27fe82df23d0"
         }
       },
       "hardening": {
@@ -7196,20 +7196,20 @@
         "status": "ok"
       },
       "image": {
-        "age_days": 0.0,
+        "age_days": 0.2,
         "architecture": "arm64",
-        "compressed_size_bytes": 25973608,
-        "created": "2026-12-01T23:56:58.81177324Z",
+        "compressed_size_bytes": 25973695,
+        "created": "2026-12-06T10:23:50.739616666Z",
         "default_user": "65532:65532",
         "distro_id": "ubuntu",
         "distro_version": "24.04",
-        "index_digest": "sha256:05fd215a935a3bf9b61e27716d56124cc72443c544e0063e5f493da70a7d6830",
+        "index_digest": "sha256:64c7f33f57ee439c5a79e175ce1795a40797da36c63c40e71b3d7543ed5f7cf8",
         "layer_count": 2,
         "media_type": "application/vnd.oci.image.manifest.v1+json",
         "os": "linux",
-        "platform_digest": "sha256:105f193cd83f5b9494e23565e09cce5fd3d099bfe94263de19284fbb47db9809",
+        "platform_digest": "sha256:7b89baeb8ad35216ffb3131257319c2f25a10634df0f6ec11d5c0ae4b4b73656",
         "status": "ok",
-        "uncompressed_size_bytes": 90209879
+        "uncompressed_size_bytes": 90209867
       },
       "packages": {
         "application": 0,
@@ -7223,7 +7223,7 @@
       },
       "ref": "quay.io/iamenr0s/ubuntu-hardened:24.04-micro",
       "role": "hardened",
-      "run_id": "20261202T003803Z-ubuntu-arm64",
+      "run_id": "20261206T143047Z-ubuntu-arm64",
       "schema_version": "1.0.0",
       "status": "ok",
       "supply_chain": {
@@ -7258,24 +7258,24 @@
       "vulnerabilities": {
         "grype": {
           "affected_packages": 28,
-          "findings": 98,
+          "findings": 71,
           "fix_state": {
             "fixed": 6,
-            "not_fixed": 82,
+            "not_fixed": 48,
             "unknown": 0,
-            "wont_fix": 10
+            "wont_fix": 17
           },
           "fixable": 6,
           "severity": {
             "critical": 0,
             "high": 0,
             "low": 7,
-            "medium": 89,
+            "medium": 62,
             "negligible": 2,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 52
+          "unique_ids": 42
         },
         "grype_policy": {
           "affected_packages": 2,
@@ -7287,7 +7287,7 @@
             "wont_fix": 0
           },
           "fixable": 6,
-          "policy_ignored": 92,
+          "policy_ignored": 65,
           "severity": {
             "critical": 0,
             "high": 0,
@@ -7300,11 +7300,11 @@
           "unique_ids": 3
         },
         "trivy": {
-          "affected_packages": 21,
-          "findings": 45,
+          "affected_packages": 20,
+          "findings": 61,
           "fix_state": {
             "fixed": 6,
-            "not_fixed": 39,
+            "not_fixed": 55,
             "unknown": 0,
             "wont_fix": 0
           },
@@ -7313,23 +7313,23 @@
             "critical": 0,
             "high": 0,
             "low": 5,
-            "medium": 40,
+            "medium": 56,
             "negligible": 0,
             "unknown": 0
           },
           "status": "ok",
-          "unique_ids": 26
+          "unique_ids": 35
         }
       }
     }
   ],
   "run": {
     "ci": {
-      "event": "workflow_dispatch",
+      "event": "schedule",
       "ref": "refs/heads/main",
       "run_attempt": "1",
-      "run_url": "https://github.com/iamenr0s/docker-hardened-images/actions/runs/46780491664",
-      "sha": "05a2517afd7176accee69f416097b79d491a386c",
+      "run_url": "https://github.com/iamenr0s/docker-hardened-images/actions/runs/47661252689",
+      "sha": "fbb6fc45192f9729079b00613d68fa47faf41858",
       "workflow": "benchmark"
     },
     "config": {
@@ -7356,33 +7356,33 @@
     },
     "databases": {
       "grype": {
-        "archive_checksum": "sha256:5d7de3a261b5fe0c6d777dcdc669e72911b6fa37873d04aacdd3350d6f3abe7e",
-        "built": "2026-12-01T06:28:10Z",
-        "db_sha256": "sha256:f8eda80a3626770d3919dd8a67c1db2fbca32f78457ed794e417fb031ee16b9f",
+        "archive_checksum": "sha256:0a1374c49ff7d19ba620501b73b6316fcac293a89651ed2dd2bd01dcf15c7e3c",
+        "built": "2026-12-06T06:20:04Z",
+        "db_sha256": "sha256:e29bc757828ef6c86032869066acd94095a344d949f700433ab10b6af85d47e3",
         "schema_version": "v6.1.10",
-        "source": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-01T00:28:55Z_1796106490.tar.zst",
+        "source": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-06T00:22:39Z_1796538004.tar.zst",
         "valid": true
       },
       "trivy": {
-        "db_sha256": "sha256:88261e88fdd08666437c9359a69f9acd7d8e4483e8ae796037fc31de62541b7c",
-        "downloaded_at": "2026-12-02T00:40:00.78413041Z",
-        "updated_at": "2026-12-01T19:01:25.410722442Z",
+        "db_sha256": "sha256:076099e670fcb6de933b338693f1aab2d2ea650044e17ebb32b669a899a8acdf",
+        "downloaded_at": "2026-12-06T14:32:34.060104519Z",
+        "updated_at": "2026-12-06T13:05:18.395091984Z",
         "version": 2
       },
       "trivy_java": {
-        "updated_at": "2026-12-01T01:00:47.870391684Z",
+        "updated_at": "2026-12-06T00:58:10.027673639Z",
         "version": 1
       }
     },
     "databases_consistent": true,
-    "finished_at": "2026-12-02T00:47:38Z",
+    "finished_at": "2026-12-06T14:39:28Z",
     "git": {
       "branch": "main",
-      "commit": "05a2517afd7176accee69f416097b79d491a386c",
+      "commit": "fbb6fc45192f9729079b00613d68fa47faf41858",
       "dirty": false
     },
     "merge_notes": [],
-    "run_id": "20261202T003803Z",
+    "run_id": "20261206T143047Z",
     "schema_version": "1.0.0",
     "shards": [
       {
@@ -7418,7 +7418,7 @@
         "status": "reported"
       }
     ],
-    "started_at": "2026-12-02T00:42:03Z",
+    "started_at": "2026-12-06T14:34:10Z",
     "status": "complete",
     "status_reasons": [],
     "tool_version_mismatch": false,
