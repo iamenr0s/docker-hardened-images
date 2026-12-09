@@ -681,14 +681,23 @@ ignore:
     package: { name: sqlite-libs, version: "3.34.1-11.el9" }
     reason: "Fixed in RHEL; CentOS Stream 9 mirror tops out at the installed version (#293). Review 2026-12-08."
   - vulnerability: CVE-2026-119373
-    package: { name: sqlite-libs, version: "3.46.1-6.el10" }
+    package: { name: sqlite-libs, version: "3.46.1-7.el10" }
     reason: "Fixed in RHEL; CentOS Stream 10 mirror tops out at the installed version (#293). Review 2026-12-08."
   - vulnerability: CVE-2026-119374
-    package: { name: sqlite-libs, version: "3.46.1-6.el10" }
+    package: { name: sqlite-libs, version: "3.46.1-7.el10" }
     reason: "Fixed in RHEL; CentOS Stream 10 mirror tops out at the installed version (#293). Review 2026-12-08."
   - vulnerability: CVE-2026-119379
-    package: { name: sqlite-libs, version: "3.46.1-6.el10" }
+    package: { name: sqlite-libs, version: "3.46.1-7.el10" }
     reason: "Fixed in RHEL; CentOS Stream 10 mirror tops out at the installed version (#293). Review 2026-12-08."
   - vulnerability: CVE-2026-119586
-    package: { name: sqlite-libs, version: "3.46.1-6.el10" }
+    package: { name: sqlite-libs, version: "3.46.1-7.el10" }
     reason: "Fixed in RHEL; CentOS Stream 10 mirror tops out at the installed version (#293). Review 2026-12-08."
+
+  # 2026-12-09: libzstd fixed in RHEL (1.5.5-1.el9_9.1 / 1.5.5-9.el10_3.1); CentOS Stream
+  # mirror tops out at the installed NVR. Version-pinned so a newer libzstd is gated again.
+  - vulnerability: CVE-2026-124851
+    package: { name: libzstd, version: "1.5.5-1.el9" }
+    reason: "Fixed only in RHEL (el9_9); CentOS Stream 9 mirror tops out at the installed version. Review 2027-01-09."
+  - vulnerability: CVE-2026-124851
+    package: { name: libzstd, version: "1.5.5-9.el10" }
+    reason: "Fixed only in RHEL (el10_3); CentOS Stream 10 mirror tops out at the installed version. Review 2027-01-09."
