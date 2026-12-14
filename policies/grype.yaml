@@ -10,8 +10,6 @@ ignore:
     package:
       name: libcap
     reason: "Fixed in RHEL (libcap-2.48-10.el9_8.1) but Rocky 9 mirrors still ship el9_7.1; not yet installable. Review 2026-08-01."
-  - vulnerability: CVE-2026-15308
-    reason: "python3/python3-libs fixed in RHEL (el9_8.2) but Rocky 9 still ships el9_8 even on dl.rockylinux.org; not yet installable. Review 2026-08-01."
 
   # CentOS Stream 9/10: grype's fixed-version data for these packages is
   # RHEL's own point-release scheme (el9_N/el10_N), which CentOS Stream
@@ -23,252 +21,15 @@ ignore:
   # This is a structural version-scheme mismatch, not a build gap, and will
   # recur for new CVEs indefinitely since Stream will never produce an
   # el9_N/el10_N tag. Review 2026-08-28 and prune/refresh as needed.
-  - vulnerability: CVE-2026-5121
-    package: { name: libarchive }
-    reason: "CentOS Stream 9 el9_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-4424
-    package: { name: libarchive }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-08-28."
   - vulnerability: CVE-2025-13151
     package: { name: libtasn1 }
     reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-08-28."
-  - vulnerability: CVE-2025-6176
-    package: { name: libbrotli }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-08-28."
-  - vulnerability: CVE-2026-40355
-    package: { name: krb5-libs }
-    reason: "CentOS Stream 9 el9_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-40356
-    package: { name: krb5-libs }
-    reason: "CentOS Stream 9 el9_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-6238
-    package: { name: glibc }
-    reason: "CentOS Stream 9 el9_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-6238
-    package: { name: glibc-common }
-    reason: "CentOS Stream 9 el9_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-6238
-    package: { name: glibc-minimal-langpack }
-    reason: "CentOS Stream 9 el9_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-5928
-    package: { name: glibc }
-    reason: "CentOS Stream 9 el9_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-5928
-    package: { name: glibc-common }
-    reason: "CentOS Stream 9 el9_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-5928
-    package: { name: glibc-minimal-langpack }
-    reason: "CentOS Stream 9 el9_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-48864
-    package: { name: libsolv }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-08-28."
-  - vulnerability: CVE-2026-5435
-    package: { name: glibc }
-    reason: "CentOS Stream 9 el9_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-5435
-    package: { name: glibc-common }
-    reason: "CentOS Stream 9 el9_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-5435
-    package: { name: glibc-minimal-langpack }
-    reason: "CentOS Stream 9 el9_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-54369
-    package: { name: libacl }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-08-28."
-  - vulnerability: CVE-2025-68973
-    package: { name: gnupg2 }
-    reason: "CentOS Stream 9 el9_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-54370
-    package: { name: libacl }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-08-28."
-  - vulnerability: CVE-2026-42009
-    package: { name: gnutls }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-33846
-    package: { name: gnutls }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-42010
-    package: { name: gnutls }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-33845
-    package: { name: gnutls }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-5260
-    package: { name: gnutls }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-42015
-    package: { name: gnutls }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-3833
-    package: { name: gnutls }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-42011
-    package: { name: gnutls }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-42013
-    package: { name: gnutls }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-3832
-    package: { name: gnutls }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-42012
-    package: { name: gnutls }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-5419
-    package: { name: gnutls }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-42014
-    package: { name: gnutls }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2025-59375
-    package: { name: python3 }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2025-59375
-    package: { name: python3-libs }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-6100
-    package: { name: python3 }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-6100
-    package: { name: python3-libs }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-4224
-    package: { name: python3 }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-4224
-    package: { name: python3-libs }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-1502
-    package: { name: python3 }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-1502
-    package: { name: python3-libs }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2025-15282
-    package: { name: python3 }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2025-15282
-    package: { name: python3-libs }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-4519
-    package: { name: python3 }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-4519
-    package: { name: python3-libs }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-3644
-    package: { name: python3 }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-3644
-    package: { name: python3-libs }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-4786
-    package: { name: python3 }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-4786
-    package: { name: python3-libs }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-0672
-    package: { name: python3 }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-0672
-    package: { name: python3-libs }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2025-13837
-    package: { name: python3 }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2025-13837
-    package: { name: python3-libs }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-2297
-    package: { name: python3 }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-2297
-    package: { name: python3-libs }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2025-6075
-    package: { name: python3 }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2025-6075
-    package: { name: python3-libs }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
   - vulnerability: CVE-2025-69720
     package: { name: ncurses-base }
     reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
   - vulnerability: CVE-2025-69720
     package: { name: ncurses-libs }
     reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-9150
-    package: { name: libsolv }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-9149
-    package: { name: libsolv }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Review 2026-08-28."
-  - vulnerability: CVE-2026-11822
-    package: { name: sqlite-libs }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Verified live mirrors top out at sqlite-libs 3.34.1-11.el9 / 3.46.1-6.el10, not the el9_8/el10_2 NVR grype expects. Review 2026-08-28."
-  - vulnerability: CVE-2026-11824
-    package: { name: sqlite-libs }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Verified live mirrors top out at sqlite-libs 3.34.1-11.el9 / 3.46.1-6.el10, not the el9_8/el10_2 NVR grype expects. Review 2026-08-28."
-  - vulnerability: CVE-2026-11940
-    package: { name: python3 }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Verified mirror.stream.centos.org tops out at python3 3.12.13-3.el10, not the 3.12.14-1.el10_2 NVR grype expects. Review 2026-08-28."
-  - vulnerability: CVE-2026-11940
-    package: { name: python3-libs }
-    reason: "CentOS Stream 10 el10_N version-scheme mismatch (see header). Verified mirror.stream.centos.org tops out at python3-libs 3.12.13-3.el10, not the 3.12.14-1.el10_2 NVR grype expects. Review 2026-08-28."
-  - vulnerability: CVE-2026-18798
-    package: { name: openssl-libs }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Verified mirror.stream.centos.org tops out at openssl-libs 3.5.8-1.el9/.el10, not the el9_8/el10_2 NVR grype expects. Review 2026-10-13."
-  - vulnerability: CVE-2026-18798
-    package: { name: openssl-fips-provider }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-10-13."
-  - vulnerability: CVE-2026-63076
-    package: { name: openssl-libs }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-10-13."
-  - vulnerability: CVE-2026-63076
-    package: { name: openssl-fips-provider }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-10-13."
-  - vulnerability: CVE-2026-14456
-    package: { name: openssl-libs }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-10-13."
-  - vulnerability: CVE-2026-14456
-    package: { name: openssl-fips-provider }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-10-13."
-  - vulnerability: CVE-2026-14457
-    package: { name: openssl-libs }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-10-13."
-  - vulnerability: CVE-2026-14457
-    package: { name: openssl-fips-provider }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-10-13."
-  - vulnerability: CVE-2026-63072
-    package: { name: openssl-libs }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-10-13."
-  - vulnerability: CVE-2026-63072
-    package: { name: openssl-fips-provider }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-10-13."
-  - vulnerability: CVE-2026-63073
-    package: { name: openssl-libs }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-10-13."
-  - vulnerability: CVE-2026-63073
-    package: { name: openssl-fips-provider }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-10-13."
-  - vulnerability: CVE-2026-63074
-    package: { name: openssl-libs }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-10-13."
-  - vulnerability: CVE-2026-63074
-    package: { name: openssl-fips-provider }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-10-13."
-  - vulnerability: CVE-2026-63075
-    package: { name: openssl-libs }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-10-13."
-  - vulnerability: CVE-2026-63075
-    package: { name: openssl-fips-provider }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-10-13."
-  - vulnerability: CVE-2026-54874
-    package: { name: openssl-libs }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-10-13."
-  - vulnerability: CVE-2026-54874
-    package: { name: openssl-fips-provider }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Review 2026-10-13."
   - vulnerability: CVE-2026-13757
     package: { name: p11-kit }
     reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Verified mirror.stream.centos.org tops out at p11-kit 0.26.4-1.el9/.el10, not the el9_8/el10_2 NVR grype expects. Review 2026-10-13."
@@ -408,52 +169,6 @@ ignore:
     package: { name: gnutls }
     reason: "Oracle Linux 9 FIPS-module-track false match (see header). Review 2026-08-28."
 
-  # Nightly 2026-10-09: CentOS Stream el9_N/el10_N scheme mismatch + AlmaLinux 10
-  # mirror lag (repo.almalinux.org tops out at these NVRs; fix is RHEL-only so far).
-  # Pinned to the exact lagging NVR so each rule lapses once a fixed build ships.
-  - vulnerability: CVE-2026-84782
-    package: { name: openssl-libs, version: "1:3.5.8-1.el9" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream / AlmaLinux 10 mirrors top out at 1:3.5.8-1.el9. Review 2026-10-16."
-  - vulnerability: CVE-2026-84782
-    package: { name: openssl-libs, version: "1:3.5.8-1.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream / AlmaLinux 10 mirrors top out at 1:3.5.8-1.el10. Review 2026-10-16."
-  - vulnerability: CVE-2026-84782
-    package: { name: openssl-libs, version: "1:3.5.8-1.el10_2.alma.1" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream / AlmaLinux 10 mirrors top out at 1:3.5.8-1.el10_2.alma.1. Review 2026-10-16."
-  - vulnerability: CVE-2026-84782
-    package: { name: openssl-fips-provider, version: "1:3.5.8-1.el9" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream / AlmaLinux 10 mirrors top out at 1:3.5.8-1.el9. Review 2026-10-16."
-  - vulnerability: CVE-2026-84782
-    package: { name: openssl-fips-provider, version: "1:3.5.8-1.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream / AlmaLinux 10 mirrors top out at 1:3.5.8-1.el10. Review 2026-10-16."
-  - vulnerability: CVE-2026-84782
-    package: { name: openssl-fips-provider, version: "1:3.5.8-1.el10_2.alma.1" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream / AlmaLinux 10 mirrors top out at 1:3.5.8-1.el10_2.alma.1. Review 2026-10-16."
-  - vulnerability: CVE-2026-19445
-    package: { name: python3, version: "3.12.14-1.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream / AlmaLinux 10 mirrors top out at 3.12.14-1.el10. Review 2026-10-16."
-  - vulnerability: CVE-2026-19445
-    package: { name: python3, version: "3.12.14-1.el10_2" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream / AlmaLinux 10 mirrors top out at 3.12.14-1.el10_2. Review 2026-10-16."
-  - vulnerability: CVE-2026-19445
-    package: { name: python3-libs, version: "3.12.14-1.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream / AlmaLinux 10 mirrors top out at 3.12.14-1.el10. Review 2026-10-16."
-  - vulnerability: CVE-2026-19445
-    package: { name: python3-libs, version: "3.12.14-1.el10_2" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream / AlmaLinux 10 mirrors top out at 3.12.14-1.el10_2. Review 2026-10-16."
-  - vulnerability: CVE-2026-19553
-    package: { name: python3, version: "3.12.14-1.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream / AlmaLinux 10 mirrors top out at 3.12.14-1.el10. Review 2026-10-16."
-  - vulnerability: CVE-2026-19553
-    package: { name: python3, version: "3.12.14-1.el10_2" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream / AlmaLinux 10 mirrors top out at 3.12.14-1.el10_2. Review 2026-10-16."
-  - vulnerability: CVE-2026-19553
-    package: { name: python3-libs, version: "3.12.14-1.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream / AlmaLinux 10 mirrors top out at 3.12.14-1.el10. Review 2026-10-16."
-  - vulnerability: CVE-2026-19553
-    package: { name: python3-libs, version: "3.12.14-1.el10_2" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream / AlmaLinux 10 mirrors top out at 3.12.14-1.el10_2. Review 2026-10-16."
-
   # 2026-10-29: CentOS Stream 9/10 + Oracle Linux 9 RHEL-only fixes. Version-pinned to the installed
   # build so other distros are not suppressed. Mirror check (2026-10-29): mirror.stream.centos.org
   # tops out at the installed version for every CentOS package below. OL9 entries are NOT mirror-verified.
@@ -493,27 +208,9 @@ ignore:
   - vulnerability: CVE-2026-89161
     package: { name: pcre2-syntax, version: "10.44-1.4.el10" }
     reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. Review 2026-11-05."
-  - vulnerability: CVE-2026-111497
-    package: { name: libbrotli, version: "1.0.9-10.el9" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. KEV-listed (EPSS 88%): re-check weekly. Review 2026-11-02."
-  - vulnerability: CVE-2026-111497
-    package: { name: libbrotli, version: "1.1.0-8.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. KEV-listed (EPSS 88%): re-check weekly. Review 2026-11-02."
   - vulnerability: CVE-2026-114406
     package: { name: ca-certificates, version: "2026.2.92_v9.0.319-100.3.el10" }
     reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. CRITICAL: re-check every few days. Review 2026-11-09."
-  - vulnerability: CVE-2026-19445
-    package: { name: python3, version: "3.12.15-1.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. Review 2026-11-05."
-  - vulnerability: CVE-2026-19553
-    package: { name: python3, version: "3.12.15-1.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. Review 2026-11-05."
-  - vulnerability: CVE-2026-19445
-    package: { name: python3-libs, version: "3.12.15-1.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. Review 2026-11-05."
-  - vulnerability: CVE-2026-19553
-    package: { name: python3-libs, version: "3.12.15-1.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. Review 2026-11-05."
   - vulnerability: ELSA-2026-500448
     package: { name: openssl-libs }
     reason: "grype matches an OL9 FIPS-variant ELSA (el9_8_fips, epoch 10) against the non-FIPS build; not mirror-verified. Version unpinned 2026-11-22: OL9 moved to 3.5.9 el9_9, still newer than the 3.5.8 fips fix. Review 2026-12-06."
@@ -522,60 +219,10 @@ ignore:
     reason: "grype matches an OL9 FIPS-variant ELSA (el9_8_fips, epoch 10) against the non-FIPS build; not mirror-verified. Review 2026-11-05."
 
   # 2026-11-14: RHEL 9.9/10.3 point-release fixes (el9_9/el10_3) not yet installable from Rocky/Alma/CentOS mirrors; builds already have the newest published packages.
-  - vulnerability: CVE-2026-107364
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-112315
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-112316
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-112317
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-112318
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-112319
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-112320
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-112321
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-112322
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-112323
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-118380
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-119079
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
   - vulnerability: CVE-2026-53613
     reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
   - vulnerability: CVE-2026-53615
     reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-66046
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-71199
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-71200
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-74860
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-77214
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-86140
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-93990
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
-  - vulnerability: CVE-2026-19445
-    package: { name: python3, version: "3.9.25-10.el9" }
-    reason: "Fixed only in RHEL 9.9 (el9_9); CentOS Stream 9 mirror tops out at the installed version. Review 2026-11-28."
-  - vulnerability: CVE-2026-19445
-    package: { name: python3-libs, version: "3.9.25-10.el9" }
-    reason: "Fixed only in RHEL 9.9 (el9_9); CentOS Stream 9 mirror tops out at the installed version. Review 2026-11-28."
-  - vulnerability: CVE-2026-19553
-    package: { name: python3, version: "3.9.25-10.el9" }
-    reason: "Fixed only in RHEL 9.9 (el9_9); CentOS Stream 9 mirror tops out at the installed version. Review 2026-11-28."
-  - vulnerability: CVE-2026-19553
-    package: { name: python3-libs, version: "3.9.25-10.el9" }
-    reason: "Fixed only in RHEL 9.9 (el9_9); CentOS Stream 9 mirror tops out at the installed version. Review 2026-11-28."
 
   # 2026-12-14: curl/libcurl on CentOS Stream 10 has these fixes (checked in the mirror's package
   # changelog), but grype expects RHEL's el10_3 tag. Version-pinned: a newer build is gated again.
