@@ -7,9 +7,17 @@ ignore:
   # - vulnerability: CVE-2025-XXXXX
   #   reason: "No fix released upstream; mitigated by removed binary. Review 2026-08-01."
   - vulnerability: CVE-2026-4878
-    package:
-      name: libcap
-    reason: "Fixed in RHEL (libcap-2.48-10.el9_8.1) but Rocky 9 mirrors still ship el9_7.1; not yet installable. Review 2026-08-01."
+    package: { name: libcap, version: "2.48-10.el9" }
+    reason: "NOT FIXED (local privilege escalation, race in cap_set_file): Stream 9 mirror tops out at 2.48-10; RHEL fixed it in el9_7.1. Review 2026-12-27."
+  - vulnerability: CVE-2026-4878
+    package: { name: libcap, version: "2.69-7.el10" }
+    reason: "NOT FIXED (local privilege escalation, race in cap_set_file): Stream 10 mirror tops out at 2.69-7; RHEL fixed it in el10_1.1. Review 2026-12-27."
+  - vulnerability: CVE-2026-4878
+    package: { name: libcap, version: "2.48-10.el9_7.1" }
+    reason: "False match: the Rocky 9 changelog lists this fix in the installed version; grype expects the el9_8.1 tag. Review 2027-03-14."
+  - vulnerability: CVE-2026-4878
+    package: { name: libcap, version: "2.69-7.el10_1.1" }
+    reason: "False match: the Rocky 10 changelog lists this fix in the installed version; grype expects the el10_2.1 tag. Review 2027-03-14."
 
   # CentOS Stream 9/10: grype's fixed-version data for these packages is
   # RHEL's own point-release scheme (el9_N/el10_N), which CentOS Stream
@@ -220,7 +228,17 @@ ignore:
 
   # 2026-11-14: RHEL 9.9/10.3 point-release fixes (el9_9/el10_3) not yet installable from Rocky/Alma/CentOS mirrors; builds already have the newest published packages.
   - vulnerability: CVE-2026-53613
-    reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
+    package: { name: libblkid, version: "2.37.4-27.el9" }
+    reason: "NOT FIXED (mount race): Stream 9 mirror tops out at 2.37.4-27; fix is 2.37.4-29. Needs setuid mount; hardening.sh strips all setuid bits. Review 2026-12-27."
+  - vulnerability: CVE-2026-53613
+    package: { name: libmount, version: "2.37.4-27.el9" }
+    reason: "NOT FIXED (mount race): Stream 9 mirror tops out at 2.37.4-27; fix is 2.37.4-29. Needs setuid mount; hardening.sh strips all setuid bits. Review 2026-12-27."
+  - vulnerability: CVE-2026-53613
+    package: { name: libsmartcols, version: "2.37.4-27.el9" }
+    reason: "NOT FIXED (mount race): Stream 9 mirror tops out at 2.37.4-27; fix is 2.37.4-29. Needs setuid mount; hardening.sh strips all setuid bits. Review 2026-12-27."
+  - vulnerability: CVE-2026-53613
+    package: { name: libuuid, version: "2.37.4-27.el9" }
+    reason: "NOT FIXED (mount race): Stream 9 mirror tops out at 2.37.4-27; fix is 2.37.4-29. Needs setuid mount; hardening.sh strips all setuid bits. Review 2026-12-27."
   - vulnerability: CVE-2026-53615
     reason: "Fixed only in RHEL 9.9/10.3 (el9_9/el10_3); not yet installable from rebuild mirrors. Review 2026-11-28."
 
