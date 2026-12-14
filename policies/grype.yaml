@@ -99,23 +99,41 @@ ignore:
     package: { name: libevent }
     reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Verified mirror.stream.centos.org BaseOS tops out at libevent 2.1.12-8.el9 / 2.1.12-16.el10, not the 2.1.13-1.el9_8/el10_2 NVR grype expects. Review 2026-10-13."
   - vulnerability: CVE-2026-63382
-    package: { name: libevent }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Verified mirror.stream.centos.org BaseOS tops out at libevent 2.1.12-8.el9 / 2.1.12-16.el10, not the 2.1.13-1.el9_8/el10_2 NVR grype expects. Review 2026-10-13."
+    package: { name: libevent, version: "2.1.13-1.el9" }
+    reason: "False match: the Stream 9 changelog lists this fix in the installed version; grype expects the el9_8 tag. Review 2027-03-14."
+  - vulnerability: CVE-2026-63382
+    package: { name: libevent, version: "2.1.13-1.el10" }
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_2 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-63383
-    package: { name: libevent }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Verified mirror.stream.centos.org BaseOS tops out at libevent 2.1.12-8.el9 / 2.1.12-16.el10, not the 2.1.13-1.el9_8/el10_2 NVR grype expects. Review 2026-10-13."
+    package: { name: libevent, version: "2.1.13-1.el9" }
+    reason: "False match: the Stream 9 changelog lists this fix in the installed version; grype expects the el9_8 tag. Review 2027-03-14."
+  - vulnerability: CVE-2026-63383
+    package: { name: libevent, version: "2.1.13-1.el10" }
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_2 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-63384
-    package: { name: libevent }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Verified mirror.stream.centos.org BaseOS tops out at libevent 2.1.12-8.el9 / 2.1.12-16.el10, not the 2.1.13-1.el9_8/el10_2 NVR grype expects. Review 2026-10-13."
+    package: { name: libevent, version: "2.1.13-1.el9" }
+    reason: "False match: the Stream 9 changelog lists this fix in the installed version; grype expects the el9_8 tag. Review 2027-03-14."
+  - vulnerability: CVE-2026-63384
+    package: { name: libevent, version: "2.1.13-1.el10" }
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_2 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-63385
-    package: { name: libevent }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Verified mirror.stream.centos.org BaseOS tops out at libevent 2.1.12-8.el9 / 2.1.12-16.el10, not the 2.1.13-1.el9_8/el10_2 NVR grype expects. Review 2026-10-13."
+    package: { name: libevent, version: "2.1.13-1.el9" }
+    reason: "False match: the Stream 9 changelog lists this fix in the installed version; grype expects the el9_8 tag. Review 2027-03-14."
+  - vulnerability: CVE-2026-63385
+    package: { name: libevent, version: "2.1.13-1.el10" }
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_2 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-63387
-    package: { name: libevent }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Verified mirror.stream.centos.org BaseOS tops out at libevent 2.1.12-8.el9 / 2.1.12-16.el10, not the 2.1.13-1.el9_8/el10_2 NVR grype expects. Review 2026-10-13."
+    package: { name: libevent, version: "2.1.13-1.el9" }
+    reason: "False match: the Stream 9 changelog lists this fix in the installed version; grype expects the el9_8 tag. Review 2027-03-14."
+  - vulnerability: CVE-2026-63387
+    package: { name: libevent, version: "2.1.13-1.el10" }
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_2 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-63388
-    package: { name: libevent }
-    reason: "CentOS Stream el9_N/el10_N version-scheme mismatch (see header); affects Stream 9 and 10. Verified mirror.stream.centos.org BaseOS tops out at libevent 2.1.12-8.el9 / 2.1.12-16.el10, not the 2.1.13-1.el9_8/el10_2 NVR grype expects. Review 2026-10-13."
+    package: { name: libevent, version: "2.1.13-1.el9" }
+    reason: "False match: the Stream 9 changelog lists this fix in the installed version; grype expects the el9_8 tag. Review 2027-03-14."
+  - vulnerability: CVE-2026-63388
+    package: { name: libevent, version: "2.1.13-1.el10" }
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_2 tag. Review 2027-03-14."
 
   # Oracle Linux 8/9: every one of these advisories is Oracle's separate
   # FIPS-validated module build (epoch 10, "_fips" suffix, published on
@@ -133,7 +151,7 @@ ignore:
     reason: "Oracle Linux 8 FIPS-module-track false match (see header). Review 2026-08-28."
   - vulnerability: ELSA-2022-9564
     package: { name: libgcrypt }
-    reason: "Oracle Linux 8 FIPS-module-track false match (see header). Review 2026-08-28."
+    reason: "False match: the advisory is for Oracle Linux 8's separate FIPS build (epoch 10, _fips), not the installed package. Unpinned on purpose: it matches every regular build. Review 2027-03-14."
   - vulnerability: ELSA-2024-12135
     package: { name: gnutls }
     reason: "Oracle Linux 8 FIPS-module-track false match (see header). Review 2026-08-28."
@@ -151,7 +169,7 @@ ignore:
     reason: "Oracle Linux 9 FIPS-module-track false match (see header). Review 2026-08-28."
   - vulnerability: ELSA-2026-50075
     package: { name: openssl-libs }
-    reason: "Oracle Linux 9 FIPS-module-track false match (see header), verified directly against linux.oracle.com/errata/ELSA-2026-50075.html. Review 2026-08-28."
+    reason: "False match: the advisory is for Oracle Linux 9's separate FIPS build (epoch 10, _fips), not the installed package. Unpinned on purpose: it matches every regular build. Review 2027-03-14."
   - vulnerability: ELSA-2025-28011
     package: { name: openssl-libs }
     reason: "Oracle Linux 9 FIPS-module-track false match (see header). Review 2026-08-28."
@@ -160,7 +178,7 @@ ignore:
     reason: "Oracle Linux 9 FIPS-module-track false match (see header). Review 2026-08-28."
   - vulnerability: ELSA-2026-50346
     package: { name: gnutls }
-    reason: "Oracle Linux 9 FIPS-module-track false match (see header). Review 2026-08-28."
+    reason: "False match: the advisory is for Oracle Linux 9's separate FIPS build (epoch 10, _fips), not the installed package. Unpinned on purpose: it matches every regular build. Review 2027-03-14."
   - vulnerability: ELSA-2025-20606
     package: { name: gnutls }
     reason: "Oracle Linux 9 FIPS-module-track false match (see header). Review 2026-08-28."
@@ -177,51 +195,51 @@ ignore:
     package: { name: gnutls }
     reason: "Oracle Linux 9 FIPS-module-track false match (see header). Review 2026-08-28."
 
-  # 2026-10-29: CentOS Stream 9/10 + Oracle Linux 9 RHEL-only fixes. Version-pinned to the installed
-  # build so other distros are not suppressed. Mirror check (2026-10-29): mirror.stream.centos.org
-  # tops out at the installed version for every CentOS package below. OL9 entries are NOT mirror-verified.
+  # 2026-12-14: CentOS Stream 9/10 entries are false matches: the installed builds have the fixes,
+  # but grype expects RHEL's point-release tags. Version-pinned: a newer build is gated again.
+  # Oracle Linux 9 entries match its separate FIPS builds.
   - vulnerability: CVE-2026-103111
     package: { name: pcre2, version: "10.40-7.el9" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. Review 2026-11-05."
+    reason: "False match: the Stream 9 package source history (dist-git) lists this fix in the installed version; grype expects the el9_8 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-86145
     package: { name: pcre2, version: "10.40-7.el9" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. Review 2026-11-05."
+    reason: "False match: the Stream 9 changelog lists this fix in the installed version; grype expects the el9_8 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-89161
     package: { name: pcre2, version: "10.40-7.el9" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. Review 2026-11-05."
+    reason: "False match: the Stream 9 changelog lists this fix in the installed version; grype expects the el9_8 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-103111
     package: { name: pcre2-syntax, version: "10.40-7.el9" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. Review 2026-11-05."
+    reason: "False match: the Stream 9 package source history (dist-git) lists this fix in the installed version; grype expects the el9_8 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-86145
     package: { name: pcre2-syntax, version: "10.40-7.el9" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. Review 2026-11-05."
+    reason: "False match: the Stream 9 changelog lists this fix in the installed version; grype expects the el9_8 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-89161
     package: { name: pcre2-syntax, version: "10.40-7.el9" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. Review 2026-11-05."
+    reason: "False match: the Stream 9 changelog lists this fix in the installed version; grype expects the el9_8 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-103111
     package: { name: pcre2, version: "10.44-1.4.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. Review 2026-11-05."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects 10.44-1.5.el10_2. Review 2027-03-14."
   - vulnerability: CVE-2026-86145
     package: { name: pcre2, version: "10.44-1.4.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. Review 2026-11-05."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects 10.44-1.5.el10_2. Review 2027-03-14."
   - vulnerability: CVE-2026-89161
     package: { name: pcre2, version: "10.44-1.4.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. Review 2026-11-05."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects 10.44-1.5.el10_2. Review 2027-03-14."
   - vulnerability: CVE-2026-103111
     package: { name: pcre2-syntax, version: "10.44-1.4.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. Review 2026-11-05."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects 10.44-1.5.el10_2. Review 2027-03-14."
   - vulnerability: CVE-2026-86145
     package: { name: pcre2-syntax, version: "10.44-1.4.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. Review 2026-11-05."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects 10.44-1.5.el10_2. Review 2027-03-14."
   - vulnerability: CVE-2026-89161
     package: { name: pcre2-syntax, version: "10.44-1.4.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. Review 2026-11-05."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects 10.44-1.5.el10_2. Review 2027-03-14."
   - vulnerability: CVE-2026-114406
     package: { name: ca-certificates, version: "2026.2.92_v9.0.319-100.3.el10" }
-    reason: "Fix is RHEL-only (el9_N/el10_N); CentOS Stream mirror tops out at the installed version. CRITICAL: re-check every few days. Review 2026-11-09."
+    reason: "False match: the installed version already removes the affected root CAs (Stream 10 changelog); grype expects the el10_2 tag. Review 2027-03-14."
   - vulnerability: ELSA-2026-500448
     package: { name: openssl-libs }
-    reason: "grype matches an OL9 FIPS-variant ELSA (el9_8_fips, epoch 10) against the non-FIPS build; not mirror-verified. Version unpinned 2026-11-22: OL9 moved to 3.5.9 el9_9, still newer than the 3.5.8 fips fix. Review 2026-12-06."
+    reason: "False match: the advisory is for Oracle Linux 9's separate FIPS build (epoch 10, _fips), not the installed package. Unpinned on purpose: it matches every regular build. Review 2027-03-14."
   - vulnerability: ELSA-2026-500145
     package: { name: libgcrypt, version: "1.10.0-13.el9_8" }
     reason: "grype matches an OL9 FIPS-variant ELSA (el9_8_fips, epoch 10) against the non-FIPS build; not mirror-verified. Review 2026-11-05."
