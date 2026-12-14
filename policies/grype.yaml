@@ -639,59 +639,30 @@ ignore:
     package: { name: libcurl, version: "8.12.1-9.el10" }
     reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
 
-  # 2026-11-24: sqlite-libs fixed in RHEL/Alma 8 (3.26.0-28.el8_10) but Rocky 8 baseos still tops out at 3.26.0-21.el8_10. Version-pinned so Alma 8 stays gated.
-  - vulnerability: CVE-2026-119373
-    package: { name: sqlite-libs, version: "3.26.0-21.el8_10" }
-    reason: "Fixed in RHEL 8 (3.26.0-28.el8_10); Rocky 8 mirror tops out at the installed version. Review 2026-12-08."
-  - vulnerability: CVE-2026-119586
-    package: { name: sqlite-libs, version: "3.26.0-21.el8_10" }
-    reason: "Fixed in RHEL 8 (3.26.0-28.el8_10); Rocky 8 mirror tops out at the installed version. Review 2026-12-08."
-
-  # 2026-12-01: sqlite-libs fixed in RHEL (3.34.1-12.el9_9 / 3.46.1-7.el10_3) but no AlmaLinux or
-  # CentOS Stream mirror ships it yet. Version-pinned: a rebuild with a newer sqlite-libs is gated again.
-  # Tracked in https://github.com/iamenr0s/docker-hardened-images/issues/293
-  - vulnerability: CVE-2026-119373
-    package: { name: sqlite-libs, version: "3.34.1-11.el9_8" }
-    reason: "Fixed in RHEL; AlmaLinux 9 mirror tops out at the installed version (#293). Review 2026-12-08."
-  - vulnerability: CVE-2026-119379
-    package: { name: sqlite-libs, version: "3.34.1-11.el9_8" }
-    reason: "Fixed in RHEL; AlmaLinux 9 mirror tops out at the installed version (#293). Review 2026-12-08."
-  - vulnerability: CVE-2026-119586
-    package: { name: sqlite-libs, version: "3.34.1-11.el9_8" }
-    reason: "Fixed in RHEL; AlmaLinux 9 mirror tops out at the installed version (#293). Review 2026-12-08."
-  - vulnerability: CVE-2026-119373
-    package: { name: sqlite-libs, version: "3.46.1-6.el10_2" }
-    reason: "Fixed in RHEL; AlmaLinux 10 mirror tops out at the installed version (#293). Review 2026-12-08."
-  - vulnerability: CVE-2026-119374
-    package: { name: sqlite-libs, version: "3.46.1-6.el10_2" }
-    reason: "Fixed in RHEL; AlmaLinux 10 mirror tops out at the installed version (#293). Review 2026-12-08."
-  - vulnerability: CVE-2026-119379
-    package: { name: sqlite-libs, version: "3.46.1-6.el10_2" }
-    reason: "Fixed in RHEL; AlmaLinux 10 mirror tops out at the installed version (#293). Review 2026-12-08."
-  - vulnerability: CVE-2026-119586
-    package: { name: sqlite-libs, version: "3.46.1-6.el10_2" }
-    reason: "Fixed in RHEL; AlmaLinux 10 mirror tops out at the installed version (#293). Review 2026-12-08."
+  # 2026-12-14: sqlite-libs on CentOS Stream 9/10 has these fixes (checked in the mirrors' package
+  # changelogs), but grype expects RHEL's el9_9/el10_3 tags. Version-pinned: a newer build is gated again.
+  # History: https://github.com/iamenr0s/docker-hardened-images/issues/293
   - vulnerability: CVE-2026-119373
     package: { name: sqlite-libs, version: "3.34.1-12.el9" }
-    reason: "Fixed in RHEL; CentOS Stream 9 mirror tops out at the installed version (#293). Review 2026-12-08."
+    reason: "False match: the Stream 9 changelog lists this fix in the installed version; grype expects the el9_9 tag (#293). Review 2027-03-14."
   - vulnerability: CVE-2026-119379
     package: { name: sqlite-libs, version: "3.34.1-12.el9" }
-    reason: "Fixed in RHEL; CentOS Stream 9 mirror tops out at the installed version (#293). Review 2026-12-08."
+    reason: "False match: the Stream 9 changelog lists this fix in the installed version; grype expects the el9_9 tag (#293). Review 2027-03-14."
   - vulnerability: CVE-2026-119586
     package: { name: sqlite-libs, version: "3.34.1-12.el9" }
-    reason: "Fixed in RHEL; CentOS Stream 9 mirror tops out at the installed version (#293). Review 2026-12-08."
+    reason: "False match: the Stream 9 changelog lists this fix in the installed version; grype expects the el9_9 tag (#293). Review 2027-03-14."
   - vulnerability: CVE-2026-119373
     package: { name: sqlite-libs, version: "3.46.1-7.el10" }
-    reason: "Fixed in RHEL; CentOS Stream 10 mirror tops out at the installed version (#293). Review 2026-12-08."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_3 tag (#293). Review 2027-03-14."
   - vulnerability: CVE-2026-119374
     package: { name: sqlite-libs, version: "3.46.1-7.el10" }
-    reason: "Fixed in RHEL; CentOS Stream 10 mirror tops out at the installed version (#293). Review 2026-12-08."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_3 tag (#293). Review 2027-03-14."
   - vulnerability: CVE-2026-119379
     package: { name: sqlite-libs, version: "3.46.1-7.el10" }
-    reason: "Fixed in RHEL; CentOS Stream 10 mirror tops out at the installed version (#293). Review 2026-12-08."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_3 tag (#293). Review 2027-03-14."
   - vulnerability: CVE-2026-119586
     package: { name: sqlite-libs, version: "3.46.1-7.el10" }
-    reason: "Fixed in RHEL; CentOS Stream 10 mirror tops out at the installed version (#293). Review 2026-12-08."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_3 tag (#293). Review 2027-03-14."
 
   # 2026-12-09: libzstd fixed in RHEL (1.5.5-1.el9_9.1 / 1.5.5-9.el10_3.1); CentOS Stream
   # mirror tops out at the installed NVR. Version-pinned so a newer libzstd is gated again.
