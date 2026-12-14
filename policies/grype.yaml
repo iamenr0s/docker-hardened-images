@@ -577,67 +577,44 @@ ignore:
     package: { name: python3-libs, version: "3.9.25-10.el9" }
     reason: "Fixed only in RHEL 9.9 (el9_9); CentOS Stream 9 mirror tops out at the installed version. Review 2026-11-28."
 
-  # 2026-11-22: curl/libcurl fixes shipped only in RHEL 9.9/10.3 (el9_9/el10_3); CentOS Stream mirrors top out at the installed version. Version-pinned so Rocky/Alma, which do ship the fix, stay gated.
+  # 2026-12-14: curl/libcurl on CentOS Stream 10 has these fixes (checked in the mirror's package
+  # changelog), but grype expects RHEL's el10_3 tag. Version-pinned: a newer build is gated again.
   - vulnerability: CVE-2026-12064
     package: { name: curl, version: "8.12.1-9.el10" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_3 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-12064
     package: { name: libcurl, version: "8.12.1-9.el10" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_3 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-92392
     package: { name: curl, version: "8.12.1-9.el10" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_3 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-92392
     package: { name: libcurl, version: "8.12.1-9.el10" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
-  - vulnerability: CVE-2026-8286
-    package: { name: curl, version: "7.76.1-44.el9" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_3 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-8286
     package: { name: curl, version: "8.12.1-9.el10" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
-  - vulnerability: CVE-2026-8286
-    package: { name: libcurl, version: "7.76.1-44.el9" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_3 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-8286
     package: { name: libcurl, version: "8.12.1-9.el10" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
-  - vulnerability: CVE-2026-8458
-    package: { name: curl, version: "7.76.1-44.el9" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_3 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-8458
     package: { name: curl, version: "8.12.1-9.el10" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
-  - vulnerability: CVE-2026-8458
-    package: { name: libcurl, version: "7.76.1-44.el9" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_3 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-8458
     package: { name: libcurl, version: "8.12.1-9.el10" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
-  - vulnerability: CVE-2026-8927
-    package: { name: curl, version: "7.76.1-44.el9" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_3 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-8927
     package: { name: curl, version: "8.12.1-9.el10" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
-  - vulnerability: CVE-2026-8927
-    package: { name: libcurl, version: "7.76.1-44.el9" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_3 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-8927
     package: { name: libcurl, version: "8.12.1-9.el10" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
-  - vulnerability: CVE-2026-9547
-    package: { name: curl, version: "7.76.1-44.el9" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_3 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-9547
     package: { name: curl, version: "8.12.1-9.el10" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
-  - vulnerability: CVE-2026-9547
-    package: { name: libcurl, version: "7.76.1-44.el9" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_3 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-9547
     package: { name: libcurl, version: "8.12.1-9.el10" }
-    reason: "Fixed only in RHEL (el9_9/el10_3); CentOS Stream mirror tops out at the installed version. Review 2026-12-06."
+    reason: "False match: the Stream 10 changelog lists this fix in the installed version; grype expects the el10_3 tag. Review 2027-03-14."
 
   # 2026-12-14: sqlite-libs on CentOS Stream 9/10 has these fixes (checked in the mirrors' package
   # changelogs), but grype expects RHEL's el9_9/el10_3 tags. Version-pinned: a newer build is gated again.
