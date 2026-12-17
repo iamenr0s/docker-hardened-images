@@ -334,8 +334,8 @@ ignore:
     reason: "Fixed only in RHEL (el10_3); CentOS Stream 10 mirror tops out at the installed version. Review 2027-01-09."
 
   # 2026-12-13: CentOS Stream 9/10. Checked against package changelogs and dnf repoquery on the
-  # live mirrors. Only Stream 9 openssl is a false match (3.5.10 has the fix); the others are real,
-  # unpatched exposure: fixed builds are in CentOS Koji but not on the mirrors yet.
+  # live mirrors. Only openssl is a false match (3.5.10 has the fix; Stream 10 caught up by
+  # 2026-12-17); the others are real, unpatched exposure: fixed builds are in CentOS Koji but not on the mirrors yet.
   # Version-pinned so the next build of each package is gated again.
   - vulnerability: CVE-2026-124709
     package: { name: openssl-libs, version: "1:3.5.10-1.el9" }
@@ -350,17 +350,17 @@ ignore:
     package: { name: openssl-fips-provider, version: "1:3.5.10-1.el9" }
     reason: "False match: Stream 9 already ships the fixed 3.5.10; grype expects the el9_9 tag. Review 2026-12-27."
   - vulnerability: CVE-2026-124709
-    package: { name: openssl-libs, version: "1:3.5.9-2.el10" }
-    reason: "NOT FIXED (QUIC DoS): Stream 10 mirror tops out at 3.5.9-2; fix is 3.5.10. Review 2026-12-27."
+    package: { name: openssl-libs, version: "1:3.5.10-1.el10" }
+    reason: "False match: Stream 10 now ships 3.5.10, which has this fix upstream; grype expects the el10_3 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-124709
-    package: { name: openssl-fips-provider, version: "1:3.5.9-2.el10" }
-    reason: "NOT FIXED (QUIC DoS): Stream 10 mirror tops out at 3.5.9-2; fix is 3.5.10. Review 2026-12-27."
+    package: { name: openssl-fips-provider, version: "1:3.5.10-1.el10" }
+    reason: "False match: Stream 10 now ships 3.5.10, which has this fix upstream; grype expects the el10_3 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-107494
-    package: { name: openssl-libs, version: "1:3.5.9-2.el10" }
-    reason: "NOT FIXED (QUIC DoS): Stream 10 mirror tops out at 3.5.9-2; fix is 3.5.10. Review 2026-12-27."
+    package: { name: openssl-libs, version: "1:3.5.10-1.el10" }
+    reason: "False match: Stream 10 now ships 3.5.10, which has this fix upstream; grype expects the el10_3 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-107494
-    package: { name: openssl-fips-provider, version: "1:3.5.9-2.el10" }
-    reason: "NOT FIXED (QUIC DoS): Stream 10 mirror tops out at 3.5.9-2; fix is 3.5.10. Review 2026-12-27."
+    package: { name: openssl-fips-provider, version: "1:3.5.10-1.el10" }
+    reason: "False match: Stream 10 now ships 3.5.10, which has this fix upstream; grype expects the el10_3 tag. Review 2027-03-14."
   - vulnerability: CVE-2026-136270
     package: { name: glibc, version: "2.34-290.el9" }
     reason: "NOT FIXED: Stream 9 mirror tops out at 2.34-290. Needs a setuid binary; hardening.sh strips all setuid bits. Review 2026-12-27."
