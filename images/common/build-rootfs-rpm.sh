@@ -24,18 +24,20 @@ RELEASE_PKG="${3:?release package required (e.g. fedora-release, almalinux-relea
 
 mkdir -p "${ROOTFS}"
 
-# Rocky/Alma mirrorlists hand every build a random community mirror; a
-# lagging one leaves freshly-released security updates uninstalled and the
-# CVE gate then fails nondeterministically. Pin to the authoritative
-# CDN-backed baseurl each repo file already ships commented out. Fedora is
-# deliberately excluded: it uses metalink (checksum-verified, always
-# current) and its commented baseurl is a dummy download.example host.
+# Rocky/Alma mirrorlists and metalinks (Rocky 9.9+) hand every build a
+# random community mirror; a lagging one leaves freshly-released security
+# updates uninstalled and the CVE gate then fails nondeterministically.
+# They also enable dnf's countme, which crashes the arm64 chroot upgrade
+# (no /dev/urandom there). Pin to the authoritative CDN-backed baseurl each
+# repo file already ships commented out. Fedora is deliberately excluded:
+# it uses metalink (checksum-verified, always current) and its commented
+# baseurl is a dummy download.example host.
 pin_authoritative_baseurl() {
   local f
   # EL8 ships capitalized file names (Rocky-BaseOS.repo); EL9+ lowercase.
   for f in "$1"/[Rr]ocky*.repo "$1"/almalinux*.repo; do
     [ -e "$f" ] || continue
-    sed -i -e 's|^mirrorlist=|#mirrorlist=|' -e 's|^#[[:space:]]*baseurl=|baseurl=|' "$f"
+    sed -i -e 's/^\(mirrorlist\|metalink\)=/#&/' -e 's|^#[[:space:]]*baseurl=|baseurl=|' "$f"
   done
 }
 
