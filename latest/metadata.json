@@ -3,12 +3,12 @@
     "event": "schedule",
     "ref": "refs/heads/main",
     "run_attempt": "1",
-    "run_url": "https://github.com/iamenr0s/docker-hardened-images/actions/runs/49157020313",
-    "sha": "8f19b05d7a2f6c4c8cdd84ba0768889f9c347c85",
+    "run_url": "https://github.com/iamenr0s/docker-hardened-images/actions/runs/50616018476",
+    "sha": "c6f9c521431358dfb1fb11e36665c4ef464d87a1",
     "workflow": "benchmark"
   },
   "config": {
-    "grype_policy_sha256": "sha256:7069ba608764f15a1b224c2336a9d8404328507866c22b1d0b35c1f95c4053b6",
+    "grype_policy_sha256": "sha256:b0038b9cfe214ab7f5a768662ad55692ceb245d99d57144f300d8b4dc0d88378",
     "grype_raw_config_sha256": "sha256:9aee3e875e9cafcb974a70517a522059598073e0f809dcd2dd9fab9bbb5eb5a5",
     "matrix_sha256": "sha256:04b84069c1ff67f5ad20fee5533e3dac7876b5895632aa1a061f171ede02a535",
     "selection": {
@@ -31,33 +31,33 @@
   },
   "databases": {
     "grype": {
-      "archive_checksum": "sha256:310ac765ff213df4ecf3cdde5c5faf52cd177e960e939fd4c8612323b791e419",
-      "built": "2026-12-13T06:22:24Z",
-      "db_sha256": "sha256:77abb1fbf18a9207f7f79a577061937c505a0bd13f73f9e2d15089141e27deca",
-      "schema_version": "v6.1.10",
-      "source": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-13T00:25:47Z_1797142944.tar.zst",
+      "archive_checksum": "sha256:62f8dda9990be848d4a7898a1211bda0ec619322c5354802ef4ee1108de4f1a4",
+      "built": "2026-12-20T06:18:31Z",
+      "db_sha256": "sha256:5517c9f290f98d4fb24e092333cdaeb6c062f045f48c9aa546e5f4afecbe2d07",
+      "schema_version": "v6.1.11",
+      "source": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.11_2026-12-20T00:17:58Z_1797747511.tar.zst",
       "valid": true
     },
     "trivy": {
-      "db_sha256": "sha256:fb1a7a6d1478d85c70ba7d05ff578d9e9b5f090daa4b658e65b1d0257b4ff21e",
-      "downloaded_at": "2026-12-13T20:04:43.863954784Z",
-      "updated_at": "2026-12-13T19:11:20.665019061Z",
+      "db_sha256": "sha256:ef4497533c8a14fea289206d0797eca4c92827b9c672107e0b55cb27d92ff1c4",
+      "downloaded_at": "2026-12-20T10:56:59.55219389Z",
+      "updated_at": "2026-12-20T07:12:13.438584139Z",
       "version": 2
     },
     "trivy_java": {
-      "updated_at": "2026-12-13T00:59:35.86954914Z",
+      "updated_at": "2026-12-20T00:58:29.809671272Z",
       "version": 1
     }
   },
   "databases_consistent": true,
-  "finished_at": "2026-12-13T20:11:45Z",
+  "finished_at": "2026-12-20T11:03:26Z",
   "git": {
     "branch": "main",
-    "commit": "8f19b05d7a2f6c4c8cdd84ba0768889f9c347c85",
+    "commit": "c6f9c521431358dfb1fb11e36665c4ef464d87a1",
     "dirty": false
   },
   "merge_notes": [],
-  "run_id": "20261213T200254Z",
+  "run_id": "20261220T105543Z",
   "schema_version": "1.0.0",
   "shards": [
     {
@@ -93,7 +93,7 @@
       "status": "reported"
     }
   ],
-  "started_at": "2026-12-13T20:06:43Z",
+  "started_at": "2026-12-20T10:58:38Z",
   "status": "complete",
   "status_reasons": [],
   "tool_version_mismatch": false,
